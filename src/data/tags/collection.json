@@ -1,0 +1,23 @@
+[
+  { "name": "pfs:label-new", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "컬렉션 상품 카드에 NEW 뱃지 노출", "guide": "badge" },
+  { "name": "pfs:label-起毛", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "起毛 뱃지 노출", "guide": "badge" },
+  { "name": "pfs:label-new-起毛", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "NEW + 起毛 뱃지 노출", "guide": "badge" },
+  { "name": "pfs:label-new color-起毛", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "NEW COLOR + 起毛 뱃지 노출", "guide": "badge" },
+  { "name": "pfs:label-new color-ice", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "NEW COLOR + ICE 뱃지 노출", "guide": "badge" },
+  { "name": "pfs:label-new-ice", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "NEW + ICE 뱃지 노출", "guide": "badge" },
+  { "name": "ICE", "kind": "상품 태그", "stores": ["JP"], "where": "상품 태그", "desc": "ICE 뱃지 노출", "guide": "badge" },
+  { "name": "breadCrumbs", "kind": "기타", "stores": ["JP"], "where": "PageFly 컬렉션 페이지 </> 스크립트", "desc": "브레드크럼 대·중·소분류 지정 (bigcate / middlecate / smallcate, 없으면 따옴표 없이 undefined)", "guide": "lnb-breadcrumb" },
+  { "name": "subtext", "kind": "메타필드", "stores": ["US"], "where": "상품 메타필드", "desc": "컬렉션 상품 카드 서브 문구", "guide": "sub-copy" },
+  { "name": "textBox:", "kind": "기타", "stores": ["SG"], "where": "상품 설명 HTML <p>", "desc": "컬렉션 상품 텍스트 박스. 여러 개는 ^로 구분", "guide": "text-box" },
+  { "name": "hash:", "kind": "기타", "stores": ["AU"], "where": "상품 설명 HTML <p>", "desc": "해시태그 텍스트 박스. 여러 개는 ^로 구분", "guide": "text-box" },
+  { "name": "tagBlockColor:", "kind": "기타", "stores": ["AU"], "where": "상품 설명 HTML <p>", "desc": "텍스트 박스 배경색 HEX. 끝에 ? 필수", "guide": "text-box" },
+  { "name": "tagFontColor:", "kind": "기타", "stores": ["AU"], "where": "상품 설명 HTML <p>", "desc": "텍스트 박스 글자색 HEX. 끝에 ? 필수", "guide": "text-box" },
+  { "name": "collectionBannerContainer default", "kind": "HTML 클래스", "stores": ["AU"], "where": "컬렉션 설명 HTML", "desc": "default를 붙이면 공통 띠배너 대신 개별 띠배너 적용, 지우면 해제", "guide": "strip-banner" },
+  { "name": "pcBannerSrc / moBannerSrc", "kind": "기타", "stores": ["AU"], "where": "Default collection > Custom liquid", "desc": "공통 띠배너 PC/MO 이미지 주소 변수", "guide": "strip-banner" },
+  { "name": "collection-banner", "kind": "HTML 클래스", "stores": ["US"], "where": "컬렉션 설명 HTML", "desc": "하드코딩 컬렉션 배너 래퍼. mo_hidden = PC 영역, pc_hidden = MO 영역", "guide": "top-banner" },
+  { "name": "banner-text", "kind": "HTML 클래스", "stores": ["US"], "where": "컬렉션 설명 HTML", "desc": "이미지 + 텍스트 배너의 텍스트 영역", "guide": "top-banner" },
+  { "name": "collection__text-box", "kind": "HTML 클래스", "stores": ["AU"], "where": "컬렉션 설명 HTML", "desc": "컬렉션 텍스트 박스 (pc / mo), collection__subtitle · collection__description 포함", "guide": "text-banner" },
+  { "name": "tile__promo", "kind": "HTML 클래스", "stores": ["US"], "where": "Fast Simon Promo Tile HTML", "desc": "캠페인 배너와 함께 쓰는 프로모 타일 래퍼. pc-only / mo-only 이미지", "guide": "promo-tile" },
+  { "name": "pc-only / mo-only", "kind": "HTML 클래스", "stores": ["US"], "where": "Fast Simon Promo Tile HTML", "desc": "타일 안 PC 전용 / MO 전용 콘텐츠", "guide": "promo-tile-types" },
+  { "name": "nukki", "kind": "기타", "stores": ["SG"], "where": "가이드 배너 이미지 파일명", "desc": "누끼컷(배경 없는 png) 파일명에 넣어 카드 배경을 구분", "guide": "guide-banner" }
+]

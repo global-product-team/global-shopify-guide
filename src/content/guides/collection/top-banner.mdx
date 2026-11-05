@@ -1,0 +1,195 @@
+---
+title: 컬렉션 상단 배너
+area: collection
+group: 배너
+order: 10
+summary: 컬렉션 페이지 최상단에 노출되는 이미지·텍스트 배너를 컬렉션별로 세팅합니다.
+tools: [PageFly, Shopify Admin, Theme Customize]
+keywords: [컬렉션 배너 템플릿, Text Img Banner, Only Img Banner, Rolling Banner, collection-banner, mo_hidden, pc_hidden, banner-text]
+related: [text-banner, rolling-banner, text-limits]
+stores:
+  US: { label: 이미지 + 텍스트 배너 }
+  JP: { label: 배너 세팅 (페이지플라이), updated: "2026-03" }
+  SG: { label: 컬렉션 최상단 배너, version: Ver.2026/01/29 }
+  AU: { label: 컬렉션 배너 개별수정 }
+---
+
+컬렉션 페이지 최상단 배너입니다. JP · AU · SG는 PageFly의 컬렉션 배너 템플릿을 복제해서 컬렉션마다 연결하고, US는 컬렉션 설명란에 HTML 코드를 직접 넣습니다.
+
+<DevNote>
+같은 위치의 배너를 JP · AU · SG는 PageFly 템플릿 복제 방식, US는 컬렉션 설명 HTML 하드코딩 방식으로 세팅합니다.
+SG 원본 업데이트 메모(26.01.27)에 "5 슬라이드 코딩 세팅 방법"과 "페이지플라이 컬렉션 배너 템플릿" 두 가지가 공존하며 Pagefly 세팅으로 통일한다고 적혀 있습니다. 코딩 방식 슬라이드는 원본에 없어 PageFly 방식만 옮겼습니다.
+</DevNote>
+
+<Store only="JP">
+## 배너 만들기
+
+<Path>PageFly &gt; Pages &gt; Collection</Path>
+
+<Steps>
+1. 컬렉션 배너 템플릿을 복제합니다.
+   <Shot src="/jp/slides/010.jpg" />
+2. 복제한 템플릿에서 PC/MO 이미지를 교체합니다.
+3. 제목, 본문 내용을 교체합니다.
+</Steps>
+
+## 컬렉션 연결
+
+<Steps>
+1. 해당 배너를 보여줄 컬렉션 설정 버튼을 클릭합니다.
+   <Shot src="/jp/slides/011.jpg" />
+2. 버튼 클릭 후 나오는 팝업에서 컬렉션을 선택합니다.
+</Steps>
+
+## 저장과 게시
+
+<Steps>
+1. `save`를 클릭합니다.
+   <Shot src="/jp/slides/012.jpg" />
+2. 업데이트 테마가 라이브된 후에 `publish`를 진행합니다.
+3. 이후 `View live` 버튼을 눌러 라이브에서 컨디션을 확인합니다.
+</Steps>
+
+<Callout type="warn" title="publish는 업데이트 테마 라이브 후에">미리 publish 하면 라이브에 즉시 노출됩니다.</Callout>
+</Store>
+
+<Store only="AU">
+## 배너 만들기
+
+<Path>PageFly &gt; Pages &gt; Collection</Path>
+
+<Steps>
+1. 컬렉션 배너 템플릿을 복제합니다.
+   <Shot src="/au/slides/037.jpg" />
+2. 복제한 템플릿에서 PC/MO 이미지를 교체합니다.
+3. 제목, 본문 내용을 교체합니다.
+4. 연결할 컬렉션을 선택합니다.
+   <Shot src="/au/slides/038.jpg" />
+5. 저장 후 퍼블리시합니다.
+</Steps>
+
+## 퍼블리시 후 배너가 최상단에 안 뜰 때
+
+<Path>Online Store &gt; Edit theme</Path>
+
+<Steps>
+1. `edit theme`을 선택합니다.
+   <Shot src="/au/slides/039.jpg" />
+2. 해당 컬렉션에 접속합니다.
+3. Template 영역에서 `PageFly Page~` 섹션을 제일 최상단으로 끌어올리고 저장합니다.
+</Steps>
+
+<DevNote>
+AU 원본 목차 번호가 "2) 컬렉션 띠배너 개별수정"과 "2) 컬렉션 배너 개별수정"으로 중복되어 있습니다.
+</DevNote>
+</Store>
+
+<Store only="SG">
+<Callout type="warn" title="템플릿은 복사 후 사용">각 컬렉션마다 다른 배너를 넣기 위해 `컬렉션 배너 템플릿 [ Ver.2026/01/29 ]`을 복사해서 사용합니다.</Callout>
+
+## 템플릿 복제
+
+<Path>PageFly &gt; Collection &gt; 컬렉션 배너 템플릿 [ Ver.2026/01/29 ]</Path>
+
+<Steps>
+1. 컬렉션 배너 템플릿의 체크 박스를 활성화합니다.
+   <Shot src="/sg/slides/019.jpg" />
+2. 더보기 아이콘을 클릭합니다.
+3. `Duplicate`로 복사합니다.
+</Steps>
+
+## 배너 구성
+
+템플릿 안에는 세 가지 배너 블록이 있고, 모두 경우에 따라 on/off가 가능합니다.
+
+<Steps>
+1. 이미지 위에 텍스트가 얹어진 배너(`Text Img Banner`)입니다.
+   <Shot src="/sg/slides/020.jpg" />
+2. `Rolling Banner`입니다.
+3. 이미지 배너(`Only Img Banner`)입니다.
+4. (필요시) 끌 블록을 1, 2, 3 중에서 선택하고 `Visibility`의 조건을 모두 활성화합니다.
+</Steps>
+
+## Text Img Banner 수정
+
+<Steps>
+1. 배경 이미지 블록을 선택합니다. PC/MO 각각 세팅합니다.
+   <Shot src="/sg/slides/021.jpg" />
+2. 원하는 이미지로 교체합니다.
+3. 배경 이미지 위에 얹어질 텍스트를 각각 선택합니다.
+4. 텍스트를 수정합니다.
+</Steps>
+
+## Only Img Banner 수정
+
+<Steps>
+1. 이미지 블록을 선택합니다.
+   <Shot src="/sg/slides/022.jpg" />
+2. 원하는 이미지로 교체합니다.
+3. Only Img Banner를 사용하지 않으려면 `Visibility`의 모든 체크 박스를 활성화합니다.
+</Steps>
+
+Only Img Banner를 추가하려면 더보기 아이콘을 누르고 `Duplicate` 버튼을 눌러 복사합니다.
+
+<Shot src="/sg/slides/023.jpg" />
+
+## 컬렉션 연결과 게시
+
+<Steps>
+1. 컬렉션 아이콘을 선택합니다.
+   <Shot src="/sg/slides/024.jpg" />
+2. `Browse`를 클릭합니다.
+3. 배너가 위치할 컬렉션을 검색합니다.
+4. 선택 버튼을 누릅니다.
+5. `Publish`한 후 라이브에서 확인합니다.
+</Steps>
+
+<DevNote>
+SG 원본에서 첫 슬라이드는 템플릿 이름이 `Ver.2026/01/29`, 이후 슬라이드는 `Ver.2026/01/28`로 표기되어 있습니다. 최신 표기(01/29)로 통일했습니다. 슬라이드 라벨도 "메인페이지"로 잘못 붙어 있습니다.
+템플릿 안 Rolling Banner 블록의 수정 방법은 원본에 없습니다.
+</DevNote>
+</Store>
+
+<Store only="US">
+## 이미지 + 텍스트 배너 넣기
+
+컬렉션 설명란에 HTML을 하드코딩해서 배너를 노출합니다.
+
+<Path>Shopify &gt; Products &gt; Collections &gt; 컬렉션</Path>
+
+<Steps>
+1. 배너를 노출할 컬렉션에 접속해 `</>` 버튼을 클릭합니다.
+   <Shot src="/us/slides/075.jpg" />
+2. 아래 코드를 전체 복사해 붙여넣습니다. 위쪽 `mo_hidden` 영역은 PC, 아래쪽 `pc_hidden` 영역은 MO에 노출됩니다.
+3. 각 `img`의 `src`에 이미지 주소를 넣고, `banner-text` 안의 `<p>`(제목)와 `<span>`(서브 타이틀) 텍스트를 수정합니다.
+4. 반영된 모습을 확인합니다.
+   <Shot src="/us/slides/076.jpg" />
+</Steps>
+
+텍스트 사이의 `<br>` 태그는 줄바꿈 태그입니다.
+
+```html
+  <!-- pc 버전-->
+<div class="collection-banner">
+    <div class="mo_hidden">
+      <img src="https://cdn.shopify.com/s/files/1/0888/0835/8258/files/pc___Women_s_Tops_78e968a4-01c0-428d-90c8-ac7bd36c7d8f.webp?v=1743381433">
+      <div class="banner-text">
+        <p>Black friday<br>30% OFF</p>
+<span>Sub title Sub title Sub title Sub title Sub title Sub title</span>
+      </div>
+    </div>
+    <!-- pc -->
+    <!-- mo 버전-->
+    <div class="pc_hidden">
+      <img src="https://cdn.shopify.com/s/files/1/0530/0420/6236/files/mo_5ad04072-9c3f-4e8a-8cbe-33daf5eec693.jpg?v=1730345502">
+      <div class="banner-text">
+        <p>Black friday<br>30% OFF</p>
+<span>Sub title Sub title Sub title Sub title Sub title Sub title</span>
+      </div>
+    </div>
+  </div>
+  <!-- mo -->
+```
+
+텍스트만 있는 배너는 '컬렉션 텍스트 배너' 문서를 참고합니다.
+</Store>

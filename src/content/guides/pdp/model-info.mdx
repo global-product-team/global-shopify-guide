@@ -1,0 +1,46 @@
+---
+title: 모델 신체 정보 노출
+area: pdp
+group: 콘텐츠 · 아코디언
+order: 80
+summary: 컬러별 대표 variant 메타필드에 모델 이름·키·착용 사이즈를 입력해 상세페이지에 노출합니다.
+tools: [Shopify Admin]
+keywords: [모델 정보, model_info_variant]
+related: [product-images]
+stores:
+  US: {}
+---
+
+<Store only="US">
+## 메타필드 입력
+
+<Path>Shopify &gt; Product &gt; 모델 신체 정보를 노출할 상품 &gt; variant &gt; Metafields</Path>
+
+<Steps>
+1. 컬러칩별 사이즈 SKU(variant) 중 반드시 **맨 위에 있는 variant**로 들어갑니다. 컬러칩마다 각각 설정해야 합니다.
+   <Shot src="/us/slides/019.jpg" />
+2. 페이지 하단 메타필드 영역에서 `model_info_variant`를 찾습니다.
+3. 입력란에 해당 컬러의 모델 신체 정보를 입력합니다. 예: `Julia-5'9 1/2"-SS`
+4. 한 컬러에 모델이 두 명 이상이면, 모델이 바뀌는 썸네일 위치를 확인한 뒤 `@` 사이에 넣습니다.
+</Steps>
+
+<Callout type="warn" title="- 포함 필수">모델 정보에는 꼭 `-`를 포함합니다(이름-키-사이즈).</Callout>
+
+모델이 여러 명일 때 형식입니다.
+
+```text
+모델1정보@썸네일 위치@모델2정보
+```
+
+4번째 장부터 모델이 바뀔 때:
+
+```text
+Early-5'10"-XS@4@Lucie-5'9 1/2"-S
+```
+
+4번째, 5번째 장에서 모델이 바뀔 때:
+
+```text
+Early-5'10"-XS@4@Lucie-5'9 1/2"-S@5@Early-5'10"-XS
+```
+</Store>

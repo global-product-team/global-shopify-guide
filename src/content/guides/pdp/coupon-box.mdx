@@ -1,0 +1,117 @@
+---
+title: 단품 · 번들 쿠폰 노출
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 30
+summary: 비회원에게 가입 쿠폰(S$10 / S$15 off)을, 번들 상품에는 개당(each) 가격을 상세페이지에 노출합니다.
+tools: [Theme Customize]
+keywords: [discount-customer-box, stranger-login, customer-exist, each-price-box, for-discount-each, Custom liquid, S$10 off, S$15 off]
+related: [member-price, coupon-price, bundle-banner]
+stores:
+  SG: { label: 상세페이지 단품 / 번들 개선 }
+---
+
+<Store only="SG">
+<Callout type="info" title="적용 전 프로덕트팀 문의">이 기능은 적용 전에 프로덕트팀에 먼저 문의합니다.</Callout>
+
+## 1. 단품 상품 쿠폰 노출 (회원/비회원)
+
+<Path>Online store &gt; Themes &gt; Customize &gt; 쿠폰을 노출할 상품</Path>
+
+<Steps>
+1. 상품 상세페이지 좌측 Template 하단의 `Add block`을 클릭한 뒤 `</> Custom liquid`를 클릭합니다.
+   <Shot src="/sg/slides/119.jpg" />
+2. 생성한 Custom liquid를 클릭하면 우측에 코드 입력란이 생깁니다.
+3. 아래 코드를 붙여넣고 save합니다. Custom liquid가 Template 안에 올바르게 생성되었다면 위치를 따로 옮기지 않아도 됩니다.
+</Steps>
+
+비회원에게만 가입 쿠폰이 노출됩니다.
+
+```liquid
+<div class="discount-customer-box">
+  {% if customer %}
+  <div class="customer-exist">
+  </div>
+  {% else%}
+  <div class="stranger-login">
+    <p style="margin:0; color:#D0D3D9;">ㄴ</p><img
+      src="https://cdn.shopify.com/s/files/1/0758/5454/5210/files/Frame_5311_2.png?v=1707293204"
+      alt="discount-coupon"><a href="https://andar-sg.com/account/login">Sign up</a>
+    <p>and get S$10 off</p>
+  </div>
+  {%- endif -%}
+</div>
+```
+
+## 2. 번들 상품 쿠폰 + each 가격 노출
+
+<Path>Online store &gt; Themes &gt; Customize &gt; 쿠폰을 노출할 상품</Path>
+
+<Steps>
+1. 상품 상세페이지 좌측 Template 하단의 `Add block`에서 `</> Custom liquid`를 **2개** 생성합니다.
+   <Shot src="/sg/slides/121.jpg" />
+2. 첫 번째 Custom liquid에는 할인 가격(each 가격) 노출 코드를 넣습니다. 번들 안 각 상품 가격을 직접 작성합니다(원본에서 형광 표시된 `S$ 52.50` 부분만 수정).
+3. 두 번째 Custom liquid에는 쿠폰 노출 코드를 수정 없이 통째로 붙여넣습니다.
+4. 비회원/회원 화면에서 반영 모습을 확인합니다.
+   <Shot src="/sg/slides/122.jpg" />
+</Steps>
+
+할인 가격(each) 노출 코드:
+
+```liquid
+<style>
+.product__prices .price-item--last {display:none;}
+</style>
+
+<div class="each-price-box"><span class="new-origi-price">{{ product.price | money }}</span>
+<p class="for-discount-each">(S$ 52.50 / each)</p>
+</div>
+```
+
+쿠폰 노출 코드(1번과 같음):
+
+```liquid
+<div class="discount-customer-box">
+  {% if customer %}
+  <div class="customer-exist">
+  </div>
+  {% else%}
+  <div class="stranger-login">
+    <p style="margin:0; color:#D0D3D9;">ㄴ</p><img
+      src="https://cdn.shopify.com/s/files/1/0758/5454/5210/files/Frame_5311_2.png?v=1707293204"
+      alt="discount-coupon"><a href="https://andar-sg.com/account/login">Sign up</a>
+    <p>and get S$10 off</p>
+  </div>
+  {%- endif -%}
+</div>
+```
+
+## 3. 단품 & 번들 비회원 S$15 쿠폰 노출
+
+<Steps>
+1. 아래 코드를 1, 2번과 같은 방법으로 Custom liquid에 넣습니다.
+   <Shot src="/sg/slides/124.jpg" />
+</Steps>
+
+```liquid
+<div class="discount-customer-box">
+  {% if customer %}
+  <div class="customer-exist">
+  </div>
+  {% else%}
+  <div class="stranger-login">
+    <p style="margin:0; color:#D0D3D9;">ㄴ</p><img
+      src="https://cdn.shopify.com/s/files/1/0758/5454/5210/files/Frame_5311_3.png?v=1708336076"
+      alt="discount-coupon"><a href="https://andar-sg.com/account/login">Sign up</a>
+    <p>and get S$15 off</p>
+  </div>
+  {%- endif -%}
+</div>
+```
+
+<Callout type="warn" title="S$10 / S$15 중복 적용 금지">S$15 off 코드를 쓸 때는 S$10 off 코드를 꼭 삭제합니다. 두 코드를 함께 넣지 않습니다.</Callout>
+
+<DevNote>
+원본 목차는 "15% 쿠폰"이라고 되어 있지만 코드 내용은 S$15 off 정액 쿠폰입니다.
+</DevNote>
+</Store>

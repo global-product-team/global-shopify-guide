@@ -1,0 +1,167 @@
+---
+title: 제품할인 중복 적용 (bundle-combine)
+area: promo
+group: 할인
+order: 10
+summary: 번들앱 세트상품에도 제품할인이 중복 적용되도록, 할인에 bundle-combine 태그를 달고 GraphiQL로 combinesWith 설정을 바꿉니다.
+tools: [Shopify Admin, GraphiQL]
+keywords: [bundle-combine, productDiscountsWithTagsOnSameCartLine, combinesWith, discountCodeBasicUpdate, discountAutomaticBasicUpdate, GraphiQL, 중복 할인, 번들앱]
+related: [coupon-error]
+stores:
+  JP: { label: 제품할인 중복 적용 설정, updated: "2026-03" }
+---
+
+## 왜 필요한가
+
+번들앱으로 만든 세트상품은 가격이 **제품할인**으로 구성되어 있습니다. Shopify 할인에는 주문 / 제품 / 배송 3가지 유형이 있고, 같은 상품에는 제품할인을 중복으로 적용할 수 없습니다.
+그래서 앱사에서 제공하는 `bundle-combine` 태그를 할인에 설정하면, 세트상품에도 할인이 중복으로 적용됩니다.
+
+<DevNote>
+원본 설명에는 "세트상품에도 주문할인이 중복으로 적용됨"이라고 되어 있지만, 제목과 절차(제품할인 설정페이지, `productDiscounts`, `productDiscountsWithTagsOnSameCartLine`)는 모두 제품할인 기준입니다. 본문은 제품할인으로 적었습니다. 확인이 필요합니다.
+</DevNote>
+
+## 1. 할인에 bundle-combine 태그 추가
+
+<Path>discount</Path>
+
+<Steps>
+1. 중복 적용하려는 제품할인의 설정페이지로 들어가 tag에 `bundle-combine`을 추가합니다.
+   <Shot src="/jp/slides/110.jpg" />
+2. 저장합니다.
+</Steps>
+
+## 2. GraphiQL로 combinesWith 업데이트
+
+할인 종류(code 할인 / automatic 할인)에 따라 mutation이 다릅니다.
+
+<Path>discount</Path>
+
+### code 할인의 경우
+
+<Steps>
+1. 생성한 할인 화면 상단 URL에서 숫자로 된 부분(할인 ID)을 복사한 뒤 아래 GraphiQL 앱에 접속합니다.
+   `https://admin.shopify.com/store/andar-japan/apps/shopify-graphiql-app`
+   <Shot src="/jp/slides/111.jpg" />
+2. 아래 템플릿의 **상단**(mutation) 내용을 복사해 GraphiQL 상단에 붙여 넣습니다.
+3. 템플릿의 **하단**(variables) 내용도 복사해 붙여 넣고, `id`의 숫자 부분을 1단계에서 복사한 숫자로 바꿉니다(띄어쓰기 주의).
+4. 재생 버튼을 클릭합니다.
+</Steps>
+
+상단
+
+```graphql
+mutation discountCodeBasicUpdate(
+ $id: ID!
+ $basicCodeDiscount: DiscountCodeBasicInput!
+) {
+ discountCodeBasicUpdate(
+   id: $id
+   basicCodeDiscount: $basicCodeDiscount
+ ) {
+   codeDiscountNode {
+     id
+   }
+   userErrors {
+     field
+     code
+     message
+   }
+ }
+}
+```
+
+하단
+
+```json
+{
+ "id": "gid://shopify/DiscountCodeNode/1618993578230",
+ "basicCodeDiscount": {
+   "combinesWith": {
+     "productDiscounts": true,
+     "productDiscountsWithTagsOnSameCartLine": {
+       "add": ["bundle-combine"]
+     }
+   }
+ }
+}
+```
+
+### automatic 할인의 경우
+
+<Steps>
+1. 생성한 할인 화면 상단 URL에서 숫자로 된 부분(할인 ID)을 복사한 뒤 아래 GraphiQL 앱에 접속합니다.
+   `https://admin.shopify.com/store/andar-japan/apps/shopify-graphiql-app`
+   <Shot src="/jp/slides/112.jpg" />
+2. 아래 템플릿의 **상단**(mutation) 내용을 복사해 GraphiQL 상단에 붙여 넣습니다.
+3. 템플릿의 **하단**(variables) 내용도 복사해 붙여 넣고, `id`의 숫자 부분을 1단계에서 복사한 숫자로 바꿉니다(띄어쓰기 주의).
+4. 재생 버튼을 클릭합니다.
+</Steps>
+
+상단
+
+```graphql
+mutation discountAutomaticBasicUpdate(
+  $id: ID!
+  $automaticBasicDiscount: DiscountAutomaticBasicInput!
+) {
+  discountAutomaticBasicUpdate(
+    id: $id
+    automaticBasicDiscount: $automaticBasicDiscount
+  ) {
+    automaticDiscountNode {
+      id
+    }
+    userErrors {
+      field
+      code
+      message
+    }
+  }
+}
+```
+
+하단
+
+```json
+{
+  "id": "gid://shopify/DiscountAutomaticNode/1680804577526",
+  "automaticBasicDiscount": {
+    "combinesWith": {
+      "productDiscounts": true,
+      "productDiscountsWithTagsOnSameCartLine": {
+        "add": ["bundle-combine"]
+      }
+    }
+  }
+}
+```
+
+<Callout type="warn" title="예시 ID를 그대로 쓰지 않기">
+하단 템플릿의 `1618993578230`, `1680804577526`은 예시 ID입니다. 반드시 1단계에서 복사한 할인 ID로 바꿉니다. `gid://shopify/DiscountCodeNode/`(code 할인), `gid://shopify/DiscountAutomaticNode/`(automatic 할인) 부분은 그대로 둡니다.
+</Callout>
+
+<Callout type="info" title="GraphiQL 주소는 JP 스토어 전용">
+`andar-japan` 스토어의 GraphiQL 앱 주소입니다.
+</Callout>
+
+## 3. 적용 확인
+
+<Path>discount</Path>
+
+<Steps>
+1. 제품할인 설정페이지로 돌아오면 combinations 영역이 바뀐 것을 확인할 수 있습니다(기존 → 변경 후).
+   <Shot src="/jp/slides/113.jpg" />
+2. 장바구니와 체크아웃페이지에서 다시 테스트해 할인이 중복으로 적용되는지 확인합니다.
+</Steps>
+
+## 권한 문제가 생길 때
+
+GraphiQL 앱 접속 시 권한 문제가 생기면 앱을 다시 설치합니다.
+
+<Steps>
+1. `https://shopify-graphiql-app.shopifycloud.com/login`에 접속합니다.
+   <Shot src="/jp/slides/114.jpg" />
+2. `andar-japan.myshopify.com`을 입력합니다.
+3. 아래로 스크롤하면 나오는 discount 관련 항목을 모두 체크합니다.
+4. `install` 버튼을 클릭합니다.
+</Steps>

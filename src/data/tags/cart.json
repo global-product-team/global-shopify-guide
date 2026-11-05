@@ -1,0 +1,44 @@
+[
+  {
+    "name": "coupon-list",
+    "kind": "HTML 클래스",
+    "stores": [
+      "US",
+      "JP"
+    ],
+    "where": "Theme Customize > cart > duplicate coupons",
+    "desc": "자동할인과 중복 불가 에러 메시지를 띄울 낮은 할인율 쿠폰 목록. 쿠폰은 / 로 구분",
+    "guide": "coupon-error"
+  },
+  {
+    "name": "duplicate coupons",
+    "kind": "기타",
+    "stores": [
+      "US",
+      "JP"
+    ],
+    "where": "Theme Customize 섹션",
+    "desc": "coupon-list HTML을 넣는 테마 섹션",
+    "guide": "coupon-error"
+  },
+  {
+    "name": "ANJPMEM / PLATINUM- / GOLD- / SILVER- / DIAMOND-",
+    "kind": "쿠폰 코드",
+    "stores": [
+      "JP"
+    ],
+    "where": "쿠폰 코드 앞부분 (테마 showError)",
+    "desc": "이 접두어로 시작하면 포인트 쿠폰으로 보고 전용 에러 문구를 띄움. 변경은 프로덕트팀 요청",
+    "guide": "coupon-error"
+  },
+  {
+    "name": "THANK500 / LINE300 / AFFILIATECODE",
+    "kind": "쿠폰 코드",
+    "stores": [
+      "JP"
+    ],
+    "where": "테마 showError에 하드코딩",
+    "desc": "coupon-list에 등록하지 않아도 중복 사용 불가 문구가 나오는 쿠폰",
+    "guide": "coupon-error"
+  }
+]

@@ -1,0 +1,59 @@
+---
+title: 내용 수정
+area: store-only
+group: advocate
+order: 20
+summary: PageFly collective 페이지의 advocates-data 코드에서 모델별 name, category, quote, instagram 문구를 수정합니다.
+tools: [PageFly]
+keywords: [advocate, collective, advocates-data, name, category, quote, instagram]
+related: [advocate-media]
+stores:
+  US: {}
+---
+
+## 세팅 순서
+
+<Path>PageFly &gt; collective 페이지</Path>
+
+<Steps>
+1. 정보 영역 &gt; **HTML/Liquid**를 선택합니다.
+   <Shot src="/us/slides/159.jpg" />
+2. **open code editor**를 선택한 뒤 안의 내용을 메모장에 복사해 붙여넣습니다.
+3. `{ }` 중괄호로 묶인 그룹 하나가 모델 한 명의 정보 영역입니다. 그중 `name`, `category`, `quote`, `instagram`이 정보 영역입니다. 값 부분만 수정합니다.
+4. `quote`에서 줄을 바꾸려면 `n`을 입력해 줄을 바꿉니다.
+5. 수정 후 저장하고 퍼블리시까지 해야 라이브에 반영됩니다.
+</Steps>
+
+<Callout type="warn" title="따옴표와 쉼표는 그대로 유지">
+`"` 와 `,` 는 모두 유지합니다.
+</Callout>
+
+```html
+<script id="advocates-data" type="application/json">
+[
+  {
+    "name": "KATIE KLINEFELTER BRUDER",
+    "category": "FASHION, MOVEMENT",
+    "quote": "ALWAYS IN MOTION. KEEPING ME GROUNDED, PRESENT AND CONNECTED. nLETTING THE BODY LEAD, ELEVATING FLOW IN MY PULSE STATE.",
+    "thumbnail": "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/advocate-01.png?v=1791765910",
+    "detailImage": "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/advocate-01.png?v=1791765910",
+    "galleryImages": [
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/advocate-01.png?v=1791765910",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_9_katieklinefelter_2026-10-04.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_1_katieklinefelter_2026-10-01.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_11_katieklinefelter_2026-10-04.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_6_katieklinefelter_2026-08-27.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_4_katieklinefelter_2026-10-04.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_8_katieklinefelter_2026-10-04.jpg?v=1791792792",
+      "https://cdn.shopify.com/s/files/1/0888/0835/8258/files/IG_carousel_1_katieklinefelter_2026-10-04.jpg?v=1791792792",
+      "https://cdn.shopify.com/videos/c/o/v/8d6da27f96b54d019c3acc36d6cda9be.mp4",
+    ],
+    "instagram": "@KATIEKLINEFELTER"
+  },
+```
+
+<DevNote>
+- 원본 표기 "instragram"은 코드의 키 이름에 맞춰 `instagram`으로 고쳤습니다.
+- 줄바꿈 입력값이 원본 텍스트에서 `n`으로만 보입니다. 슬라이드 추출 과정에서 백슬래시가 빠진 `\n`일 가능성이 있어 원본 슬라이드 확인이 필요합니다.
+- 이 슬라이드의 예시 코드는 `galleryImages` 마지막 줄 끝에 쉼표가 있어, "마지막 줄만 쉼표 없음" 규칙([이미지·영상 수정](../advocate-media/))과 맞지 않습니다. 코드는 원본 그대로 두었습니다.
+</DevNote>

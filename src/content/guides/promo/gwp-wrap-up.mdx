@@ -1,0 +1,100 @@
+---
+title: GWP 이벤트 종료 후 필수 작업
+area: promo
+group: GWP
+order: 80
+summary: GWP 이벤트가 끝나면 사은품 상품 draft 처리, 결제 차단 rule Deactivate, GWP Condition Type 초기화(JP는 컬렉션 금액 배너 제거까지)를 체크리스트로 진행합니다.
+tools: [Shopify Admin, Metaobjects]
+keywords: [이벤트 종료, draft, Deactivate, Checkout rules, Condition Type 초기화, gwp-collection-amount-ui]
+related: [gwp-validation, gwp-conditions, gwp-checkout-ui]
+stores:
+  JP: { label: f) 이벤트 종료 후 필수 작업, updated: "2026-03" }
+  SG: { label: 6. 이벤트 종료 후 필수 작업 }
+---
+
+## 체크리스트
+
+<Store only="JP">
+- [ ] 1. 사은품 상품 DRAFT 처리
+- [ ] 2. 결제 차단 기능 OFF (Checkout rules Deactivate)
+- [ ] 3. GWP 설정 초기화 (Condition Type)
+- [ ] 4. 할인 후 컬렉션 금액 안내 배너(`gwp-collection-amount-ui`) 삭제 (추가한 경우만)
+</Store>
+
+<Store only="SG">
+- [ ] 1. 사은품 상품 draft 처리
+- [ ] 2. 결제 차단 기능 OFF (Checkout rules Deactivate)
+- [ ] 3. GWP Condition Type 초기화
+</Store>
+
+## 1. 사은품 상품 draft 처리
+
+<Path>Product &gt; 사은품 상품 상세페이지</Path>
+
+<Store only="JP">
+<Steps>
+1. 사은품 상품을 draft 처리합니다. 이벤트가 끝나도 장바구니에 사은품을 담아 둔 고객이 있을 수 있기 때문입니다.
+   <Shot src="/jp/slides/100.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 사은품 상품을 draft 처리합니다. 이벤트가 끝나도 장바구니에 사은품을 담아 둔 고객이 있을 수 있기 때문입니다.
+   <Shot src="/sg/slides/257.jpg" />
+</Steps>
+</Store>
+
+## 2. 결제 차단 기능 OFF
+
+<Path>Settings &gt; Checkout &gt; 맨 하단 Checkout rules</Path>
+
+Checkout rules가 보이지 않으면 권한 문제입니다. 수동 OFF 방법은 GWP 누락 방지 (결제 차단) ON/OFF 문서를 참고합니다.
+
+<Store only="JP">
+<Steps>
+1. 이벤트 종료 후 한 번 더 수동으로 `Deactivate` 처리합니다. 불필요한 데이터가 쌓이는 것을 막기 위해서이며, 이 데이터는 이벤트 에러 원인을 확인하는 데이터와 연관되어 있습니다.
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 이벤트 종료 후 한 번 더 수동으로 `Deactivate` 처리합니다. Active 상태면 데이터가 계속 쌓여, 에러가 발생했을 때 원인 확인이 늦어질 수 있습니다.
+   <Shot src="/sg/slides/258.jpg" />
+</Steps>
+</Store>
+
+## 3. GWP Condition Type 초기화
+
+<Path>Content &gt; Metaobjects &gt; GWP 선택</Path>
+
+<Store only="JP">
+<Steps>
+1. GWP는 계속 재활용하는 영역이므로, 실수를 막기 위해 Condition Type을 다시 초기화합니다.
+   <Shot src="/jp/slides/101.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. GWP는 계속 재활용하는 영역이므로, Condition Type을 다시 초기화하는 것이 좋습니다.
+   <Shot src="/sg/slides/259.jpg" />
+</Steps>
+</Store>
+
+<Store only="JP">
+## 4. 컬렉션 금액 안내 배너 제거
+
+<Path>Settings &gt; Checkout</Path>
+
+<Steps>
+1. collection only 조건이 true일 때 추가한 `gwp-collection-amount-ui` 블록을 제거합니다. 추가하지 않았으면 생략합니다.
+</Steps>
+
+다시 세팅할 때는 GWP UI 기능 활성화 문서의 배너 항목을 참고합니다.
+</Store>
+
+<DevNote>
+US 원본에는 이벤트 종료 후 작업 섹션이 없습니다. US의 결제 차단 슬라이드에 "타이머로 자동 ON/OFF 했더라도 한번 더 수동 DeActivate" 안내만 있습니다. 같은 시스템이므로 US에도 이 체크리스트를 적용할지 확인이 필요합니다.
+JP 원본은 1·2단계와 3·4단계가 각각 한 슬라이드에 묶여 있어, 스크린샷은 1단계와 3단계에만 붙였습니다.
+</DevNote>

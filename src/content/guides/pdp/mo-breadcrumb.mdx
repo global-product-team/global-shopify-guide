@@ -1,0 +1,35 @@
+---
+title: MO 브레드크럼
+area: pdp
+group: 기타
+order: 10
+summary: 상품 type에 컬렉션 계층을 적어 모바일 상세페이지 브레드크럼을 만듭니다.
+tools: [Shopify Admin]
+keywords: [브레드크럼, breadcrumb, type, 상품 유형]
+related: []
+stores:
+  US: { label: MO 브레드크럼 세팅 }
+---
+
+<Store only="US">
+## 상품 type 세팅
+
+<Path>Home &gt; Products &gt; 상품</Path>
+
+<Steps>
+1. HOME &gt; Product로 들어갑니다.
+2. 세팅할 상품을 선택합니다.
+   <Shot src="/us/slides/027.jpg" />
+3. 상품의 `type`에 상품이 속한 컬렉션을 계층 순서대로 `/`로 구분해 작성합니다.
+   <Shot src="/us/slides/028.jpg" />
+</Steps>
+
+예시:
+
+```text
+women / bottoms / sports-bras
+women / bottoms
+```
+
+<Callout type="warn" title="컬렉션 URL과 일치">각 문자열은 컬렉션 URL의 handle과 정확히 같아야 합니다. 예: `https://www.sys-us.com/collections/women`, `.../collections/bottoms`, `.../collections/sports-bras`</Callout>
+</Store>

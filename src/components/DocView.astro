@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import * as G from './guide';
+import { STORES, AREA_INFO, type StoreCode } from '../config';
+import { type Guide, storesOf, href, staleInfo, gmailHref, allGuides, slugOf } from '../lib/guides';
+import SideNav from './SideNav.astro';
+
+interface Props { guide: Guide; store: StoreCode | 'dev' }
+const { guide, store } = Astro.props;
+const d = guide.data;
+const isDev = store === 'dev';
+(Astro.locals as any).store = isDev ? undefined : store;
+(Astro.locals as any).mode = isDev ? 'dev' : 'store';
+const { Content } = await render(guide);
+const has = storesOf(guide);
+const meta = isDev ? null : d.stores[store as StoreCode];
+const st = meta ? staleInfo(meta.updated) : null;
+const all = await allGuides();
+const related = d.related
+  .map((r) => all.find((g) => slugOf(g) === r || g.id === r))
+  .filter((g): g is Guide => !!g && (isDev || !!g.data.stores[store as StoreCode]));
+const pagePath = href(store, guide);
+---
+<div class="wrap layout">
+  <SideNav store={store} area={d.area} current={guide.id} />
+  <article class="doc" data-pagefind-body>
+    <div class="crumb"><a href={isDev ? '/dev/' : `/${(store as string).toLowerCase()}/`}>{isDev ? '개발자 화면' : store}</a><span>›</span><a href={isDev ? '/dev/' : `/${(store as string).toLowerCase()}/${d.area}/`}>{AREA_INFO[d.area].title}</a><span>›</span><span>{d.group}</span></div>
+    <h1 class="page" data-pagefind-meta="title">{meta?.label ?? d.title}</h1>
+    {meta?.label && <p class="alias">공통 기능명: {d.title}</p>}
+    <p class="lede">{d.summary}</p>
+    <div class="metabar">
+      {isDev
+        ? <span>적용 <span class="chips">{STORES.map((s) => <span class={`chip ${d.stores[s] ? 'on' : ''}`}>{s}{d.stores[s]?.version ? ` ${d.stores[s]!.version}` : ''}</span>)}</span></span>
+        : <>
+            <span>최종 수정 <b>{meta?.updated ?? '기록 없음'}</b></span>
+            {meta?.version && <span>버전 <span class="badge badge--ver">{meta.version}</span></span>}
+            <span class={`badge ${st!.stale ? 'badge--stale' : 'badge--ok'}`}>{st!.label}</span>
+            {meta?.status === 'deprecated' && <span class="badge badge--stale">지원 종료</span>}
+          </>}
+      {d.tools.length > 0 && <span>툴 <b>{d.tools.join(', ')}</b></span>}
+    </div>
+    {isDev && (
+      <div class="devtabs" data-devtabs data-pagefind-ignore>
+        <button type="button" data-tab="ALL" aria-selected="true">전체</button>
+        {has.map((s) => <button type="button" data-tab={s}>{s}</button>)}
+      </div>
+    )}
+    <div class="prose">
+      <Content components={G} />
+    </div>
+    {related.length > 0 && (
+      <section data-pagefind-ignore>
+        <h2 id="related">관련 가이드</h2>
+        <div class="related">{related.map((r) => <a href={href(store, r)}>{r.data.title}<small>{AREA_INFO[r.data.area].title}</small></a>)}</div>
+      </section>
+    )}
+  </article>
+  <aside class="toc" data-pagefind-ignore>
+    {/* 목차는 실제로 렌더된 제목으로 브라우저에서 만듭니다. 빌드 시 headings에는 다른 스토어 블록 제목도 섞여 있어서, HTML에 넣으면 노출됩니다. */}
+    <h4 id="toc-title" hidden>이 페이지</h4>
+    <div id="toc-links"></div>
+    <a class="btn req" target="_blank" rel="noopener" href={gmailHref(d.title, isDev ? 'DEV' : (store as string), pagePath)}>Gmail로 수정 요청</a>
+  </aside>
+</div>
+<script is:inline>
+  (() => {
+    const hs = [...document.querySelectorAll('.prose h2[id]')].filter((h) => !h.closest('[hidden]'));
+    const box = document.getElementById('toc-links');
+    if (!box || !hs.length) return;
+    document.getElementById('toc-title').hidden = false;
+    box.innerHTML = hs.map((h) => `<a href="#${h.id}">${h.textContent}</a>`).join('');
+  })();
+</script>

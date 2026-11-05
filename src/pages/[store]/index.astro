@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { STORES, STORE_INFO, AREAS, AREA_INFO, type StoreCode } from '../../config';
+import { guidesFor, href, gmailHref } from '../../lib/guides';
+
+export function getStaticPaths() {
+  return STORES.map((s) => ({ params: { store: s.toLowerCase() }, props: { store: s } }));
+}
+const { store } = Astro.props as { store: StoreCode };
+const mine = await guidesFor(store);
+const updates = mine
+  .filter((g) => g.data.stores[store]?.updated)
+  .sort((a, b) => b.data.stores[store]!.updated!.localeCompare(a.data.stores[store]!.updated!))
+  .slice(0, 6);
+const alternates = Object.fromEntries([...STORES.map((s) => [s, `/${s.toLowerCase()}/`]), ['dev', '/dev/']]);
+---
+<Base title={STORE_INFO[store].name} store={store} alternates={alternates}>
+  <section class="hero"><div class="wrap hero__in">
+    <div>
+      <div class="eyebrow">{STORE_INFO[store].name}</div>
+      <h1>{store} 스토어 세팅 방법</h1>
+      <p class="lede">가이드 {mine.length}개. 상단 검색창에 기능 이름이나 태그·메타필드 이름을 입력해도 됩니다.</p>
+    </div>
+    <div>
+      <div class="panel-title"><h2>최근 업데이트</h2></div>
+      {updates.length
+        ? <ul class="updates">{updates.map((g) => <li><time>{g.data.stores[store]!.updated}</time><a href={href(store, g)}>{g.data.stores[store]?.label ?? g.data.title}{g.data.stores[store]?.version ? ` (${g.data.stores[store]!.version})` : ''}</a></li>)}</ul>
+        : <p class="muted">수정일이 기록된 가이드가 아직 없습니다.</p>}
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2 class="sec">페이지별 가이드</h2>
+    <div class="cards">
+      {AREAS.map((a) => {
+        const n = mine.filter((g) => g.data.area === a).length;
+        return n ? (
+          <a class="card" href={`/${store.toLowerCase()}/${a}/`}>
+            <Icon name={AREA_INFO[a].icon} size={34} stroke={2} />
+            <h3>{AREA_INFO[a].title}</h3>
+            <p>{AREA_INFO[a].desc}</p>
+            <div class="card__foot"><span>가이드 {n}개</span><span>→</span></div>
+          </a>
+        ) : null;
+      })}
+      <a class="card card--ref" href={`/${store.toLowerCase()}/reference/`}>
+        <Icon name="book" size={34} stroke={2} />
+        <h3>태그 · 메타필드 사전</h3>
+        <p>가이드에 나오는 태그, 메타필드, 클래스명을 한곳에</p>
+        <div class="card__foot"><span>레퍼런스</span><span>→</span></div>
+      </a>
+    </div>
+  </div></section>
+  <section class="wrap help">
+    <div class="helpbox">
+      <div><h3>가이드 관련 요청/문의</h3><p>궁금한점이 있거나, 수정을 원하는 페이지에서 문의 요청 시<br/>페이지 정보가 채워진 Gmail 작성창이 열립니다.</p></div>
+      <a class="btn btn--dark" target="_blank" rel="noopener" href={gmailHref('가이드 추가 요청', store, `/${store.toLowerCase()}/`)}>Gmail로 요청하기</a>
+    </div>
+  </section>
+</Base>

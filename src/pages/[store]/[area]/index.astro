@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SideNav from '../../../components/SideNav.astro';
+import { STORES, AREAS, AREA_INFO, type StoreCode, type AreaCode } from '../../../config';
+import { guidesFor, groupBy, href, staleInfo, allGuides } from '../../../lib/guides';
+
+export async function getStaticPaths() {
+  const all = await allGuides();
+  return STORES.flatMap((s) =>
+    AREAS.filter((a) => all.some((g) => g.data.area === a && g.data.stores[s])).map((a) => ({
+      params: { store: s.toLowerCase(), area: a },
+      props: { store: s, area: a },
+    })),
+  );
+}
+const { store, area } = Astro.props as { store: StoreCode; area: AreaCode };
+const list = await guidesFor(store, area);
+const all = await allGuides();
+const alternates: Record<string, string> = { dev: '/dev/#' + area };
+for (const s of STORES) if (all.some((g) => g.data.area === area && g.data.stores[s])) alternates[s] = `/${s.toLowerCase()}/${area}/`;
+---
+<Base title={`${AREA_INFO[area].title} · ${store}`} store={store} alternates={alternates}>
+  <div class="wrap layout layout--two">
+    <SideNav store={store} area={area} />
+    <div>
+      <div class="crumb"><a href={`/${store.toLowerCase()}/`}>{store}</a><span>›</span><span>{AREA_INFO[area].title}</span></div>
+      <h1 class="page">{AREA_INFO[area].title}</h1>
+      <p class="lede">{store} 스토어 가이드 {list.length}개</p>
+      {groupBy(list, (g) => g.data.group).map(([grp, items]) => (
+        <div class="group">
+          {grp !== '기본' && <h3>{grp}</h3>}
+          {items.map((g) => {
+            const m = g.data.stores[store]!;
+            const st = staleInfo(m.updated);
+            return (
+              <a class="row" href={href(store, g)}>
+                <span><span class="row__t">{m.label ?? g.data.title}</span><span class="row__d">{g.data.summary}</span></span>
+                <span class="row__m">
+                  {m.version && <span class="badge badge--ver">{m.version}</span>}
+                  {m.status === 'deprecated' && <span class="badge badge--stale">지원 종료</span>}
+                  <span class={st.stale ? 'dim' : ''}>{m.updated ?? '수정일 없음'}</span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

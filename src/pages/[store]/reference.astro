@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STORES, type StoreCode } from '../../config';
+import { allGuides, href, slugOf } from '../../lib/guides';
+
+/** src/data/tags/*.json 을 모두 합쳐서 보여줍니다. */
+type Tag = { name: string; kind: string; stores: StoreCode[]; where: string; desc: string; guide?: string };
+const files = import.meta.glob<{ default: Tag[] }>('../../data/tags/*.json', { eager: true });
+const ALL_TAGS: Tag[] = Object.values(files).flatMap((m) => m.default);
+
+export function getStaticPaths() {
+  return [...STORES.map((s) => ({ params: { store: s.toLowerCase() }, props: { store: s } })), { params: { store: 'dev' }, props: { store: 'dev' } }];
+}
+const { store } = Astro.props as { store: StoreCode | 'dev' };
+const guides = await allGuides();
+const tags = ALL_TAGS.filter((t) => store === 'dev' || t.stores.includes(store as StoreCode)).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
+const KIND_ORDER = ['상품 태그', '메타필드', 'HTML 클래스', '메뉴 라벨', '할인 태그', '쿠폰 코드', '기타'];
+const rank = (k: string) => (KIND_ORDER.indexOf(k) + 1 || 99);
+const kinds = [...new Set(tags.map((t) => t.kind))].sort((a, b) => rank(a) - rank(b));
+const link = (t: Tag) => {
+  const g = guides.find((x) => slugOf(x) === t.guide || x.id === t.guide);
+  if (!g) return null;
+  if (store !== 'dev' && !g.data.stores[store as StoreCode]) return null;
+  return { url: href(store, g), title: g.data.title };
+};
+const alternates = Object.fromEntries([...STORES.map((s) => [s, `/${s.toLowerCase()}/reference/`]), ['dev', '/dev/reference/']]);
+---
+<Base title={`태그 · 메타필드 사전 · ${store === 'dev' ? 'DEV' : store}`} store={store} alternates={alternates}>
+  <div class="wrap" style="padding-block:28px 64px" data-pagefind-body>
+    <div class="crumb"><a href={`/${(store as string).toLowerCase()}/`}>{store === 'dev' ? 'DEV' : store}</a><span>›</span><span>레퍼런스</span></div>
+    <h1 class="page">태그 · 메타필드 사전</h1>
+    <p class="lede">가이드에 나오는 값 {tags.length}개. 오타 하나로 동작하지 않는 값들이라 여기서 복사해서 쓰는 걸 권장합니다.</p>
+    {kinds.map((k) => (
+      <section class="matrix">
+        <h2>{k}</h2>
+        <div class="tblwrap"><table class="dict">
+          <colgroup><col class="c-name" /><col class="c-where" /><col />{store === 'dev' && <col class="c-store" />}<col class="c-guide" /></colgroup>
+          <thead><tr><th>값</th><th>어디에</th><th>설명</th>{store === 'dev' && <th>스토어</th>}<th>가이드</th></tr></thead>
+          <tbody>{tags.filter((t) => t.kind === k).map((t) => {
+            const l = link(t);
+            return <tr>
+              <td data-label="값"><code class="copyable" title="눌러서 복사">{t.name}</code></td>
+              <td data-label="어디에">{t.where}</td>
+              <td data-label="설명">{t.desc}</td>
+              {store === 'dev' && <td data-label="스토어">{t.stores.join(' · ')}</td>}
+              <td data-label="가이드">{l ? <a href={l.url}>{l.title}</a> : '—'}</td>
+            </tr>;
+          })}</tbody>
+        </table></div>
+      </section>
+    ))}
+  </div>
+  <script is:inline>
+    document.querySelectorAll('code.copyable').forEach((c) => c.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(c.textContent); c.classList.add('copied'); setTimeout(() => c.classList.remove('copied'), 900); } catch (e) {}
+    }));
+  </script>
+</Base>

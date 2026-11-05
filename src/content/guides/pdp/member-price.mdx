@@ -1,0 +1,62 @@
+---
+title: 멤버 프라이스
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 10
+summary: 상품 태그로 회원 할인가(Member Price)를 계산해 상세페이지와 컬렉션 페이지에 노출합니다.
+tools: [Shopify Admin]
+keywords: [멤버 프라이스, Member Price, MEMBER_DC_, PICKY, SINGLE, 회원 할인]
+related: [coupon-price, coupon-box]
+stores:
+  SG: { label: 멤버 프라이스 적용 방법 }
+---
+
+<Store only="SG">
+상품 종류에 따라 쓰는 태그가 다릅니다. 모든 태그는 **대문자**로 작성합니다.
+
+| 상품 | 태그 형식 | 숫자 의미 | 예시 |
+|---|---|---|---|
+| 일반 (할인율) | `MEMBER_DC_숫자` | 회원 할인율(%) | `MEMBER_DC_10` |
+| PICKY 번들 | `PICKY숫자` | 할인 금액 | `PICKY10` |
+| 단품 (PICKY 아님) | `SINGLE숫자` | 할인 금액 | `SINGLE10`, `SINGLE4` |
+
+## a. 할인율로 적용 (MEMBER_DC_)
+
+<Path>Shopify &gt; Products &gt; 상품 &gt; 태그</Path>
+
+<Steps>
+1. 상품 태그란에 `MEMBER_DC_` 뒤에 원하는 할인 숫자를 붙여 넣습니다. 이 숫자가 회원 할인율로 적용됩니다. 예: `MEMBER_DC_5`
+   <Shot src="/sg/slides/107.jpg" />
+2. 같은 태그로 컬렉션 페이지에서도 할인가가 똑같이 노출됩니다.
+</Steps>
+
+슬라이드 예시는 `MEMBER_DC_10`으로 작성해 Member Price로 10% 할인된 최종 할인가가 노출됩니다.
+
+## b. PICKY 번들 상품
+
+<Path>Shopify &gt; Products &gt; 상품 &gt; 태그</Path>
+
+<Steps>
+1. 멤버 가격을 노출할 PICKY 번들 상품의 tags에 `PICKY10`처럼 입력합니다. `PICKY` 뒤 숫자는 할인 **금액**입니다.
+   <Shot src="/sg/slides/110.jpg" />
+</Steps>
+
+예: `PICKY10`이면 전체 할인가 90달러에서 10달러를 빼서 멤버가 S$80이 노출됩니다.
+
+## c. 단품 상품 (PICKY 아님)
+
+<Path>Shopify &gt; Products &gt; 상품 &gt; 태그</Path>
+
+<Steps>
+1. 전체 할인가가 **있는** 단품은 tags에 `SINGLE10`처럼 입력합니다. `SINGLE` 뒤 숫자는 할인 금액입니다. 예: `SINGLE10`이면 할인가 54달러에서 10달러를 빼서 멤버가 S$44가 노출됩니다.
+   <Shot src="/sg/slides/112.jpg" />
+2. 전체 할인가가 **없는** 단품도 같은 형식으로 입력합니다. 예: `SINGLE4`이면 소비자 가격 9.60달러에서 4달러를 빼서 멤버가 S$5.60이 노출됩니다.
+   <Shot src="/sg/slides/113.jpg" />
+</Steps>
+
+<Callout type="warn" title="대문자로 작성">`MEMBER_DC_`, `PICKY`, `SINGLE` 태그는 모두 대문자로 씁니다.</Callout>
+
+<DevNote>
+SG 원본 장표에 `SINGE4`로 오타가 있어 예시 설명(SINGLE4)에 맞춰 `SINGLE4`로 고쳤습니다. MEMBER_DC 장표의 예시도 본문은 `MEMBER_DC_5`, 설명은 `MEMBER_DC_10`으로 서로 다릅니다.
+</DevNote>
+</Store>

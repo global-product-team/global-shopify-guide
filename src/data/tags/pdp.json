@@ -1,0 +1,620 @@
+[
+ {
+  "name": "Core Check",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 variant 메타필드 (스페셜 컬러 맨 위 variant)",
+  "desc": "true면 스페셜 컬러로 컬러칩 분리, false로 원복",
+  "guide": "color-chip"
+ },
+ {
+  "name": "New Color Chip",
+  "kind": "메타필드",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 variant 메타필드 (NEW 컬러 맨 위 variant)",
+  "desc": "true면 NEW 컬러로 컬러칩 분리, false로 원복",
+  "guide": "color-chip"
+ },
+ {
+  "name": "color-title-custom color-title-01",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "상품 디스크립션 HTML",
+  "desc": "첫 번째 컬러 그룹 타이틀 (필수)",
+  "guide": "color-chip"
+ },
+ {
+  "name": "color-title-custom color-title-02",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "상품 디스크립션 HTML",
+  "desc": "두 번째 컬러 그룹 타이틀",
+  "guide": "color-chip"
+ },
+ {
+  "name": "color-title-custom color-title-03",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "상품 디스크립션 HTML",
+  "desc": "세 번째 컬러 그룹 타이틀",
+  "guide": "color-chip"
+ },
+ {
+  "name": "<b></b> / <i></i>",
+  "kind": "기타",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "컬러 옵션 값 뒤",
+  "desc": "두 번째(<b>)·세 번째(<i>) 컬러 그룹으로 분리",
+  "guide": "color-chip"
+ },
+ {
+  "name": "guide-leggings",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 레깅스 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-pants",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 팬츠 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-tops",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 탑/브라 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-jacket",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 자켓/스웻 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-asia",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 아시아 핏 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-maternity",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "우먼 임산부 핏 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-men-pants",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "맨즈 팬츠 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-men-joggers",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "맨즈 조거&스웻 팬츠 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-men-tops",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "맨즈 탑(셔츠 제외) 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "guide-men-buttonDowns",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "맨즈 셔츠 사이즈 가이드 노출",
+  "guide": "size-guide"
+ },
+ {
+  "name": "content-item content-B active",
+  "kind": "HTML 클래스",
+  "stores": [
+   "JP"
+  ],
+  "where": "PDP Template Toggle Size Guide B Content 블록 HTML class",
+  "desc": "active를 붙이면 편집 화면에 B content 노출. 수정 후 active 삭제 필수",
+  "guide": "size-guide"
+ },
+ {
+  "name": "compression_level_1",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "착압감(着圧感) 1단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "compression_level_2",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "착압감(着圧感) 2단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "compression_level_3",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "착압감(着圧感) 3단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "compression_level_4",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "착압감(着圧感) 4단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "compression_level_5",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "착압감(着圧感) 5단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "support_level_1",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "서포트 1단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "support_level_2",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "서포트 2단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "support_level_3",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "서포트 3단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "support_level_4",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "서포트 4단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "support_level_5",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "서포트 5단계 표시",
+  "guide": "compression-support"
+ },
+ {
+  "name": "data-percenter",
+  "kind": "기타",
+  "stores": [
+   "US"
+  ],
+  "where": "PageFly 소재 프로그레스바 code editor",
+  "desc": "yoga·pilates·gym·run 게이지 수치(1~100)",
+  "guide": "progress-bar"
+ },
+ {
+  "name": "prd__desc-wrap / prd__desc-text",
+  "kind": "HTML 클래스",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 설명 HTML",
+  "desc": "상세페이지 강조 디스크립션 영역",
+  "guide": "description"
+ },
+ {
+  "name": "compare_fit",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 메타필드",
+  "desc": "Fit 비교 문구. 컴페어 페이지 노출 (Fast Simon 연동)",
+  "guide": "compare"
+ },
+ {
+  "name": "compare_key_features",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 메타필드",
+  "desc": "KEY FEATURES 요약. 상세페이지 Compare 섹션 노출",
+  "guide": "compare"
+ },
+ {
+  "name": "compare_designed_for",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 메타필드",
+  "desc": "Designed for 문구. 상세페이지 + 컴페어 페이지 노출",
+  "guide": "compare"
+ },
+ {
+  "name": "compare_product",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 메타필드",
+  "desc": "함께 비교할 상품 최대 2개. 1개 이상 선택 시 Compare 섹션 노출",
+  "guide": "compare"
+ },
+ {
+  "name": "prd_outline",
+  "kind": "HTML 클래스",
+  "stores": [
+   "AU"
+  ],
+  "where": "PageFly How Are They Different prdBox Image",
+  "desc": "해당 상품 이미지에 outline 표시",
+  "guide": "how-different"
+ },
+ {
+  "name": "#color_컬러이름",
+  "kind": "기타",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 Media 이미지 Alt text",
+  "desc": "예: #color_black. 컬러칩별 이미지 연동",
+  "guide": "product-images"
+ },
+ {
+  "name": "model_info_variant",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 variant 메타필드 (컬러별 맨 위 variant)",
+  "desc": "모델 신체 정보. 이름-키-사이즈, 여러 명이면 @썸네일위치@로 구분",
+  "guide": "model-info"
+ },
+ {
+  "name": "option__length",
+  "kind": "HTML 클래스",
+  "stores": [
+   "US"
+  ],
+  "where": "상세페이지 Custom liquid",
+  "desc": "인심(Length) 옵션 버튼. on = 기본 선택, data-url·data-label·data-name",
+  "guide": "inseam-option"
+ },
+ {
+  "name": "new-color__wrap / new-color__text",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG"
+  ],
+  "where": "상세페이지 Custom liquid",
+  "desc": "신규 컬러 안내 문구",
+  "guide": "new-color-text"
+ },
+ {
+  "name": "MEMBER_DC_숫자",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "회원 할인율(%) 멤버 프라이스. 대문자",
+  "guide": "member-price"
+ },
+ {
+  "name": "PICKY숫자",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "PICKY 번들 멤버 프라이스 할인 금액. 대문자",
+  "guide": "member-price"
+ },
+ {
+  "name": "SINGLE숫자",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "단품 멤버 프라이스 할인 금액. 대문자",
+  "guide": "member-price"
+ },
+ {
+  "name": "coupon_[쿠폰명]_[할인율]",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "할인율 쿠폰할인가 노출. 소문자",
+  "guide": "coupon-price"
+ },
+ {
+  "name": "coupon_price_[쿠폰명]_[할인금액]",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "금액 쿠폰할인가 노출. 소문자",
+  "guide": "coupon-price"
+ },
+ {
+  "name": "discount-customer-box",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG"
+  ],
+  "where": "상세페이지 Custom liquid",
+  "desc": "비회원 가입 쿠폰(S$10/S$15 off) 노출",
+  "guide": "coupon-box"
+ },
+ {
+  "name": "each-price-box / for-discount-each",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG"
+  ],
+  "where": "상세페이지 Custom liquid",
+  "desc": "번들 상품 개당(each) 가격 노출",
+  "guide": "coupon-box"
+ },
+ {
+  "name": "bundle-banner__container",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "상세페이지 Custom liquid",
+  "desc": "단품 상세페이지 번들 배너",
+  "guide": "bundle-banner"
+ },
+ {
+  "name": "desp-benefit",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 설명 HTML",
+  "desc": "상세페이지 혜택 문구(번들 배너 디자인)",
+  "guide": "bundle-banner"
+ },
+ {
+  "name": "recommendation-message__box",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG",
+   "AU"
+  ],
+  "where": "상품 설명 HTML",
+  "desc": "상황별·유형별 문구 박스. 강조는 discount-text",
+  "guide": "situation-message"
+ },
+ {
+  "name": "subtext",
+  "kind": "메타필드",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 메타필드",
+  "desc": "설명 문구. @로 줄바꿈",
+  "guide": "product-texts"
+ },
+ {
+  "name": "settext",
+  "kind": "메타필드",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 메타필드",
+  "desc": "세트 상품 문구. 타이틀 @ 본문",
+  "guide": "product-texts"
+ },
+ {
+  "name": "saletext",
+  "kind": "메타필드",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 메타필드",
+  "desc": "할인 문구",
+  "guide": "product-texts"
+ },
+ {
+  "name": "low_stock_display",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 variant 메타필드",
+  "desc": "참이면 재고 부족 알럿 노출",
+  "guide": "stock-alerts"
+ },
+ {
+  "name": "preorder_stock_display",
+  "kind": "메타필드",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 variant 메타필드",
+  "desc": "참이면 프리오더 알럿 노출",
+  "guide": "stock-alerts"
+ },
+ {
+  "name": "bundle:",
+  "kind": "기타",
+  "stores": [
+   "US"
+  ],
+  "where": "상세페이지 Description 블록 문구 앞",
+  "desc": "번들 할인 안내 문구로 표시 (현재 기능 OFF)",
+  "guide": "bundle-notice"
+ },
+ {
+  "name": "fit-info",
+  "kind": "HTML 클래스",
+  "stores": [
+   "US"
+  ],
+  "where": "상세페이지 Custom Liquid (True Fit Widget 위)",
+  "desc": "Size Fit 안내 문구",
+  "guide": "fit-info"
+ },
+ {
+  "name": "bundle-eligible",
+  "kind": "상품 태그",
+  "stores": [
+   "US"
+  ],
+  "where": "상품 태그",
+  "desc": "장바구니 팝업에 담은 수량별 번들 할인 문구 노출",
+  "guide": "cart-popup-message"
+ },
+ {
+  "name": "product-mini",
+  "kind": "HTML 클래스",
+  "stores": [
+   "SG"
+  ],
+  "where": "상세페이지 Custom liquid (Purchasing 위)",
+  "desc": "PC/MO 미니 배너",
+  "guide": "mini-banner"
+ },
+ {
+  "name": "custom_recommend",
+  "kind": "상품 태그",
+  "stores": [
+   "US",
+   "JP",
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "Search & Discovery에서 지정한 추천 상품 노출",
+  "guide": "cart-recommend"
+ },
+ {
+  "name": "complementary",
+  "kind": "상품 태그",
+  "stores": [
+   "JP"
+  ],
+  "where": "상품 태그",
+  "desc": "Search & Discovery complementary 추천상품(최소 4개) 노출",
+  "guide": "complementary"
+ },
+ {
+  "name": "ice / best / new color",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "상품 뱃지 표시. 대소문자 무관, new color 띄어쓰기 주의",
+  "guide": "shop-the-look"
+ },
+ {
+  "name": "gift_card",
+  "kind": "상품 태그",
+  "stores": [
+   "SG"
+  ],
+  "where": "상품 태그",
+  "desc": "기프트카드 판별. 일반 상품과 함께 구매 불가",
+  "guide": "gift-card"
+ }
+]

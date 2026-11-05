@@ -1,0 +1,107 @@
+---
+title: GWP 세팅 개요 · 세팅 전 확인 사항
+area: promo
+group: GWP
+order: 10
+summary: 메타오브젝트(GWP · GWP Condition) 기반 사은품 증정(GWP) 세팅의 전체 단계와, 세팅 전에 확인할 운영 조건을 정리합니다.
+tools: [Shopify Admin, Metaobjects, Checkout Blocks]
+keywords: [GWP, GWP Condition, gwp_condition, 사은품, 세팅 전 확인 사항, Flow, 번들앱, gift-card]
+related: [gwp-gift-product, gwp-conditions, gwp-rules, gwp-cart-edit, gwp-checkout-ui, gwp-validation, gwp-wrap-up]
+stores:
+  US: { label: GWP 세팅 }
+  JP: { label: GWP 세팅, updated: "2026-03" }
+  SG: { label: GWP 세팅 }
+---
+
+<DevNote>
+US(8. 체크아웃 페이지), JP(5. 체크아웃 페이지), SG(13. GWP 세팅)의 GWP는 같은 메타오브젝트 기반 시스템입니다. 스토어별 차이는 각 문서의 `<Store>` 블록에 나눠 두었습니다.
+SG의 "11. 특정 프로모션 세팅 - GWP 옵션 세팅"(`gwp-gift` 태그 + 전용 컬렉션)은 별도 문서(gwp-option-sg)로 옮겼습니다.
+</DevNote>
+
+## 전체 단계
+
+<Store only="US">
+아래 a)~e) 단계를 모두 세팅합니다.
+
+1. a) GWP 사은품 태그 세팅
+2. b) GWP 조건 설정
+3. c) 카트에 담긴 GWP 옵션 변경 기능 활성화 설정
+4. d) GWP UI 기능 활성화 설정
+5. e) GWP 누락 시 결제 차단 기능 수동 세팅
+</Store>
+
+<Store only="JP">
+아래 a)~f) 단계를 모두 세팅합니다. 체크아웃 안내배너는 별도 문서(체크아웃 안내 배너)를 참고합니다.
+
+1. a) GWP 사은품 태그 세팅
+2. b) GWP 조건 설정
+3. c) 카트에 담긴 GWP 옵션 변경 기능 활성화 설정
+4. d) GWP UI 기능 활성화 설정
+5. e) GWP 누락 시 결제 차단 기능 수동 세팅
+6. f) 이벤트 종료 후 필수 작업
+</Store>
+
+<Store only="SG">
+<Callout type="warn" title="1~5단계가 모두 세팅되어야 이벤트가 정상 동작합니다" />
+
+1. GWP 사은품 태그 세팅
+2. GWP 조건 설정
+3. 카트에 담긴 GWP 옵션 변경 기능 활성화 설정
+4. GWP UI 기능 활성화 설정
+5. GWP 누락 방지 기능 수동 세팅 (=결제차단)
+6. 이벤트 종료 후 필수 작업
+</Store>
+
+<Store only="JP,SG">
+## GWP 세팅 전 확인 사항
+
+1. 동일 기간 내 GWP 이벤트는 **1개만** 운영할 수 있습니다. 기간이 겹치는 이벤트가 있다면 아래를 먼저 확인합니다.
+2. 사은품 지급 방식을 먼저 결정합니다.
+
+   | 지급 방식 | 조건 | GWP 구현 |
+   |---|---|---|
+   | 조건 충족 시 사은품을 1개만 지급 | 두 이벤트의 Condition Type이 동일 (예: 둘 다 금액 기준) | 가능 |
+   | 조건 충족 시 사은품을 1개만 지급 | 두 이벤트의 Condition Type이 다름 | 불가. Flow 또는 번들앱 사용 필요 |
+   | 조건 충족 시 사은품을 각각 모두 지급 | - | 불가. Flow 또는 번들앱 사용 필요 |
+
+   <Store only="JP">Condition Type이 다른 경우의 예: 조건 A는 금액+상품 기준, 조건 B는 금액+컬렉션 기준</Store>
+   <Store only="SG">Condition Type이 다른 경우의 예: A는 금액+상품 기준, B는 상품 기준</Store>
+3. GWP와 병행 운영이 필요하면 대안을 함께 활용합니다. 예: 이벤트 중 하나는 GWP, 나머지는 Flow 또는 번들앱으로 진행합니다.
+</Store>
+
+<Store only="SG">
+4. gift-card 주문 건은 제외하고 사은품이 지급됩니다. 기준 E-Gift 아이디는 `9726266376506` 입니다.
+</Store>
+
+## GWP와 GWP Condition 구조 (1:N)
+
+<Path>Content &gt; Metaobjects</Path>
+
+GWP와 GWP Condition은 1:N 포함 관계입니다.
+
+| 메타오브젝트 | 의미 | 개수 |
+|---|---|---|
+| GWP (`gwp`) | 하나의 GWP 캠페인 | 1개 세팅 |
+| GWP Condition (`gwp_condition`) | 해당 캠페인에 포함되는 지급 조건 | 조건별로 N개 세팅 |
+
+GWP 안에 `gwp_condition`에서 만든 조건을 여러 개 넣을 수 있습니다.
+
+<Store only="US">
+<Shot src="/us/slides/138.jpg" />
+</Store>
+
+<Store only="JP">
+<Shot src="/jp/slides/073.jpg" />
+</Store>
+
+<Store only="SG">
+<Callout type="info" title="매 이벤트마다">
+GWP는 매 이벤트마다 **수정**하고, GWP Condition은 매 이벤트마다 **새로 생성**합니다.
+</Callout>
+</Store>
+
+<Store only="US">
+<DevNote>
+US 원본 슬라이드에는 일부 영역에 "해당 영역은 사용안함" 표시가 있습니다. US는 현재 amount 조건만 쓰고 "추후 조건 더 늘어날 예정"이라고 되어 있습니다(GWP 조건 설정 문서 참고).
+</DevNote>
+</Store>

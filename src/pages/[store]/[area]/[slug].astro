@@ -1,0 +1,22 @@
+---
+import Base from '../../../layouts/Base.astro';
+import DocView from '../../../components/DocView.astro';
+import { STORES, type StoreCode } from '../../../config';
+import { allGuides, slugOf, storesOf, href, type Guide } from '../../../lib/guides';
+
+export async function getStaticPaths() {
+  const all = await allGuides();
+  return all.flatMap((g) =>
+    storesOf(g).map((s) => ({
+      params: { store: s.toLowerCase(), area: g.data.area, slug: slugOf(g) },
+      props: { guide: g, store: s },
+    })),
+  );
+}
+const { guide, store } = Astro.props as { guide: Guide; store: StoreCode };
+const alternates: Record<string, string> = { dev: href('dev', guide) };
+for (const s of storesOf(guide)) alternates[s] = href(s, guide);
+---
+<Base title={`${guide.data.stores[store]?.label ?? guide.data.title} · ${store}`} store={store} alternates={alternates}>
+  <DocView guide={guide} store={store} />
+</Base>

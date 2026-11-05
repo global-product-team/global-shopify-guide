@@ -1,0 +1,9 @@
+---
+/** type: warn(금지·주의) | info(참고) */
+interface Props { type?: 'warn' | 'info'; title: string }
+const { type = 'info', title } = Astro.props;
+---
+<div class={`callout callout--${type}`}>
+  <span class="callout__ic">{type === 'warn' ? '!' : 'i'}</span>
+  <div><b>{title}</b><slot /></div>
+</div>

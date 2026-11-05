@@ -1,0 +1,29 @@
+---
+title: 기프트카드 동시 구매 제한
+area: pdp
+group: 기타
+order: 30
+summary: gift_card 태그가 있는 상품은 일반 상품과 함께 구매할 수 없도록 코드에서 판별합니다.
+tools: [Shopify Admin]
+keywords: [기프트카드, gift_card, gift card]
+related: []
+stores:
+  SG: { label: 기프트카드와 일반 상품 함께 구매 불가 }
+---
+
+<Store only="SG">
+## 태그 설정
+
+<Path>Shopify &gt; Products &gt; 기프트카드 상품 &gt; 태그</Path>
+
+<Steps>
+1. 기프트카드 상품의 태그에 `gift_card`가 있는지 확인합니다. 코드에서 기프트카드 여부는 이 태그로 판별합니다.
+   <Shot src="/sg/slides/139.jpg" />
+</Steps>
+
+<Callout type="info" title="기프트카드 상품이 바뀌면 태그만 추가">나중에 기프트카드 상품이 바뀌더라도 새 상품에 `gift_card` 태그만 추가하면 됩니다.</Callout>
+
+<DevNote>
+SG 원본 장표 경로가 "customize &gt; 상세페이지 배너"로 되어 있으나 배너 장표에서 복사된 것으로 보여 상품 태그 경로로 고쳤습니다.
+</DevNote>
+</Store>

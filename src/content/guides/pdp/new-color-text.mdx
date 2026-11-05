@@ -1,0 +1,56 @@
+---
+title: 신규 컬러 안내 문구
+area: pdp
+group: 옵션 · 컬러칩
+order: 60
+summary: 상세페이지에 "New colors added — ..." 신규 컬러 안내 문구를 Custom liquid로 추가합니다.
+tools: [Theme Customize]
+keywords: [신규 컬러, new-color__wrap, new-color__text, set-product, Custom liquid, Product page Reels]
+related: [swatch, color-chip]
+stores:
+  SG: { label: 상세페이지 신규컬러 추가 }
+---
+
+<Store only="SG">
+## Custom liquid 추가
+
+<Path>Online Store &gt; Themes &gt; Customize &gt; 문구를 넣을 상세페이지</Path>
+
+<Steps>
+1. 테마 편집하기를 클릭합니다.
+2. 신규 컬러 텍스트를 추가할 상품명을 입력하고, 검색된 상품을 클릭합니다.
+   <Shot src="/sg/slides/150.jpg" />
+3. "블록 추가" 버튼을 클릭하고 "Custom liquid"를 클릭합니다.
+   <Shot src="/sg/slides/151.jpg" />
+4. Liquid code 작성란에 아래 코드를 **전체** 붙여넣고, 컬러 이름만 상품의 신규 컬러에 맞게 수정합니다.
+   <Shot src="/sg/slides/152.jpg" />
+5. 작성한 Custom liquid 블록을 드래그해 `Product page Reels` 블록 아래에 넣습니다.
+   <Shot src="/sg/slides/153.jpg" />
+6. 저장한 뒤 라이브에 잘 반영되었는지 확인합니다.
+</Steps>
+
+단품 상품 예시입니다.
+
+```liquid
+<div class="new-color__wrap{% if product.title contains 'SET' %} set-product{% endif %}">
+   <p class="new-color__text">
+     New colors added — Ivory, Butter, Wine now available
+   </p>
+</div>
+```
+
+세트 상품 예시입니다. `p` 태그 순서가 세트 안 상품 진열 순서와 같습니다. 상품 개수만큼 `p` 태그를 복제하고 신규 컬러명을 수정합니다.
+
+```liquid
+<div class="new-color__wrap{% if product.title contains 'SET' %} set-product{% endif %}">
+   <p class="new-color__text">
+     New colors added — Ivory, Butter, Wine now available
+   </p>
+   <p class="new-color__text">
+     New colors added — Red, Yellow, Black now available
+   </p>
+</div>
+```
+
+<Callout type="warn" title="코드는 전체 복사">코드는 반드시 전체를 복사해서 넣고, 컬러 부분(원본에서 빨간색 텍스트)만 바꿉니다.</Callout>
+</Store>

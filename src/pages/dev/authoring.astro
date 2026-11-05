@@ -1,0 +1,392 @@
+---
+/**
+ * 작성 가이드 (/dev/authoring/) — 문서를 쓰는 프로덕트팀용.
+ * 컴포넌트마다 "코드"와 "실제 보이는 모습"을 나란히 보여줍니다. 미리보기는 진짜 컴포넌트로 렌더링됩니다.
+ * 개발자 화면(/dev/) 아래라서 Cloudflare Access의 guide-dev 그룹만 볼 수 있습니다.
+ */
+import Base from '../../layouts/Base.astro';
+import * as G from '../../components/guide';
+import { STORES, AREAS, AREA_INFO } from '../../config';
+
+// 미리보기를 개발자 모드로 렌더링 (Store 블록 표시, DevNote 표시)
+(Astro.locals as any).mode = 'dev';
+(Astro.locals as any).store = undefined;
+
+const alternates = Object.fromEntries([...STORES.map((s) => [s, `/${s.toLowerCase()}/`]), ['dev', '/dev/authoring/']]);
+
+const SECTIONS = [
+  ['flow', '작성 흐름'],
+  ['file', '파일 위치'],
+  ['front', '머리말 (frontmatter)'],
+  ['comp', '컴포넌트'],
+  ['md', '기본 문법'],
+  ['write', '문장 규칙'],
+  ['img', '이미지'],
+  ['tags', '태그 · 메타필드 사전'],
+  ['check', '검사 오류 해결'],
+  ['tpl', '새 문서 템플릿'],
+] as const;
+
+const COMPS = [
+  ['c-store', 'Store'], ['c-path', 'Path'], ['c-steps', 'Steps'], ['c-callout', 'Callout'],
+  ['c-shot', 'Shot'], ['c-old', 'OldVersion'], ['c-devnote', 'DevNote'], ['c-code', '코드 블록'],
+] as const;
+
+const code = {
+  store: `<Store only="US">
+US 페이지에만 보이는 내용
+</Store>
+
+<Store only="SG,AU">
+SG, AU 페이지에 똑같이 보이는 내용
+</Store>`,
+  path: `<Path>Shopify &gt; Online Store &gt; Themes &gt; Customize</Path>`,
+  steps: `<Steps>
+1. 상품 상세의 **Metafields** 영역으로 이동합니다.
+2. \`Core Check\` 값을 \`true\`로 바꿉니다.
+3. 저장 후 스토어에서 확인합니다.
+</Steps>`,
+  callout: `<Callout type="warn" title="SKU 삭제 금지">
+삭제하면 재고 연동이 끊어집니다.
+</Callout>
+
+<Callout type="info" title="원복할 때는 false로 변경" />`,
+  shot: `<Shot src="/us/slides/008.jpg" />
+<Shot src="/us/img/core-check.png" caption="저장 버튼 위치" />`,
+  old: `<OldVersion version="v250522" title="초기 세팅 방식">
+예전 방식 설명. 기본으로 접혀 있습니다.
+</OldVersion>`,
+  devnote: `<DevNote>
+원본 PPT 12번 슬라이드의 경로가 다른 장표에서 복사돼 있어 수정함.
+</DevNote>`,
+  codeblock: "```html\n<div class=\"color-title-custom\">첫번째 타이틀</div>\n```",
+  md: `## 소제목 (오른쪽 목차에 나옴)
+### 작은 제목
+
+**굵게**, \`코드나 값\`, [링크](https://admin.shopify.com)
+
+- 목록
+- 목록
+
+| 항목 | 값 |
+|---|---|
+| 태그 | gwp |`,
+  front: `---
+title: 컬러칩 분리                 # 공통 기능 이름
+area: pdp                          # 영역 (폴더 이름과 같아야 함)
+group: 옵션 · 컬러칩               # 같은 영역 안 소분류. 없으면 생략
+order: 10                          # 그룹 안 순서 (작을수록 위)
+summary: 한 문장 설명. 목록과 검색 결과에 나옵니다.
+tools: [Shopify Admin]
+keywords: [Core Check, New Color Chip]
+related: [swatch]
+stores:
+  US: { label: 스페셜 컬러 세팅 }
+  JP: { label: NEW 컬러칩 분리 }
+  SG: { version: v2026.01 }
+  AU: {}
+---`,
+  tags: `[
+  {
+    "name": "Core Check",
+    "kind": "메타필드",
+    "stores": ["US"],
+    "where": "상품 variant 메타필드",
+    "desc": "true면 스페셜 컬러로 분리",
+    "guide": "color-chip"
+  }
+]`,
+  tpl: `---
+title: 기능 이름
+area: pdp
+group: 기본
+order: 10
+summary: 이 기능이 무엇을 하는지 한 문장.
+tools: [Shopify Admin]
+keywords: []
+related: []
+stores:
+  US: {}
+  JP: {}
+---
+
+## 언제 쓰나요
+
+한두 문장으로 설명합니다.
+
+## 세팅 순서
+
+<Store only="US">
+<Path>Shopify &gt; Products &gt; 상품</Path>
+
+<Steps>
+1. 첫 번째 단계
+2. 두 번째 단계
+</Steps>
+</Store>
+
+<Store only="JP">
+JP는 순서가 다르면 여기에 따로 씁니다.
+</Store>
+
+<Callout type="warn" title="주의할 점" />`,
+};
+
+const FRONT = [
+  ['title', '필수', '공통 기능 이름. 스토어마다 부르는 이름이 다르면 stores의 label로'],
+  ['area', '필수', `영역 값. 파일이 들어 있는 폴더 이름과 같아야 합니다`],
+  ['summary', '필수', '한 문장 설명. 목록·검색 결과에 나옵니다'],
+  ['stores', '필수', '이 문서가 있는 스토어. 여기 적은 스토어에만 페이지가 생깁니다'],
+  ['group', '선택', '같은 영역 안 소분류. 목록에서 묶여 보입니다'],
+  ['order', '선택', '그룹 안 순서. 작을수록 위'],
+  ['tools', '선택', 'PageFly, Shopify Admin, Theme Customize, Metaobjects …'],
+  ['keywords', '선택', '검색에 걸렸으면 하는 태그·메타필드·클래스명'],
+  ['related', '선택', '관련 문서의 파일 이름(확장자 제외)'],
+];
+const STORE_FIELDS = [
+  ['updated', '보통은 비워 둡니다(Git 커밋 날짜로 자동 계산). 직접 적으면 자동 값과 비교해 더 최근 날짜를 씁니다. "2026-11-06" 형식, 따옴표 필수. 6개월이 지나면 \'확인 필요\' 표시'],
+  ['label', '그 스토어에서 부르는 이름이 다를 때'],
+  ['version', '템플릿 이름에 버전이 있을 때 (예: v26/03/30)'],
+  ['status', '지원 종료된 기능이면 deprecated'],
+];
+const ERRORS = [
+  ['area 값 오류', 'area에 아래 영역 표에 없는 값을 썼어요. 철자를 확인하세요.'],
+  ['폴더와 area 불일치', '파일을 다른 영역 폴더에 넣었어요. 폴더를 옮기거나 area를 고치세요.'],
+  ['<Store only="…"> 의 XX가 frontmatter stores에 없음', 'stores에 그 스토어를 추가하세요. 예: JP: {}'],
+  ['updated 형식 오류', '날짜를 "2026-11-06"처럼 따옴표로 감싸세요.'],
+  ['허용되지 않은 컴포넌트', '대문자로 시작하는 태그는 이 페이지의 컴포넌트만 쓸 수 있어요. 오타인지 확인하세요.'],
+  ['import 문 금지', '컴포넌트는 자동으로 제공돼요. 맨 위 import 줄을 지우세요.'],
+  ['이미지 파일 없음', 'Shot의 src 경로에 파일이 없어요. public 폴더 아래 경로와 대소문자를 확인하세요.'],
+  ['MDX 오류', '태그를 닫지 않았거나, 본문에 < 또는 { 를 그대로 썼어요. &lt; 또는 코드(`…`)로 감싸세요.'],
+];
+---
+<Base title="작성 가이드 · DEV" store="dev" alternates={alternates}>
+  <div class="wrap layout layout--two au">
+    <nav class="side au-side" aria-label="작성 가이드 목차">
+      <a class="au-back" href="/dev/">← 기능 매트릭스</a>
+      <ol>
+        {SECTIONS.map(([id, t]) => (
+          <li>
+            <a href={`#${id}`}>{t}</a>
+            {id === 'comp' && <ol>{COMPS.map(([cid, ct]) => <li><a href={`#${cid}`}>{ct}</a></li>)}</ol>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <article class="doc au-doc">
+      <div class="eyebrow">개발자 화면 · 프로덕트팀</div>
+      <h1 class="page">가이드 문서 작성 방법</h1>
+      <p class="lede">문서 하나가 기능 하나입니다. 스토어마다 파일을 따로 만들지 않고, 한 파일 안에서 스토어별 차이를 나눠 씁니다. 아래 컴포넌트는 왼쪽 코드를 그대로 복사해 쓰면 오른쪽처럼 보입니다.</p>
+
+      <div class="prose">
+        <!-- 1 -->
+        <h2 id="flow">작성 흐름</h2>
+        <G.Steps>
+          <ol>
+            <li><b>파일 열기 또는 만들기</b> — <code>src/content/guides/영역/기능이름.mdx</code></li>
+            <li><b>머리말 작성</b> — 제목, 영역, 어느 스토어 문서인지 (수정일은 자동)</li>
+            <li><b>본문 작성</b> — 아래 컴포넌트로 스토어별 내용, 경로, 단계, 주의사항, 이미지</li>
+            <li><b>검사</b> — 터미널에서 <code>node scripts/validate.mjs</code> → "오류 0개" 확인</li>
+            <li><b>미리보기</b> — <code>npm run dev</code> 후 <code>localhost:4321/dev/영역/기능이름/</code>에서 4개 스토어 비교 확인</li>
+            <li><b>반영</b> — PR을 올리고 merge하면 자동 배포됩니다</li>
+          </ol>
+        </G.Steps>
+        <G.Callout type="info" title="수정일은 자동으로 들어갑니다">merge된 커밋 날짜로 스토어별 수정일이 계산됩니다. JP 블록만 고치면 JP만, 공통 문단을 고치면 모든 스토어 날짜가 바뀝니다. 이미지 파일만 교체해도 반영됩니다. 날짜를 직접 지정하고 싶을 때만 <code>updated</code>를 적으세요(더 최근 값이 쓰입니다).</G.Callout>
+
+        <!-- 2 -->
+        <h2 id="file">파일 위치</h2>
+        <p>영역 폴더 안에 <code>영문-소문자-하이픈.mdx</code> 이름으로 만듭니다. 파일 이름이 주소가 됩니다. 예: <code>pdp/color-chip.mdx</code> → <code>/us/pdp/color-chip/</code></p>
+        <table>
+          <thead><tr><th>폴더 (area)</th><th>화면 이름</th><th>들어가는 것</th></tr></thead>
+          <tbody>{AREAS.map((a) => <tr><td><code>{a}</code></td><td>{AREA_INFO[a].title}</td><td>{AREA_INFO[a].desc}</td></tr>)}</tbody>
+        </table>
+
+        <!-- 3 -->
+        <h2 id="front">머리말 (frontmatter)</h2>
+        <p>파일 맨 위 <code>---</code> 사이에 씁니다. 들여쓰기는 스페이스 2칸입니다.</p>
+        <pre><code set:text={code.front} /></pre>
+        <table>
+          <thead><tr><th>필드</th><th></th><th>설명</th></tr></thead>
+          <tbody>{FRONT.map(([k, r, d]) => <tr><td><code>{k}</code></td><td class={r === '필수' ? 'au-req' : 'au-opt'}>{r}</td><td>{d}</td></tr>)}</tbody>
+        </table>
+        <h3>stores 안에 쓰는 값</h3>
+        <table>
+          <thead><tr><th>필드</th><th>설명</th></tr></thead>
+          <tbody>{STORE_FIELDS.map(([k, d]) => <tr><td><code>{k}</code></td><td>{d}</td></tr>)}</tbody>
+        </table>
+        <p>정보가 없는 스토어는 <code>AU: {'{}'}</code>처럼 빈 괄호로 둡니다.</p>
+
+        <!-- 4 -->
+        <h2 id="comp">컴포넌트</h2>
+        <p>import 없이 바로 씁니다. 대문자로 시작하는 태그는 아래 8가지만 쓸 수 있습니다.</p>
+
+        <section class="au-comp" id="c-store">
+          <h3><code>&lt;Store&gt;</code> 스토어별 내용</h3>
+          <p>지정한 스토어 페이지에만 나옵니다. 블록 밖 내용은 모든 스토어 공통입니다. 다른 스토어 페이지 HTML에는 아예 들어가지 않습니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.store} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기 · 개발자 화면</span>
+              <G.Store only="US"><p>US 페이지에만 보이는 내용</p></G.Store>
+              <G.Store only="SG,AU"><p>SG, AU 페이지에 똑같이 보이는 내용</p></G.Store>
+            </div>
+          </div>
+          <G.Callout type="warn" title="only에 쓴 스토어는 머리말 stores에도 있어야 합니다" />
+        </section>
+
+        <section class="au-comp" id="c-path">
+          <h3><code>&lt;Path&gt;</code> 관리자 화면 경로</h3>
+          <p>메뉴 이동 경로. <code>&gt;</code> 기호는 <code>&amp;gt;</code>로 씁니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.path} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기</span><G.Path>Shopify &gt; Online Store &gt; Themes &gt; Customize</G.Path></div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-steps">
+          <h3><code>&lt;Steps&gt;</code> 단계</h3>
+          <p>안에 번호 목록을 쓰면 번호가 붙은 단계로 보입니다. 위아래로 빈 줄을 꼭 둡니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.steps} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기</span>
+              <G.Steps><ol><li>상품 상세의 <b>Metafields</b> 영역으로 이동합니다.</li><li><code>Core Check</code> 값을 <code>true</code>로 바꿉니다.</li><li>저장 후 스토어에서 확인합니다.</li></ol></G.Steps>
+            </div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-callout">
+          <h3><code>&lt;Callout&gt;</code> 주의 · 참고</h3>
+          <p><code>type="warn"</code>은 금지·주의, <code>type="info"</code>는 참고. 본문이 없으면 <code>/&gt;</code>로 닫습니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.callout} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기</span>
+              <G.Callout type="warn" title="SKU 삭제 금지">삭제하면 재고 연동이 끊어집니다.</G.Callout>
+              <G.Callout type="info" title="원복할 때는 false로 변경" />
+            </div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-shot">
+          <h3><code>&lt;Shot&gt;</code> 이미지</h3>
+          <p>파일은 <code>public/스토어/</code> 아래에 둡니다. 스토어 폴더 아래여야 그 스토어 권한이 이미지에도 적용됩니다. <code>caption</code>은 선택입니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.shot} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기 · 개발자 화면은 파일 경로 표시</span><G.Shot src="/us/slides/008.jpg" /></div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-old">
+          <h3><code>&lt;OldVersion&gt;</code> 이전 버전</h3>
+          <p>지원 종료됐지만 남겨 둘 방식. 접힌 상태로 보입니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.old} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기</span><G.OldVersion version="v250522" title="초기 세팅 방식">예전 방식 설명. 기본으로 접혀 있습니다.</G.OldVersion></div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-devnote">
+          <h3><code>&lt;DevNote&gt;</code> 개발 메모</h3>
+          <p>개발자 화면(<code>/dev/</code>)에서만 보입니다. 마케터가 보는 스토어 페이지에는 나오지 않습니다. 원본 오류, 확인 필요 사항, 통일 제안을 남깁니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.devnote} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기 · 개발자 화면</span><G.DevNote>원본 PPT 12번 슬라이드의 경로가 다른 장표에서 복사돼 있어 수정함.</G.DevNote></div>
+          </div>
+        </section>
+
+        <section class="au-comp" id="c-code">
+          <h3>코드 블록</h3>
+          <p>붙여 넣을 HTML·코드는 백틱 3개로 감쌉니다. 복사 버튼이 자동으로 붙습니다.</p>
+          <div class="au-pair">
+            <pre><code set:text={code.codeblock} /></pre>
+            <div class="au-prev"><span class="au-prev__tag">미리보기</span><pre><code set:text={'<div class="color-title-custom">첫번째 타이틀</div>'} /></pre></div>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <h2 id="md">기본 문법</h2>
+        <p>나머지는 일반 마크다운입니다. <code>##</code> 소제목은 문서 오른쪽 목차에 자동으로 들어갑니다.</p>
+        <pre><code set:text={code.md} /></pre>
+
+        <!-- 6 -->
+        <h2 id="write">문장 규칙</h2>
+        <ul>
+          <li>"~해 주세요!" 대신 <b>"~합니다."</b>로 씁니다. 느낌표, 이모티콘은 쓰지 않습니다.</li>
+          <li>버튼·메뉴 이름은 화면에 보이는 그대로 씁니다. 예: <code>Unsync section</code>, <code>Select from library</code></li>
+          <li>금지 사항("SKU 삭제 금지", "원본 수정 금지")은 반드시 <code>Callout type="warn"</code>으로 씁니다.</li>
+          <li>값·태그·클래스명은 <code>`백틱`</code>으로 감싸서 복사하기 쉽게 합니다.</li>
+          <li>확실하지 않은 내용은 본문 대신 <code>DevNote</code>에 남기고 확인 후 옮깁니다.</li>
+        </ul>
+
+        <!-- 7 -->
+        <h2 id="img">이미지</h2>
+        <ul>
+          <li><b>같은 자리 캡처 교체:</b> 같은 파일 이름으로 덮어쓰면 끝. 문서는 고치지 않아도 됩니다.</li>
+          <li><b>새 이미지:</b> <code>public/us/img/기능-1.png</code>처럼 넣고 <code>Shot</code>의 <code>src</code>를 그 경로로 씁니다. <code>public</code>은 빼고 <code>/us/img/…</code>로 씁니다.</li>
+          <li>개발자 화면에서는 이미지 아래에 실제 파일 경로가 보여서, 어느 파일을 바꿔야 하는지 바로 찾을 수 있습니다.</li>
+        </ul>
+
+        <!-- 8 -->
+        <h2 id="tags">태그 · 메타필드 사전</h2>
+        <p>각 스토어의 "태그 · 메타필드 사전" 화면에 나오는 목록입니다. <code>src/data/tags/영역.json</code>에 항목을 추가합니다.</p>
+        <pre><code set:text={code.tags} /></pre>
+        <p><code>kind</code>: 상품 태그 · 메타필드 · HTML 클래스 · 메뉴 라벨 · 할인 태그 · 쿠폰 코드 · 기타 / <code>guide</code>: 연결할 문서 파일 이름</p>
+
+        <!-- 9 -->
+        <h2 id="check">검사 오류 해결</h2>
+        <p><code>node scripts/validate.mjs</code>가 알려 주는 메시지와 해결 방법입니다.</p>
+        <table>
+          <thead><tr><th>메시지</th><th>해결</th></tr></thead>
+          <tbody>{ERRORS.map(([k, d]) => <tr><td><code>{k}</code></td><td>{d}</td></tr>)}</tbody>
+        </table>
+
+        <!-- 10 -->
+        <h2 id="tpl">새 문서 템플릿</h2>
+        <p>새 파일을 만들 때 통째로 복사해서 시작하세요.</p>
+        <pre><code set:text={code.tpl} /></pre>
+      </div>
+    </article>
+  </div>
+
+  <style>
+    .au-side { font-size: 13.5px; }
+    .au-side ol { list-style: none; margin: 0; padding: 0; }
+    .au-side ol ol { margin: 2px 0 6px 10px; border-left: 1px solid var(--line); }
+    .au-side a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+    .au-side ol ol a { padding: 3px 10px; font-size: 12.5px; font-family: var(--f-mono); }
+    .au-side a:hover, .au-side a.on { background: var(--surface); color: var(--fg); }
+    .au-back { margin-bottom: 10px; color: var(--fg) !important; font-weight: 500; }
+    .au-doc { min-width: 0; max-width: 1080px; }
+    /* 코드와 미리보기를 나란히 두려고 본문 폭을 넓힘. 문단은 읽기 좋은 폭 유지 */
+    .au-doc .prose { max-width: none; }
+    .au-doc .prose > p, .au-doc .prose > ul, .au-doc .au-comp > p { max-width: 76ch; }
+    .au-doc .prose h2 { scroll-margin-top: 90px; }
+    .au-comp { scroll-margin-top: 90px; padding: 22px 0 6px; border-top: 1px solid var(--line); }
+    .au-comp h3 { margin-top: 0; }
+    .au-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 12px 0; }
+    .au-pair > pre, .au-pair > :global(.codewrap) { margin: 0; }
+    .au-prev { position: relative; padding: 34px 18px 14px; border: 1px dashed var(--line); border-radius: 10px; min-width: 0; }
+    .au-prev__tag { position: absolute; top: 9px; left: 12px; font-size: 11px; color: var(--faint); letter-spacing: .02em; }
+    .au-prev > :global(*:last-child) { margin-bottom: 0; }
+    .au-prev :global(.shot img) { max-height: 240px; width: auto; max-width: 100%; }
+    .au-req { color: var(--stale); font-weight: 600; white-space: nowrap; }
+    .au-opt { color: var(--faint); white-space: nowrap; }
+    @media (max-width: 1000px) { .au-pair { grid-template-columns: minmax(0, 1fr); } }
+    .au-doc :global(:not(pre) > code) { overflow-wrap: anywhere; }
+    .au-doc :global(.codewrap), .au-doc pre { max-width: 100%; }
+    @media (max-width: 860px) { .au-side { display: none; } }
+  </style>
+
+  <script is:inline>
+    /* 목차: 지금 보고 있는 섹션 표시 */
+    (() => {
+      const links = [...document.querySelectorAll('.au-side a[href^="#"]')];
+      const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('on'));
+        map.get(e.target.id)?.classList.add('on');
+      }), { rootMargin: '-90px 0px -70% 0px' });
+      map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+  </script>
+</Base>

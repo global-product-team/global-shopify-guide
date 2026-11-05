@@ -1,0 +1,86 @@
+---
+title: 추천 상품 지정 (custom_recommend)
+area: pdp
+group: 추천
+order: 10
+summary: custom_recommend 태그와 Search & Discovery 앱으로 특정 상품의 추천 상품(장바구니 팝업 하단 추천 영역)을 직접 지정합니다.
+tools: [Shopify Admin, Search & Discovery]
+keywords: [custom_recommend, 추천 상품, 장바구니 팝업, Search & Discovery, Recommendations]
+related: [complementary, cart-popup-message, shop-the-look]
+stores:
+  US: { label: 추천 상품 지정 }
+  JP: { label: 장바구니 팝업 하단 추천 영역 제품 지정, updated: "2026-03" }
+  SG: { label: 장바구니 제품 추가 시 노출되는 팝업 추천 영역 }
+---
+
+상품에 `custom_recommend` 태그를 달고, Search & Discovery 앱에서 그 상품에 보여줄 추천 상품을 지정합니다. 태그가 없는 상품은 Shopify 기본 추천 로직을 따릅니다.
+
+## 1. 태그 추가
+
+<Path>Shopify &gt; Products &gt; 추천 상품을 지정할 상품 &gt; 태그</Path>
+
+<Store only="US">
+<Steps>
+1. 추천 상품을 직접 지정할 상품에 `custom_recommend` 태그를 추가합니다.
+   <Shot src="/us/slides/058.jpg" />
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. 추천 상품을 직접 지정할 상품에 `custom_recommend` 태그를 추가합니다.
+   <Shot src="/jp/slides/055.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 추천 상품을 직접 지정할 상품에 `custom_recommend` 태그를 추가합니다.
+   <Shot src="/sg/slides/136.jpg" />
+</Steps>
+</Store>
+
+## 2. 추천 상품 지정
+
+<Path>Shopify &gt; Apps &gt; Search & Discovery &gt; 추천</Path>
+
+<Store only="US">
+<Steps>
+1. Search & Discovery 앱에서 추천 상품 지정이 필요한 상품을 검색합니다.
+   <Shot src="/us/slides/059.jpg" />
+2. 추천 상품을 지정합니다.
+   <Shot src="/us/slides/060.jpg" />
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. Search & Discovery 앱을 클릭하고 추천 메뉴를 클릭합니다.
+   <Shot src="/jp/slides/056.jpg" />
+2. 추천 영역 제품 지정이 필요한 상품을 검색합니다.
+3. 해당 제품에 추천 제품을 추가합니다.
+   <Shot src="/jp/slides/057.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. Search & Discovery 앱에서 추천 상품을 지정할 상품을 클릭합니다.
+   <Shot src="/sg/slides/137.jpg" />
+2. 추천 상품을 세팅합니다.
+</Steps>
+
+<DevNote>
+SG 원본 장표 경로가 "customize &gt; 상세페이지 배너"로 되어 있는데, 앞의 배너 장표에서 복사된 것으로 보입니다. 실제 작업 위치는 상품 태그와 Search & Discovery 앱입니다. 원본 "earch & Discovery"도 오타입니다.
+</DevNote>
+</Store>
+
+<DevNote>
+US 원본은 "13. 추천 상품 지정"으로만 되어 있고 어느 영역(장바구니 팝업인지 상세 하단 추천인지)인지 명시되어 있지 않지만, JP·SG의 장바구니 팝업 추천과 같은 `custom_recommend` + Search & Discovery 방식이라 한 문서로 묶었습니다. JP의 상세 하단 추천상품(complementary)은 별도 문서입니다.
+</DevNote>
+
+<Store only="JP">
+<DevNote>
+2026-10-29 JP 스토어 확인: `custom_recommend` 태그가 붙은 상품 0개. 지금은 쓰지 않고 필요할 때 다시 사용하는 기능입니다.
+</DevNote>
+</Store>

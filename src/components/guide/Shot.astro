@@ -1,0 +1,22 @@
+---
+/**
+ * 이미지.
+ *   <Shot src="/jp/img/accordion-1.png" />
+ *   <Shot src="/jp/img/accordion-1.png" caption="설명" />
+ * 파일은 public/{스토어}/... 아래에 둡니다. /{스토어}/ 경로 아래에 있어야 스토어 권한이 그대로 적용됩니다.
+ * 교체할 때는 같은 이름으로 파일을 덮어쓰거나, 새 파일을 넣고 src만 바꾸면 됩니다.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { src: string; caption?: string }
+const { src, caption } = Astro.props;
+const { mode } = Astro.locals as { mode?: string };
+const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
+if (!exists) console.warn(`[Shot] 이미지 파일이 없습니다: public${src}`);
+---
+<figure class="shot">
+  {exists
+    ? <a href={src} target="_blank" rel="noopener"><img src={src} alt={caption ?? ''} loading="lazy" /></a>
+    : <div class="shot__empty">이미지 없음 · public{src}</div>}
+  {(caption || mode === 'dev') && <figcaption>{caption}{mode === 'dev' && <span class="shot__src">public{src}</span>}</figcaption>}
+</figure>

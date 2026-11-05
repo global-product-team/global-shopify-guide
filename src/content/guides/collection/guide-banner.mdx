@@ -1,0 +1,141 @@
+---
+title: 컬렉션 가이드 배너
+area: collection
+group: 배너
+order: 50
+summary: 레깅스·언더웨어 등 컬렉션 안에서 핏·필터별로 안내하는 카드형 가이드 배너를 세팅합니다.
+tools: [PageFly]
+keywords: [Leggings Guide Banner, underwear guide banner, new-guide-template, Guide template, swiper-slide, nukki, filters]
+related: [text-limits, top-banner]
+stores:
+  US: { label: 레깅스 컬렉션 전용 배너 }
+  JP: { label: 레깅스 가이드 배너, updated: "2026-03" }
+  SG: { label: 컬렉션 가이드배너 }
+---
+
+컬렉션 페이지 안에서 카테고리나 필터별로 이동하는 카드형 배너입니다. 이미지나 타이틀을 누르면 필터가 적용된 컬렉션으로 이동합니다.
+
+<DevNote>
+US(`Leggings Guide Banner`), JP(`underwear guide banner` 섹션), SG(`new-guide-template` 페이지) 모두 PageFly에서 관리하지만 이름과 구조가 다릅니다.
+</DevNote>
+
+<Store only="US">
+<Path>PageFly &gt; Leggings Guide Banner</Path>
+
+## 안 쓰는 슬라이드 정리
+
+<Steps>
+1. 안 쓰는 슬라이드는 삭제합니다.
+   <Shot src="/us/slides/081.jpg" />
+</Steps>
+
+<Callout type="info" title="에어로웜 슬라이드는 숨김 처리">에어로웜은 FW에 사용 예정이라 숨김 처리되어 있습니다. 이후 안 쓰는 슬라이드가 생기면 삭제합니다.</Callout>
+
+## 연결 URL 확인
+
+<Steps>
+1. 이미지를 클릭하면 슬라이드와 연결된 URL을 확인할 수 있습니다.
+   <Shot src="/us/slides/082.jpg" />
+</Steps>
+
+<Callout type="warn" title="filter 카테고리명 변경 시 사전 공유">연결 URL의 filter와 컬렉션 페이지 안 filter가 연동되어 있습니다. filter 카테고리명을 수정할 예정이면 미리 공유합니다.</Callout>
+</Store>
+
+<Store only="JP">
+## 이미지 교체
+
+<Path>PageFly &gt; Section &gt; underwear guide banner</Path>
+
+<Steps>
+1. `underwear guide banner`를 클릭합니다.
+   <Shot src="/jp/slides/025.jpg" />
+2. 이미지 영역을 클릭한 뒤 이미지를 교체합니다.
+</Steps>
+
+## 링크 교체
+
+링크는 이미지와 타이틀에 각각 세팅해야 합니다. 아래 URL에서 `필터명입력` 부분만 영역별 필터명으로 바꿔 넣습니다.
+
+```text
+https://andar-jp.com/collections/women-underwear-all?filters=필터명입력
+```
+
+<Steps>
+1. 이미지를 클릭한 뒤 URL을 교체합니다.
+   <Shot src="/jp/slides/026.jpg" />
+2. `Title`이라고 적힌 영역에서 URL을 교체합니다.
+3. 모두 끝나면 `save` &gt; `published` 합니다.
+</Steps>
+
+## 페이지에 노출
+
+<Path>PageFly &gt; Page &gt; Women &gt; Underwear &gt; All</Path>
+
+<Steps>
+1. 섹션과 연결된 페이지에 접속해 눈(표시) 아이콘을 켜고 `save` &gt; `published` 합니다.
+   <Shot src="/jp/slides/027.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+## 세팅 전 참고
+
+- 이미지 권장 사이즈, 타이틀·본문 글자수는 '컬렉션 글자수 · 이미지 가이드' 문서를 확인합니다.
+  <Shot src="/sg/slides/028.jpg" />
+- 화보컷인지 누끼컷인지에 따라 카드 배경이 다르게 표시됩니다.
+  - 화보컷(배경 있는 이미지): 기본 파일명 그대로 씁니다. 예: `airywin_fit_tension.png`
+  - 누끼컷(배경 없는 png): 파일명에 `nukki`를 넣어 구분합니다. 예: `airywin_fit_tension_nukki.png`
+  <Shot src="/sg/slides/029.jpg" />
+
+<Callout type="warn" title="누끼 파일명에 nukki 필수">누끼컷 파일은 반드시 파일명에 `nukki`를 넣어 저장합니다.</Callout>
+
+## 템플릿 복제
+
+<Path>PageFly &gt; Collection &gt; new-guide-template</Path>
+
+<Shot src="/sg/slides/030.jpg" />
+
+<Callout type="warn" title="new-guide-template 원본 수정 금지">원본은 수정하지 않고 복제해서 사용합니다.</Callout>
+
+<Steps>
+1. `Guide template` 체크박스를 선택합니다.
+   <Shot src="/sg/slides/031.jpg" />
+2. `Duplicate`를 눌러 복제합니다.
+</Steps>
+
+## 카드 추가와 수정
+
+복제한 템플릿을 열고 진행합니다.
+
+<Steps>
+1. 복사할 카드를 클릭합니다.
+   <Shot src="/sg/slides/032.jpg" />
+2. 카드 안 이미지와 텍스트가 묶음으로 선택되지 않으면 상단의 `swiper-slide` 텍스트를 클릭해 선택합니다.
+3. 카드를 복제합니다.
+4. 이미지를 수정합니다. 우측 `General` - `Content` - `Image source`에서 `Select` 버튼을 눌러 교체합니다.
+   <Shot src="/sg/slides/033.jpg" />
+5. 텍스트를 수정합니다.
+6. 필요하면 텍스트 행을 추가합니다.
+</Steps>
+
+## 컬렉션 연결과 게시
+
+<Steps>
+1. 좌측 컬렉션 아이콘을 클릭합니다.
+   <Shot src="/sg/slides/034.jpg" />
+2. 컬렉션을 선택합니다.
+3. `Publish` 버튼을 눌러 반영합니다.
+</Steps>
+
+## 확인 요청사항
+
+- 카드 순서 변경이 필요하면 변경할 카드 순서를 표시해서 퍼블리싱파트에 메일로 요청합니다.
+- 잘못 세팅해 원복이 필요하면 상단 뒤로가기로 복구합니다. 이미 저장했다면 프로덕트팀에 수정 요청합니다.
+  <Shot src="/sg/slides/035.jpg" />
+- 가이드 배너에 이미지 + 텍스트 배너를 추가할 때는 프로덕트팀에 요청합니다. `banner` 표시를 활성화하면 배너가 노출되고, 활성화 시 디바이스별로 모두 표시됩니다.
+  <Shot src="/sg/slides/036.jpg" />
+
+<DevNote>
+SG 원본에 구분 슬라이드가 "2) 컬렉션 가이드배너", "4) 컬렉션 가이드배너"로 두 번 들어가 있습니다.
+</DevNote>
+</Store>

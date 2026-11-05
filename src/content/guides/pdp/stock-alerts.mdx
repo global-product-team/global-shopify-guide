@@ -1,0 +1,41 @@
+---
+title: 재고 부족 · 프리오더 알럿
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 70
+summary: 특정 variant의 메타필드를 참으로 바꿔 상세페이지에 재고 부족 알럿 또는 프리오더 알럿을 노출합니다.
+tools: [Shopify Admin]
+keywords: [재고 부족, 프리오더, low_stock_display, preorder_stock_display, 알럿]
+related: []
+stores:
+  US: {}
+---
+
+<Store only="US">
+두 알럿 모두 **variant(SKU) 단위** 메타필드로 켭니다.
+
+| 알럿 | 메타필드 |
+|---|---|
+| 재고 부족 알럿 | `low_stock_display` |
+| 프리오더 알럿 | `preorder_stock_display` |
+
+## 재고 부족 알럿
+
+<Path>Shopify &gt; Product &gt; 재고 부족 문구를 노출할 상품 &gt; variant &gt; Metafields</Path>
+
+<Steps>
+1. 재고 부족 알럿을 노출할 variant(SKU)를 선택합니다.
+   <Shot src="/us/slides/053.jpg" />
+2. 페이지 하단 메타필드 영역에서 `low_stock_display`를 찾아 입력란에서 "참"을 선택합니다.
+</Steps>
+
+## 프리오더 알럿
+
+<Path>Shopify &gt; Product &gt; 프리오더 알럿을 노출할 상품 &gt; variant &gt; Metafields</Path>
+
+<Steps>
+1. 프리오더 알럿을 노출할 variant(SKU)를 선택합니다.
+   <Shot src="/us/slides/056.jpg" />
+2. 페이지 하단 메타필드 영역에서 `preorder_stock_display`를 찾아 입력란에서 "참"을 선택합니다.
+</Steps>
+</Store>

@@ -1,0 +1,4 @@
+[
+  { "name": "swiper-slide", "kind": "기타", "stores": ["JP", "SG", "AU"], "where": "Key Visual Section 하위 블럭", "desc": "블럭 하나가 메인 배너 한 장 (개수 = 배너 개수)", "guide": "key-visual" },
+  { "name": "data-color", "kind": "기타", "stores": ["JP", "SG", "AU"], "where": "Text Box [ PC ] / [ MO ] > More settings", "desc": "메인 배너 텍스트 컬러 (black 또는 white)", "guide": "key-visual" }
+]

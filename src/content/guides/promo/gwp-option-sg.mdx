@@ -1,0 +1,42 @@
+---
+title: GWP 옵션 세팅 (gwp-gift 태그 · 전용 컬렉션)
+area: promo
+group: GWP
+order: 90
+summary: SG 가이드 "11. 특정 프로모션 세팅"의 GWP 옵션 세팅입니다. 사은품에 gwp-gift 태그를 붙이고 GWP 사은품 전용 컬렉션에 담으며, 노출 조건이 바뀌면 프로덕트팀에 전달합니다.
+tools: [Shopify Admin]
+keywords: [gwp-gift, GWP 사은품 전용 컬렉션, 특정 프로모션 세팅, GWP 노출 조건, Flow]
+related: [gwp-overview, gwp-gift-product]
+stores:
+  SG: { label: 11. 특정 프로모션 세팅 - GWP 옵션 세팅 }
+---
+
+<DevNote>
+SG 원본에는 GWP 세팅이 두 곳에 있습니다. "11. 특정 프로모션 세팅"(이 문서: `gwp-gift` 태그 + 전용 컬렉션 + 조건 전달 + Flow로 사은품 제외)과 "13. GWP 세팅"(메타오브젝트 방식: `GWP` 태그, GWP/GWP Condition, Checkout rules)입니다.
+11이 13으로 대체된 이전 방식으로 보이지만 원본에 그렇다는 표시가 없어, `OldVersion`으로 접지 않고 별도 문서로 두었습니다. 지금도 쓰는 방식인지 확인이 필요합니다.
+</DevNote>
+
+## GWP 노출 조건이 바뀔 때
+
+바뀌는 조건과 안내 문구를 프로덕트팀에 전달합니다. 조건 유형은 다음과 같습니다.
+
+| 조건 유형 | 예시 |
+|---|---|
+| 국가별 특정 금액 이상 | SG: S$200 이상 / MY: RM700 이상 |
+| 자사몰 전체 대상 또는 특정 컬렉션 한정 | 팬츠 기획전 한정 GWP 진행 |
+| 장바구니 내 구매 수량 조건 | 2개 이상 구매 시 bag 증정 / 3개 이상 구매 시 sleeve 증정 |
+
+<Callout type="info" title="자동 할인 적용 후 조건에 못 미치는 경우">
+자동 할인 적용 후 최종 결제 금액이 사은품 증정 조건에 맞지 않으면, Flow로 사은품을 제외하도록 직접 설정합니다.
+</Callout>
+
+## 사은품 세팅
+
+<Steps>
+1. 조건과 관계없이 모든 GWP 사은품에 `gwp-gift` 태그를 설정합니다.
+2. GWP 사은품 전용 컬렉션을 만들고 GWP 사은품을 담습니다. 특정 금액·수량에 따라 사은품이 바뀌는 것과 관계없이 모든 사은품을 담습니다.
+</Steps>
+
+<Callout type="warn" title="전용 컬렉션명을 바꾸면 반드시 전달">
+GWP 사은품 전용 컬렉션명이 바뀌면 프로덕트팀에 꼭 전달합니다.
+</Callout>

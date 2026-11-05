@@ -1,0 +1,96 @@
+---
+title: GNB 프로모션 메뉴 설정
+area: nav
+group: GNB · 메가메뉴
+order: 20
+summary: 브릿지페이지 전용 프로모션 메뉴(2depth 없음)를 Label 템플릿의 ^ promo 표시로 세팅합니다.
+tools: [Shopify Admin]
+keywords: [^ promo, ^ new, 브릿지페이지, Label 템플릿, orange]
+related: [gnb-general, gnb-featured]
+stores:
+  SG: { label: 프로모션 설정 (브릿지페이지 전용) }
+  AU: { label: 프로모션 설정 (브릿지페이지 전용) }
+---
+
+브릿지페이지 전용 메뉴입니다. 2depth가 존재하지 않습니다. PC/MO 공통으로 적용됩니다.
+
+## 세팅 순서
+
+<Store only="SG">
+<Path>Content &gt; Menus &gt; 2026 Renewal_Main_Menu</Path>
+</Store>
+<Store only="AU">
+<Path>Content &gt; Menus &gt; header navigation</Path>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 1depth 메뉴에서 설정합니다. 표시할 이미지와 글을 설정하려면 아래 Label 템플릿을 복사해 사용합니다. 형광색 표시 영역에 PC 1-depth 메뉴 옆 이모지와 모바일용 이미지로 공통 사용할 링크, 표시할 텍스트를 각각 입력합니다.
+   <Shot src="/sg/slides/159.jpg" />
+2. 연결 링크를 설정합니다.
+</Steps>
+
+1-depth에서 이미지 URL 링크가 붙은 메뉴에 한해, 등록된 이미지 링크가 메뉴명 왼쪽 아이콘으로도 사용됩니다.
+
+<Callout type="info" title="^ promo를 지우면">`^ promo`를 삭제하면 모바일 GNB 상단에 순서대로 표시됩니다.</Callout>
+
+| 필요 이미지 | 사이즈 |
+|---|---|
+| MO용 이미지 | 84px × 84px |
+</Store>
+
+<Store only="AU">
+<Steps>
+1. 1depth 메뉴에서 설정합니다. 표시할 글을 설정하려면 아래 Label 템플릿을 복사해 사용하고, 링크와 표시할 텍스트를 각각 입력합니다.
+   <Shot src="/au/slides/096.jpg" />
+2. 연결 링크를 설정합니다.
+</Steps>
+</Store>
+
+<Callout type="warn" title="붉은색 표시는 절대 수정 금지">템플릿에서 붉은색으로 표시된 부분은 절대 수정하지 않습니다.</Callout>
+
+<Store only="SG">
+<Callout type="warn" title="Featured 1-depth 메뉴명 수정 시 프덕팀 공유">Featured 1-depth 메뉴명을 수정하면 꼭 프덕팀에 공유합니다.</Callout>
+</Store>
+
+## Label 템플릿
+
+`LNY Exclusives` 자리에 표시할 메뉴명을 넣고, `^ promo`, `^ new` 표시는 그대로 둡니다.
+
+기본 표시:
+
+```text
+LNY Exclusives ^ promo
+```
+
+주황색 표시:
+
+```html
+<p class='orange'>LNY Exclusives</p> ^ promo
+```
+
+<Store only="SG">
+메뉴 왼쪽 아이콘 노출:
+
+```text
+https://cdn.shopify.com/s/files/1/0530/0420/6236/files/category.png?v=1769997151 | LNY Exclusives ^ promo
+```
+
+NEW 태그 추가:
+
+```text
+LNY Exclusives ^ promo ^ new
+```
+</Store>
+
+<Store only="AU">
+MO에서 NEW 태그 표시:
+
+```text
+LNY Exclusives ^ promo ^ new
+```
+</Store>
+
+<DevNote>
+SG 원본은 일반세팅 슬라이드 설명(이모지/모바일 이미지, Featured 메뉴명 공유)을 그대로 가져와 프로모션에도 적었고, AU 원본은 "표시할 글"만 안내합니다. 실제 차이인지 복사 흔적인지 확인이 필요합니다.
+</DevNote>

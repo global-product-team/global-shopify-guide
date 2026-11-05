@@ -1,0 +1,66 @@
+---
+title: Shop The Look
+area: pdp
+group: 추천
+order: 30
+summary: 상세페이지 Shop The Look 섹션에 함께 코디할 상품을 PageFly에서 지정합니다.
+tools: [PageFly, Shopify Admin]
+keywords: [Shop The Look, custom product, select product, new-accordion]
+related: [accordion, good-more-matches, cart-recommend]
+stores:
+  SG: {}
+  AU: {}
+---
+
+<Store only="SG">
+## 상품 태그 (뱃지)
+
+<Path>Shopify &gt; 제품 &gt; 제품 상세 &gt; 태그</Path>
+
+<Steps>
+1. 태그에 `ice`, `best`, `new color` 뱃지 태그를 추가합니다.
+   <Shot src="/sg/slides/126.jpg" />
+</Steps>
+
+<Callout type="warn" title="입력 규칙">대소문자는 상관없습니다. `new color`는 띄어쓰기에 주의합니다.</Callout>
+</Store>
+
+## Shop The Look 상품 변경
+
+<Store only="SG,AU">
+<Path>Online Store &gt; Apps &gt; PageFly Page Builder &gt; Pages &gt; new-accordion 복제 섹션</Path>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 원하는 상품 페이지의 Shop The Look 섹션을 선택합니다.
+   <Shot src="/sg/slides/127.jpg" />
+2. 좌측의 상품 중 바꿀 상품을 클릭합니다.
+   <Shot src="/sg/slides/128.jpg" />
+3. 우측 `custom product`에서 `select product`를 클릭합니다.
+4. 모달창에서 원하는 상품을 검색하고 `Select`를 클릭합니다.
+5. 나머지 상품도 같은 방법으로 바꿉니다.
+</Steps>
+
+<Callout type="info" title="리뉴얼 템플릿(v2026.01)의 Shop The Look">`New Accordion [ Ver.Latest ]` 템플릿의 Shop The Look 섹션은 Shopify 상품 추천 로직으로 상품을 불러오기 때문에 특정 상품을 지정할 수 없습니다.</Callout>
+
+<DevNote>
+SG 원본에서 "9) Shop The Look" 장표는 `custom product`로 상품을 직접 지정하는 방법을 안내하지만, "5) 리뉴얼 상세페이지(2026.01)" 장표는 Shop The Look에서 특정 상품을 지정할 수 없다고 안내해 서로 맞지 않습니다. 구 템플릿(new-accordion 복제)과 최신 템플릿의 차이로 보이며 확인이 필요합니다. 첫 번째 "태그(ice/best/new color)" 장표가 Shop The Look과 어떤 관계인지도 원본에 설명이 없습니다.
+</DevNote>
+</Store>
+
+<Store only="AU">
+<Steps>
+1. 원하는 상품 페이지의 Shop The Look 섹션을 선택합니다.
+   <Shot src="/au/slides/076.jpg" />
+2. 좌측의 상품 중 바꿀 상품을 클릭합니다.
+   <Shot src="/au/slides/077.jpg" />
+3. 우측 `custom product`에서 `select product`를 클릭합니다.
+4. 모달창에서 원하는 상품을 검색하고 `Select`를 클릭합니다.
+5. 나머지 상품도 같은 방법으로 바꿉니다.
+</Steps>
+</Store>
+
+<DevNote>
+US의 "good & more matches"도 PageFly `Product details`에서 `Select product`로 상품을 지정하는 같은 구조입니다.
+</DevNote>

@@ -1,0 +1,85 @@
+---
+title: 상품 텍스트 박스
+area: collection
+group: 텍스트 · 뱃지
+order: 10
+summary: 상품 설명란에 태그 문구를 넣어 컬렉션 상품 카드에 텍스트 박스(해시태그)를 띄웁니다.
+tools: [Shopify Admin]
+keywords: [textBox, hash, tagBlockColor, tagFontColor, 텍스트박스, 해시태그]
+related: [badge]
+stores:
+  SG: { label: 컬렉션 상품 텍스트 박스 }
+  AU: { label: 해시태그 & 텍스트 박스 }
+---
+
+상품 설명(Description)의 HTML 편집기(`</>`)에 정해진 형식의 `<p>` 태그를 넣으면 컬렉션 상품 카드에 텍스트 박스가 나옵니다. 여러 개를 넣을 때는 `^`로 구분합니다.
+
+<DevNote>
+같은 기능인데 SG는 `textBox:`, AU는 `hash:` 키워드를 씁니다. SG 2개 템플릿은 끝에 `?`가 붙고 AU `hash:`에는 없습니다. 컬러 지정(`tagBlockColor`, `tagFontColor`)은 AU 원본에만 있습니다.
+</DevNote>
+
+<Store only="SG">
+<Path>Shopify &gt; Products &gt; 상품 &gt; Description</Path>
+
+<Steps>
+1. 설명란의 `</>`를 클릭한 뒤 아래 형식으로 태그를 작성합니다.
+   <Shot src="/sg/slides/049.jpg" />
+</Steps>
+
+텍스트 박스 1개:
+
+```html
+<p>textBox:내용입력</p>
+```
+
+텍스트 박스 2개:
+
+```html
+<p>textBox:내용입력^내용입력?</p>
+```
+
+예: `<p>textBox:weekly deal</p>`
+
+<DevNote>
+SG 원본에 "텍스트 박스는 1개 생성"이라는 메모와 2개 템플릿이 함께 있습니다. 현재 1개만 쓰라는 뜻인지 확인이 필요합니다.
+</DevNote>
+</Store>
+
+<Store only="AU">
+## 텍스트 박스 추가
+
+<Path>Shopify &gt; Products &gt; 상품 &gt; Description</Path>
+
+<Steps>
+1. 설명란의 `</>`를 클릭합니다.
+   <Shot src="/au/slides/043.jpg" />
+2. 아래 내용을 복사해서 `내용입력` 부분만 수정해 넣습니다.
+</Steps>
+
+```html
+<p>hash:내용입력^내용입력</p>
+```
+
+## 텍스트 박스 컬러
+
+<Steps>
+1. 설명란의 `</>`를 클릭합니다.
+   <Shot src="/au/slides/045.jpg" />
+2. 블록 색을 바꾸려면 아래 코드를 넣고 HEX 코드를 입력합니다.
+3. 글자 색을 바꾸려면 아래 코드를 넣고 HEX 코드를 입력합니다.
+</Steps>
+
+블록 색상:
+
+```html
+<p>tagBlockColor:#hex코드?</p>
+```
+
+폰트 색상:
+
+```html
+<p>tagFontColor:#hex코드?</p>
+```
+
+<Callout type="warn" title="끝에 ? 필수">모든 요소 뒤에 반드시 `?`를 붙여야 정상 작동합니다.</Callout>
+</Store>

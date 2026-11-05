@@ -1,0 +1,196 @@
+---
+title: GWP 주의사항
+area: promo
+group: GWP
+order: 40
+summary: 사은품 지급 우선순위(금액 > 수량 > 등록 순서), 사은품 재고·0원, 컬렉션 50개 제한, 세트 상품 카운팅, 컬렉션 한정 금액(collection only) 등 GWP 운영 주의사항입니다.
+tools: [Shopify Admin, Metaobjects]
+keywords: [GWP 우선순위, Threshold Amount, Product Quantity, Collection Quantity, 사은품 재고, 0원, 컬렉션 50개, 세트 상품, collection only, Currency Code]
+related: [gwp-conditions, gwp-checkout-ui, gwp-validation]
+stores:
+  US: { label: GWP 주의사항 }
+  JP: { label: GWP 주의사항 안내, updated: "2026-03" }
+  SG: { label: GWP 주의사항 }
+---
+
+<DevNote>
+주의사항 번호가 스토어마다 다릅니다. 아래 제목에 각 스토어 원본 번호를 적었습니다.
+US: 1 우선순위, 2 가격 0 + 재고, 3 할인쿠폰 적용 후 가격 기준.
+JP: 1 우선순위, 2 재고 + 0엔, 3 컬렉션 50개, 4 세트 1개 인식, 5 단품/세트 별도, 6 컬렉션 한정 금액 배너.
+SG: 1 Condition Type 교체, 2 우선순위, 3 컬렉션 50개, 4 재고, 5 Collection only 제한사항.
+</DevNote>
+
+<Store only="SG">
+## Condition Type 교체 필수 (SG 주의사항 1)
+
+<Callout type="warn" title="조건이 바뀌면 GWP의 Condition Type도 반드시 함께 바꾸기">
+금액 조건, 상품 조건, 컬렉션 조건이 추가되거나 삭제될 때마다 GWP의 Condition Type을 반드시 함께 바꿉니다.
+예: 컬렉션 조건이 추가됐는데 Condition Type에 `collection`이 없으면 GWP Condition에서 준 조건들이 작동하지 않습니다.
+</Callout>
+
+<Shot src="/sg/slides/243.jpg" />
+</Store>
+
+## 조건 동시 충족 시 사은품 지급 우선순위
+
+<Store only="US,JP">
+(US·JP 주의사항 1)
+
+사은품은 **주문당 1개만** 지급됩니다. 조건을 동시에 여러 개 충족하면 아래 우선순위(금액 &gt; 수량 &gt; 등록 순서)에 따라 지급할 사은품이 결정됩니다.
+
+| 순위 | 기준 | 적용 대상 | 규칙 |
+|---|---|---|---|
+| 1 | 금액 우선 | Condition Type에 amount가 포함된 경우 | Threshold Amount가 높은 조건의 사은품이 우선 지급됩니다. Threshold Amount가 같으면 먼저 등록된 GWP Condition의 사은품이 지급됩니다. |
+| 2 | 수량 우선 | Condition Type에 product 또는 collection이 포함된 경우 | Product Quantity 또는 Collection Quantity가 높은 조건의 사은품이 우선 지급됩니다. |
+| 3 | 등록 순서 우선 | 위 우선순위까지 모두 같은 경우 | 먼저 등록된 GWP Condition의 사은품이 지급됩니다. |
+
+예시
+
+- 금액 우선: 조건 A(상품 2개 + 1만엔 이상), 조건 B(상품 3개 + 2만엔 이상)를 모두 충족하면 Threshold Amount가 더 높은 조건 B의 사은품이 지급됩니다.
+- 수량 우선(product): 조건 A(상품 A 2개 이상), 조건 B(상품 A 3개 이상)일 때 상품 A를 3개 담으면 조건 B의 사은품이 지급됩니다.
+- 수량 우선(collection): 조건 A(Women Bottom 컬렉션 2개 이상), 조건 B(Women Bottom 컬렉션 3개 이상)일 때 Women Bottom 컬렉션 상품을 3개 담으면 조건 B의 사은품이 지급됩니다.
+- 등록 순서 우선: 조건 A(상품 A 2개 + 1만엔 이상), 조건 B(상품 B 2개 + 1만엔 이상)를 모두 충족하면 먼저 등록된 조건 A의 사은품이 지급됩니다.
+</Store>
+
+<Store only="US">
+<Shot src="/us/slides/142.jpg" />
+
+<DevNote>
+US 원본의 우선순위 예시는 JP와 같은 엔화 금액(1만엔, 2만엔)입니다. US는 현재 amount 조건만 쓰므로 실제로는 1(금액)과 3(등록 순서)만 해당됩니다.
+</DevNote>
+</Store>
+
+<Store only="JP">
+<Shot src="/jp/slides/084.jpg" />
+</Store>
+
+<Store only="SG">
+(SG 주의사항 2)
+
+사은품은 **주문당 1개만** 지급됩니다. **동일한 Currency Code 안에서** 조건을 여러 개 충족하면 아래 우선순위에 따라 지급할 사은품이 결정됩니다.
+
+| 순위 | 기준 | 적용 대상 | 규칙 |
+|---|---|---|---|
+| 1 | 금액 우선 | Condition Type에 amount가 포함된 경우 | Threshold Amount가 높은 조건의 사은품이 우선 지급됩니다. Threshold Amount가 같으면 먼저 등록된 GWP Condition의 사은품이 지급됩니다. |
+| 2 | 수량 우선 | Condition Type이 product 또는 collection만 사용되는 경우 | Product Quantity 또는 Collection Quantity가 높은 조건의 사은품이 우선 지급됩니다. |
+| 3 | 등록 순서 우선 | 위 우선순위까지 모두 같은 경우 | 먼저 등록된 GWP Condition의 사은품이 지급됩니다. |
+
+예시
+
+- 금액 우선: 조건 A(상품 2개 + SGD 400 이상), 조건 B(상품 3개 + SGD 500 이상)를 모두 충족하면 Threshold Amount가 더 높은 조건 B의 사은품이 지급됩니다.
+- 수량 우선(product): 조건 A(상품 A 2개 이상), 조건 B(상품 A 3개 이상)일 때 상품 A를 3개 담으면 조건 B의 사은품이 지급됩니다.
+- 수량 우선(collection): 조건 A(Women Bottom 컬렉션 2개 이상), 조건 B(Women Bottom 컬렉션 3개 이상)일 때 Women Bottom 컬렉션 상품을 3개 담으면 조건 B의 사은품이 지급됩니다.
+- 등록 순서 우선: 조건 A(상품 A 2개 + SGD 400 이상), 조건 B(상품 B 2개 + SGD 400 이상)를 모두 충족하면 먼저 등록된 조건 A의 사은품이 지급됩니다.
+
+<Shot src="/sg/slides/244.jpg" />
+</Store>
+
+## 사은품 재고와 가격
+
+<Callout type="warn" title="사은품 재고가 없으면 결제가 계속 차단됩니다">
+사은품 재고가 없으면 사은품이 카트에 추가되지 않고, 결제가 계속 차단됩니다. 사은품 재고는 넉넉하게 배치합니다.
+</Callout>
+
+<Store only="US">
+(US 주의사항 2) 사은품 가격은 반드시 무료(0)여야 합니다.
+
+<Shot src="/us/slides/143.jpg" />
+</Store>
+
+<Store only="JP">
+(JP 주의사항 2) 금액 조건일 경우 사은품 가격은 반드시 무료(0엔)여야 합니다.
+
+<Shot src="/jp/slides/085.jpg" />
+</Store>
+
+<Store only="SG">
+(SG 주의사항 4)
+
+<Shot src="/sg/slides/246.jpg" />
+</Store>
+
+<Store only="US">
+## 할인쿠폰 적용 후 최종 가격 기준 (US 주의사항 3)
+
+GWP는 할인쿠폰이 적용된 최종 가격을 기준으로 지급됩니다.
+
+- 150$ 이상 사은품 지급 조건일 때, 할인쿠폰 적용으로 150$ 미만이 되면 사은품은 지급되지 않습니다.
+- 이미 더 높은 금액의 사은품을 담은 상태에서 할인쿠폰을 적용하면, 기존 사은품은 자동 삭제됩니다.
+
+<Shot src="/us/slides/144.jpg" />
+</Store>
+
+<Store only="JP,SG">
+## 컬렉션 조건: 상품당 연결 컬렉션 50개 이하
+
+<Store only="JP">(JP 주의사항 3)</Store>
+<Store only="SG">(SG 주의사항 3)</Store>
+
+<Callout type="warn" title="상품당 연결된 컬렉션 수 50개 이하로 운영 필수">
+Condition Type에 collection이 포함된 경우, 해당 컬렉션 상품의 개별 설정페이지에서 연결된 컬렉션 수가 50개를 넘지 않도록 관리합니다.
+</Callout>
+
+<Store only="JP">
+<Shot src="/jp/slides/086.jpg" />
+</Store>
+<Store only="SG">
+<Shot src="/sg/slides/245.jpg" />
+</Store>
+</Store>
+
+<Store only="JP">
+## 세트 상품은 1개로 인식 (JP 주의사항 4)
+
+JP는 번들 업데이트로 장바구니에 세트 상품이 단품으로 나뉘어 담기지만, GWP에서는 세트가 **1개**로 카운팅됩니다. `gwp_condition`의 컬렉션 수량을 설정할 때 세트 상품은 1개로 계산합니다.
+
+<Shot src="/jp/slides/087.jpg" />
+
+## 단품과 세트는 별도 상품으로 인식 (JP 주의사항 5)
+
+단품과 세트는 별도 상품으로 인식되므로 조건에 따라 수량이 따로 카운팅됩니다. 원본 이미지(단품 1개 + 세트) 기준 예시는 다음과 같습니다.
+
+- "airst ワイドパンツ 상품 2개 포함" 조건일 때: 단품 1개만 카운팅됩니다.
+- "pants 컬렉션 3개 포함" 조건일 때: 3개가 아니라 2개로 카운팅됩니다.
+
+<Shot src="/jp/slides/088.jpg" />
+</Store>
+
+<Store only="JP,SG">
+## 컬렉션 한정 금액 (collection only)
+
+`지정 컬렉션으로만 금액 계산 여부`(collection only)를 **true**로 설정한 조건에만 해당합니다.
+</Store>
+
+<Store only="JP">
+(JP 주의사항 6)
+
+할인이 적용되면 할인 유형에 따라 컬렉션 상품의 금액도 함께 차감될 수 있습니다. 그래서 최종 금액은 조건을 충족한 것처럼 보여도, 실제 해당 컬렉션의 금액은 조건에 못 미칠 수 있습니다.
+
+예: 컬렉션 A 금액으로만 2.5만엔 이상 시 사은품 지급 조건에서, 최종 결제금액(25,040엔)은 2.5만엔을 충족한 것처럼 보이지만 할인이 컬렉션 A 상품에도 반영되어 컬렉션 A의 실제 적용 금액은 15,897엔으로 계산됩니다. 2.5만엔 조건을 충족하지 않으므로 사은품은 지급되지 않습니다.
+
+이 경우 할인 후 컬렉션 A 금액을 보여 주는 **안내 배너**(`gwp-collection-amount-ui`)로 현재 가격을 안내합니다. 배너 세팅은 GWP UI 기능 활성화 문서를 참고합니다.
+
+<Shot src="/jp/slides/089.jpg" />
+
+<Callout type="warn" title="기능 사용이 제한될 수 있음">
+컬렉션 한정 금액 조건은 배송비, 할인 정책 등 Shopify의 최종 금액 산정 방식이 바뀌면 사은품 지급 조건 계산에 영향을 받을 수 있어, 기능 사용이 제한될 수 있습니다.
+</Callout>
+</Store>
+
+<Store only="SG">
+Collection Only를 True로 설정하면 지정한 컬렉션 상품의 **최종 적용 금액**을 기준으로 조건을 판단합니다. 할인이나 포인트 사용으로 컬렉션 상품의 금액이 함께 차감되면, 주문 전체의 최종 결제금액이 조건을 충족해도 컬렉션 금액이 기준에 못 미칠 수 있고, 이 경우 해당 조건의 사은품은 지급되지 않습니다.
+
+예: 컬렉션 A 상품 2개 이상 포함 + 컬렉션 A 금액으로만 SGD 300 이상 시 사은품 지급 조건에서, 최종 결제금액은 SGD 522.80으로 조건을 충족한 것처럼 보이지만 할인과 포인트 사용이 컬렉션 A 상품에도 반영되어 컬렉션 A의 실제 적용 금액은 SGD 295.43으로 계산됩니다. SGD 300 조건을 충족하지 않으므로 사은품은 지급되지 않습니다.
+
+<Shot src="/sg/slides/240.jpg" />
+
+### Collection only 기능 적용 제한사항 (SG 주의사항 5)
+
+Shopify는 주문 할인이 상품별로 얼마씩 반영되었는지에 대한 금액 정보를 제공하지 않습니다. 따라서 이 기능은 Shopify의 최종 금액 계산 방식을 기준으로 조건을 판단하며, 주문 할인, 배송비, 할인 정책 등 Shopify의 금액 산정 방식이 바뀌면 사은품 지급 조건 계산에 영향을 받을 수 있어 기능 사용이 제한될 수 있습니다.
+
+<Shot src="/sg/slides/247.jpg" />
+
+<DevNote>
+SG 원본의 Collection Only 설명 슬라이드와 주의사항 5 슬라이드에 "수정 예정" 표시가 있습니다. 내용이 바뀔 수 있습니다.
+</DevNote>
+</Store>

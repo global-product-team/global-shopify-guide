@@ -1,0 +1,70 @@
+---
+title: 사이즈 가이드
+area: pdp
+group: 콘텐츠 · 아코디언
+order: 40
+summary: 상품별로 노출할 사이즈 가이드를 지정합니다. US는 상품 태그, JP는 PDP 템플릿의 Single/Toggle 블록으로 고릅니다.
+tools: [Shopify Admin, PageFly]
+keywords: [사이즈 가이드, size guide, guide-leggings, guide-pants, guide-tops, guide-jacket, guide-asia, guide-maternity, guide-men-pants, guide-men-joggers, guide-men-tops, guide-men-buttonDowns, Single Size Guide, Toggle Size Guide, content-item content-B active]
+related: [accordion]
+stores:
+  US: { label: 사이즈 가이드 설정 }
+  JP: { label: 사이즈 가이드 (단일 or 토글 선택), version: v26/03/30, updated: "2026-03-30" }
+---
+
+<Store only="US">
+## 상품 태그로 사이즈 가이드 지정
+
+<Path>Shopify &gt; 제품</Path>
+
+<Steps>
+1. "제품"을 클릭합니다.
+2. 사이즈 가이드 설정이 필요한 상품으로 들어갑니다.
+3. 태그 입력란에 노출할 가이드에 맞는 태그를 입력합니다. 슬라이드에는 탑/브라 사이즈 가이드를 예시로 넣었습니다.
+   <Shot src="/us/slides/013.jpg" />
+</Steps>
+
+| 구분 | 사이즈 가이드 | 태그 |
+|---|---|---|
+| 우먼 | 레깅스 | `guide-leggings` |
+| 우먼 | 팬츠 | `guide-pants` |
+| 우먼 | 탑/브라 | `guide-tops` |
+| 우먼 | 자켓/스웻 | `guide-jacket` |
+| 우먼 | 아시아 핏 | `guide-asia` |
+| 우먼 | 임산부 핏 | `guide-maternity` |
+| 맨즈 | 팬츠 | `guide-men-pants` |
+| 맨즈 | 조거 & 스웻 팬츠 | `guide-men-joggers` |
+| 맨즈 | 탑(셔츠 제외) | `guide-men-tops` |
+| 맨즈 | 셔츠 | `guide-men-buttonDowns` |
+</Store>
+
+<Store only="JP">
+## Single / Toggle 사이즈 가이드 선택
+
+<Path>PageFly &gt; page &gt; PDP Template [v26/03/30]</Path>
+
+<Steps>
+1. 상품별로 필요한 Size Guide를 선택합니다(Single 또는 Toggle).
+   <Shot src="/jp/slides/040.jpg" />
+2. 노출하지 않을 Size Guide는 눈 아이콘을 클릭해 숨깁니다.
+3. Toggle Size Guide는 각 타이틀에 맞는 콘텐츠를 매칭해 작성합니다.
+</Steps>
+
+<Callout type="info" title="언더 사이즈 가이드와 별개">이 영역은 언더 사이즈 가이드와는 별개의 영역입니다.</Callout>
+
+### Toggle Size Guide B Content 수정
+
+<Steps>
+1. `B Content` 블록을 찾습니다.
+   <Shot src="/jp/slides/041.jpg" />
+2. PageFly 우측 영역에서 **General - HTML class**를 찾습니다.
+3. 클래스 `content-item content-B` 끝에 `active`를 추가하면(`content-item content-B active`) 편집 화면에 B content가 보입니다. 이 상태에서 내용을 수정합니다.
+4. 수정이 끝나면 `active`를 다시 삭제합니다.
+</Steps>
+
+<Callout type="warn" title="수정 후 active 삭제 필수">B content 수정이 끝나면 HTML class에 추가한 `active`를 꼭 삭제합니다.</Callout>
+</Store>
+
+<DevNote>
+US는 상품 태그(`guide-*`)로 사이즈 가이드 종류를 고르고, JP는 상세 템플릿 안에서 블록을 숨기는 방식입니다. SG·AU의 사이즈 표는 아코디언 PRODUCT SIZE 영역에서 관리합니다([상세페이지 아코디언](../accordion/)).
+</DevNote>

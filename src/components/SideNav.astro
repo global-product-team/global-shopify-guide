@@ -1,0 +1,23 @@
+---
+import { AREAS, AREA_INFO, type StoreCode, type AreaCode } from '../config';
+import { allGuides, groupBy, href } from '../lib/guides';
+interface Props { store: StoreCode | 'dev'; area: AreaCode; current?: string }
+const { store, area, current } = Astro.props;
+const all = await allGuides();
+const mine = all.filter((g) => store === 'dev' || g.data.stores[store as StoreCode]);
+const areas = AREAS.filter((a) => mine.some((g) => g.data.area === a));
+const base = store === 'dev' ? '/dev' : `/${(store as string).toLowerCase()}`;
+---
+<nav class="side" aria-label="가이드 목록" data-pagefind-ignore>
+  {areas.map((a) => (
+    <details open={a === area}>
+      <summary><a href={store === 'dev' ? `/dev/#${a}` : `${base}/${a}/`}>{AREA_INFO[a].title}</a></summary>
+      {groupBy(mine.filter((g) => g.data.area === a), (g) => g.data.group).map(([grp, items]) => (
+        <>
+          {grp !== '기본' && <h4>{grp}</h4>}
+          {items.map((g) => <a href={href(store, g)} class={g.id === current ? 'on' : ''}>{store !== 'dev' && g.data.stores[store as StoreCode]?.label || g.data.title}</a>)}
+        </>
+      ))}
+    </details>
+  ))}
+</nav>

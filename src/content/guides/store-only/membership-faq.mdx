@@ -1,0 +1,41 @@
+---
+title: 멤버십 FAQ 텍스트 수정 및 추가
+area: store-only
+group: 멤버십 페이지
+order: 10
+summary: PageFly NEW MEMBERSHIP 페이지에서 is-visible 클래스로 FAQ 탭을 펼쳐 텍스트를 수정하고, Accordion content를 복제해 항목을 추가합니다.
+tools: [PageFly]
+keywords: [멤버십, NEW MEMBERSHIP, FAQ, is-visible, Tab Contents, Accordion content]
+stores:
+  SG: { version: "26/03/03", updated: "2026-03-03" }
+---
+
+<Callout type="warn" title="작업이 끝나면 is-visible 반드시 삭제">
+텍스트 수정·추가를 마친 뒤에는 Tab Contents 블록의 HTML class에 넣은 `is-visible`을 꼭 삭제합니다.
+</Callout>
+
+## 텍스트 수정
+
+<Path>PageFly &gt; NEW MEMBERSHIP[26/03/03 | DONE]</Path>
+
+<Steps>
+1. **page content** 아이콘을 클릭합니다.
+   <Shot src="/sg/slides/223.jpg" />
+2. **Tab Contents** 블록을 클릭합니다.
+3. HTML class 영역에 `is-visible`을 추가합니다.
+4. 수정할 영역이 노출되는지 확인한 뒤 텍스트를 수정합니다.
+5. 텍스트 수정이 끝나면 `is-visible`을 삭제합니다.
+</Steps>
+
+## FAQ 특정 카테고리 내용 추가
+
+<Path>PageFly &gt; NEW MEMBERSHIP[26/03/03 | DONE]</Path>
+
+위 **텍스트 수정** 단계(`is-visible` 추가)를 마친 뒤 진행합니다.
+
+<Steps>
+1. 원하는 FAQ 카테고리 목록의 **Accordion content** 블록을 클릭합니다.
+   <Shot src="/sg/slides/224.jpg" />
+2. 점 3개 아이콘 &gt; **Duplicate**를 클릭한 뒤 텍스트를 추가합니다.
+3. 텍스트 추가가 끝나면 `is-visible`을 삭제합니다.
+</Steps>

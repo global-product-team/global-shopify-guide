@@ -1,0 +1,88 @@
+---
+title: How They Are Different
+area: pdp
+group: 콘텐츠 · 아코디언
+order: 60
+summary: 상세페이지에서 비슷한 상품들의 차이를 비교해 보여주는 How They Are Different 영역을 수정합니다.
+tools: [PageFly]
+keywords: [How They Are Different, How are they different, new-accordion, prdBox, prd_outline, Tab content]
+related: [accordion, compare]
+stores:
+  SG: { label: How They Are Different 아코디언 설정, version: v2026.01, updated: "2026-01" }
+  AU: { label: How are they different }
+---
+
+How They Are Different 영역은 `new-accordion` 페이지를 복제해서 사용합니다.
+
+<Store only="SG,AU">
+<Path>PageFly Page Builder &gt; Pages &gt; new-accordion (복제 후 사용)</Path>
+</Store>
+
+<Callout type="info" title="편집 화면에서는 스타일이 보이지 않음">PageFly 편집 화면에서는 이 영역의 스타일이 적용되지 않습니다. 라이브에서 확인합니다.</Callout>
+
+## 영역 구조
+
+<Store only="SG">
+<Steps>
+1. PageFly 안에서 How They Are Different 영역의 위치를 확인합니다.
+   <Shot src="/sg/slides/101.jpg" />
+2. `Tab content` 하나가 하나의 카테고리입니다.
+   <Shot src="/sg/slides/102.jpg" />
+3. 제품명과 특징은 아래 글자 수를 넘지 않게 작성합니다.
+4. 섹션 안에서 수정할 수 있는 영역은 슬라이드에 표시된 부분입니다.
+   <Shot src="/sg/slides/103.jpg" />
+</Steps>
+
+| 항목 | PC | MO |
+|---|---|---|
+| 제품명 | 공백 포함 최대 44자 (최대 2줄) | 공백 포함 최대 38자 (최대 3줄) |
+| 특징 | 공백 포함 최대 30자 (최대 2줄) | 공백 포함 최대 32자 (최대 3줄) |
+</Store>
+
+<Store only="AU">
+<Steps>
+1. PageFly 안에서 How Are They Different 영역의 위치를 확인합니다.
+   <Shot src="/au/slides/080.jpg" />
+2. `Box` 하나가 하나의 상품 정보 섹션입니다.
+   <Shot src="/au/slides/081.jpg" />
+3. 섹션 안에서 수정할 수 있는 영역은 슬라이드에 표시된 부분입니다.
+   <Shot src="/au/slides/082.jpg" />
+</Steps>
+</Store>
+
+## 상품 추가
+
+<Store only="SG">
+<Path>PageFly &gt; Pages &gt; Product &gt; New Accordion [ Ver.Latest ]</Path>
+
+<Steps>
+1. 상품 선택 아이콘을 클릭합니다.
+   <Shot src="/sg/slides/104.jpg" />
+2. 상품 추가 버튼을 클릭합니다.
+3. 상품을 고른 뒤 선택 버튼을 클릭합니다.
+4. 저장하고 퍼블리시한 뒤 라이브에서 확인합니다.
+</Steps>
+</Store>
+
+<Store only="AU">
+<Steps>
+1. `prdBox > Block`을 복제한 뒤 이미지를 변경합니다.
+   <Shot src="/au/slides/083.jpg" />
+2. `~~Text > Paragraph(수정)`을 복제한 뒤 텍스트를 수정합니다.
+</Steps>
+
+### 해당 상품 outline 추가
+
+<Steps>
+1. `prdBox > Block > Image(수정)`을 선택합니다.
+   <Shot src="/au/slides/084.jpg" />
+2. 선택한 Image의 HTML class에 `prd_outline`을 추가합니다.
+3. 왼쪽 하단 코드 아이콘을 클릭하면 css 탭이 추가되어 있는 것을 확인할 수 있습니다.
+</Steps>
+
+<Callout type="warn" title="css 삭제 금지">outline을 수정할 때는 css를 삭제하지 말고 HTML class만 수정합니다.</Callout>
+</Store>
+
+<DevNote>
+SG(v2026.01)는 Tab content 단위·상품 선택 아이콘 방식, AU는 prdBox 블록 복제·`prd_outline` 클래스 방식으로 같은 기능의 구조가 다릅니다. SG 슬라이드 경로가 "new-accordion"과 "New Accordion [ Ver.Latest ]"로 섞여 있습니다. US의 Compare 섹션과 목적이 비슷합니다.
+</DevNote>

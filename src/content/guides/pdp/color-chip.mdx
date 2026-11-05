@@ -1,0 +1,117 @@
+---
+title: 컬러칩 분리
+area: pdp
+group: 옵션 · 컬러칩
+order: 10
+summary: 신규·스페셜·이벤트 컬러를 상세페이지 컬러칩 영역에서 따로 묶어 보여줍니다.
+tools: [Shopify Admin, Theme Customize]
+keywords: [Core Check, New Color Chip, color-title-custom, color-title-01, color-title-02, color-title-03, 스페셜 컬러, 컬러 옵션 분리]
+related: [swatch, new-color-text]
+stores:
+  US: { label: 스페셜 컬러 세팅 (컬러 옵션 분리) }
+  JP: { label: NEW 컬러칩 분리, updated: "2026-03" }
+  SG: { label: 옵션 컬러칩 분리 세팅 }
+  AU: { label: 옵션 컬러칩 분리 (이벤트 적용 시) }
+---
+
+<DevNote>
+같은 기능이 variant 메타필드 방식(US `Core Check`, JP `New Color Chip`)과 상품 디스크립션 HTML 방식(SG, AU `color-title-custom`)으로 나뉘어 있습니다. US와 JP는 메타필드 이름만 다르고 절차가 같습니다.
+</DevNote>
+
+<Store only="US,JP">
+## 메타필드로 분리
+
+<Path>Shopify &gt; Product &gt; 컬러칩을 분리할 상품 &gt; variant &gt; Metafields</Path>
+</Store>
+
+<Store only="US">
+<Steps>
+1. 스페셜 컬러에 해당하는 SKU(variant) 중 반드시 **맨 위에 있는 variant**로 들어갑니다.
+   <Shot src="/us/slides/044.jpg" />
+2. 페이지 하단의 메타필드 영역에서 `Core Check`를 찾습니다.
+3. 입력란을 눌러 참(true)으로 설정하고 저장합니다.
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. NEW 컬러에 해당하는 SKU(variant) 중 반드시 **맨 위에 있는 variant**로 들어갑니다.
+   <Shot src="/jp/slides/053.jpg" />
+2. 페이지 하단의 메타필드 영역에서 `New Color Chip`을 찾습니다.
+3. 입력란을 눌러 참(true)으로 설정하고 저장합니다.
+</Steps>
+</Store>
+
+<Store only="US,JP">
+<Callout type="info" title="원복할 때는 false로 변경">분리를 해제할 때는 같은 메타필드를 거짓(false)으로 바꿉니다.</Callout>
+</Store>
+
+<Store only="SG,AU">
+## 디스크립션 HTML로 분리
+
+이벤트나 피키 퀀티티 번들 등을 적용할 때 컬러 옵션을 그룹별로 나눠 보여줍니다. 컬러 옵션을 분리하려면 **타이틀 커스텀**과 **컬러 커스텀** 두 가지를 세팅합니다.
+
+<Path>Online Store &gt; Themes &gt; Customize &gt; product &gt; 상품페이지 선택</Path>
+
+### 1. 타이틀 커스텀
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 분리할 상품을 선택합니다.
+   <Shot src="/sg/slides/069.jpg" />
+2. `show edit`를 클릭하고 디스크립션 안에 아래 타이틀 코드를 넣습니다.
+   <Shot src="/sg/slides/070.jpg" />
+3. 필요한 그룹 수만큼 첫 번째 ~ 세 번째 타이틀을 넣고 문구를 수정합니다. 강조 텍스트(텍스트 컬러 변경)를 넣으려면 두 번째 타이틀처럼 `<strong></strong>` 태그를 추가합니다.
+   <Shot src="/sg/slides/071.jpg" />
+</Steps>
+</Store>
+
+<Store only="AU">
+<Steps>
+1. 분리할 상품을 선택합니다.
+   <Shot src="/au/slides/068.jpg" />
+2. `show edit`를 클릭하고 디스크립션 안에 아래 타이틀 코드를 넣습니다.
+   <Shot src="/au/slides/069.jpg" />
+3. 필요한 그룹 수만큼 첫 번째 ~ 세 번째 타이틀을 넣고 문구를 수정합니다. 강조 텍스트(텍스트 컬러 변경)를 넣으려면 두 번째 타이틀처럼 `<strong></strong>` 태그를 추가합니다.
+   <Shot src="/au/slides/070.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG,AU">
+```html
+<div class="color-title-custom color-title-01">첫번째 타이틀</div>
+
+<div class="color-title-custom color-title-02">두번째 타이틀<strong>(강조 텍스트 넣기)</strong></div>
+
+<div class="color-title-custom color-title-03">세번째 타이틀</div>
+```
+
+<Callout type="warn" title="첫 번째 타이틀은 필수">첫 번째 타이틀(`color-title-01`)이 있어야 두 번째, 세 번째 타이틀이 작동합니다. 타이틀을 "color"로 쓰더라도 꼭 넣습니다.</Callout>
+
+### 2. 컬러 커스텀
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 첫 번째 영역(기존 컬러칩 영역)의 컬러는 기존에 쓰던 대로 입력합니다.
+   <Shot src="/sg/slides/072.jpg" />
+2. 두 번째 영역에 넣을 컬러는 컬러값 뒤에 `<b></b>`를 추가합니다.
+3. 세 번째 영역에 넣을 컬러는 컬러값 뒤에 `<i></i>`를 추가합니다.
+</Steps>
+</Store>
+
+<Store only="AU">
+<Steps>
+1. 첫 번째 영역(기존 컬러칩 영역)의 컬러는 기존에 쓰던 대로 입력합니다.
+   <Shot src="/au/slides/071.jpg" />
+2. 두 번째 영역에 넣을 컬러는 컬러값 뒤에 `<b></b>`를 추가합니다.
+3. 세 번째 영역에 넣을 컬러는 컬러값 뒤에 `<i></i>`를 추가합니다.
+</Steps>
+</Store>
+
+<Store only="SG,AU">
+<DevNote>
+SG와 AU는 문구·코드가 같습니다. 원본 두 스토어 모두 이 장표의 슬라이드 라벨이 "메인페이지"로 잘못 붙어 있습니다.
+</DevNote>
+</Store>

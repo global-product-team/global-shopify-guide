@@ -1,0 +1,53 @@
+---
+title: GWP 사은품 태그 세팅
+area: promo
+group: GWP
+order: 20
+summary: GWP 전용 사은품 상품을 따로 만들고, 카트에서 수량 조절과 삭제를 막는 사은품 태그를 붙입니다.
+tools: [Shopify Admin]
+keywords: [gwp, hide, GWP 태그, 사은품 상품, 사은품 태그]
+related: [gwp-overview, gwp-conditions, gwp-rules, gwp-option-sg]
+stores:
+  US: { label: a) GWP 사은품 태그 세팅 }
+  JP: { label: a) GWP 사은품 태그 세팅, updated: "2026-03" }
+  SG: { label: 1. GWP 사은품 태그 세팅 }
+---
+
+## 사은품 상품 만들기와 태그 설정
+
+<Path>Product &gt; 상품 상세페이지</Path>
+
+<Store only="US">
+<Steps>
+1. GWP용 사은품 상품을 새로 생성합니다. 사은품 상품은 무조건 별도로 생성해야 합니다.
+2. 조건과 관계없이 모든 GWP 사은품에 `Hide`, `gwp` 태그를 설정합니다.
+   <Shot src="/us/slides/136.jpg" />
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. GWP용 사은품 상품을 새로 생성합니다. 사은품 상품은 무조건 별도로 생성해야 하며, 세트 내 사은품과 겹치지 않도록 주의합니다.
+2. 조건과 관계없이 모든 GWP 사은품에 `gwp`, `hide` 태그를 설정합니다. 이 태그를 기준으로 카트페이지에서 수량 조절과 삭제가 막힙니다.
+   <Shot src="/jp/slides/071.jpg" />
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. GWP용 사은품 상품을 새로 생성합니다. 사은품 상품은 무조건 별도로 생성해야 합니다.
+2. 조건과 관계없이 모든 GWP 사은품에 `GWP` 태그를 설정합니다. 이 태그를 기준으로 카트페이지에서 수량 조절과 삭제가 막힙니다.
+   <Shot src="/sg/slides/228.jpg" />
+</Steps>
+</Store>
+
+<Callout type="warn" title="기존 상품을 사은품으로 쓰지 않기">
+GWP 사은품은 판매 상품과 별개의 상품으로 새로 만듭니다.
+</Callout>
+
+사은품 가격(0)과 재고 관련 주의사항은 GWP 주의사항 문서를 참고합니다.
+
+<DevNote>
+태그 표기가 스토어마다 다릅니다. US는 `Hide`, `gwp`, JP는 `gwp`, `hide`, SG는 `GWP`만 적혀 있고 `hide`가 없습니다. SG에서 `hide` 태그를 쓰지 않는 것인지 원본 누락인지 확인이 필요합니다.
+SG의 이전 방식(11. 특정 프로모션 세팅)은 `gwp-gift` 태그를 씁니다(gwp-option-sg 문서).
+</DevNote>

@@ -1,0 +1,120 @@
+---
+title: 메인 배너 수정
+area: main
+order: 10
+summary: 메인페이지 최상단 키비주얼 배너의 PC/MO 이미지(비디오), 텍스트, 텍스트 컬러를 바꿉니다.
+tools: [PageFly]
+keywords: [Key Visual Section, swiper-slide, "Image [ PC ]", "Image [ MO ]", "Text Box [ PC ]", "Text Box [ MO ]", data-color, More settings, Home Page]
+related: [text-limits, best-sellers, curated-collections]
+stores:
+  US: { label: PC/MO 배너 수정, version: v260526 }
+  JP: { label: 메인 배너 세팅 }
+  SG: { label: 메인배너 세팅 }
+  AU: { label: 메인배너 세팅 }
+---
+
+<Store only="US">
+## 배너 구성
+
+<Path>PageFly Page Builder &gt; Home Page [ v260526 ]</Path>
+
+- 이미지는 PC/MO 별도로 세팅해야 합니다.
+- 링크는 한 번만 세팅합니다.
+
+## PC 이미지 변경
+
+<Steps>
+1. 슬라이드 배너 &gt; `Image pc`를 클릭합니다.
+   <Shot src="/us/slides/118.jpg" />
+2. `background Image`에서 `Change` 버튼을 클릭해 이미지를 변경합니다.
+</Steps>
+
+## MO 이미지 변경
+
+<Steps>
+1. 상단 모바일 버튼을 클릭합니다.
+   <Shot src="/us/slides/119.jpg" />
+2. 슬라이드 배너 &gt; `Image mo`를 클릭합니다.
+3. `background Image`에서 `Change` 버튼을 클릭해 이미지를 변경합니다.
+</Steps>
+
+## PC 비디오 변경
+
+<Steps>
+1. 슬라이드 배너 [Video] - Block[PC] - Video[PC]를 선택합니다.
+   <Shot src="/us/slides/120.jpg" />
+2. `Reselect`를 클릭한 뒤 원하는 영상으로 변경합니다.
+</Steps>
+
+## MO 비디오 변경
+
+<Steps>
+1. 슬라이드 배너 [Video] - Video[MO]를 선택합니다.
+   <Shot src="/us/slides/121.jpg" />
+2. `Reselect`를 클릭한 뒤 원하는 영상으로 변경합니다.
+</Steps>
+
+<Callout type="info" title="비디오 용량은 3MB ~ 10MB 권장">영상 용량 때문에 로딩이 지연될 수 있습니다.</Callout>
+
+## PC/MO 텍스트 공통 변경
+
+<Steps>
+1. 텍스트 영역을 클릭합니다.
+   <Shot src="/us/slides/122.jpg" />
+2. 텍스트 내용을 수정합니다.
+3. 버튼은 링크도 수정할 수 있습니다.
+</Steps>
+
+<DevNote>
+US 원본 슬라이드 120~122는 라벨이 MO로 되어 있지만 내용은 PC 비디오 변경, PC/MO 텍스트 공통 변경입니다.
+</DevNote>
+</Store>
+
+<Store only="JP,SG,AU">
+## 배너 구성
+
+메인 배너는 `Key Visual Section` 아래의 `swiper-slide` 블럭 하나가 배너 한 장입니다. `swiper-slide` 개수가 메인 배너 개수와 같습니다(원본 기준 현재 총 5개).
+
+각 `swiper-slide` 아래에는 다음 블럭이 있습니다.
+
+| 블럭 | 내용 |
+|---|---|
+| `Image [ PC ]`, `Image [ MO ]` | PC 이미지, MO 이미지 |
+| `Text Box [ PC ]`, `Text Box [ MO ]` | `Title`, `Sub Title` 텍스트와 텍스트 컬러 |
+
+## 이미지 변경
+
+<Steps>
+1. Page content에서 `Key Visual Section`을 클릭합니다.
+   <Store only="JP"><Shot src="/jp/slides/005.jpg" /></Store>
+   <Store only="SG"><Shot src="/sg/slides/009.jpg" /></Store>
+   <Store only="AU"><Shot src="/au/slides/005.jpg" /></Store>
+2. 하위 블럭으로 들어가 바꿀 배너의 `swiper-slide` 블럭을 찾습니다.
+3. `swiper-slide` 블럭 아래의 `Image [ PC ]`, `Image [ MO ]` 이미지 블럭을 찾습니다.
+4. PC, MO 이미지 블럭을 각각 클릭하고, 화면 오른쪽의 `Change` &gt; `Select from library`에서 이미지를 변경합니다.
+</Steps>
+
+## 텍스트 변경
+
+<Steps>
+1. `swiper-slide` 블럭 아래의 `Text Box [ PC ]`, `Text Box [ MO ]` 블럭을 찾습니다.
+   <Store only="JP"><Shot src="/jp/slides/006.jpg" /></Store>
+   <Store only="SG"><Shot src="/sg/slides/010.jpg" /></Store>
+   <Store only="AU"><Shot src="/au/slides/006.jpg" /></Store>
+2. 각 블럭을 열면 `Title`, `Sub Title`이 보입니다.
+3. `Title`, `Sub Title`을 클릭한 뒤 오른쪽 영역에서 텍스트를 수정합니다. PC/MO를 각각 수정합니다.
+</Steps>
+
+<Callout type="info" title="PC/MO 텍스트는 각각 수정">PC와 MO는 줄바꿈이 다르게 들어가야 할 수 있어서 블럭이 나뉘어 있습니다.</Callout>
+
+## 텍스트 컬러 변경
+
+<Steps>
+1. `swiper-slide` 블럭 아래의 `Text Box [ PC ]`, `Text Box [ MO ]` 블럭을 클릭합니다.
+   <Store only="JP"><Shot src="/jp/slides/007.jpg" /></Store>
+   <Store only="SG"><Shot src="/sg/slides/011.jpg" /></Store>
+   <Store only="AU"><Shot src="/au/slides/007.jpg" /></Store>
+2. 오른쪽 영역에서 `More settings`를 클릭합니다.
+3. `data-color`를 찾아 컬러 영문명이 적힌 곳에 `black` 또는 `white`를 입력합니다.
+</Steps>
+</Store>

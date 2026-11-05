@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { STORES, AREAS, AREA_INFO } from '../../config';
+import { allGuides, href, groupBy, staleInfo } from '../../lib/guides';
+const all = await allGuides();
+const alternates = Object.fromEntries([...STORES.map((s) => [s, `/${s.toLowerCase()}/`]), ['dev', '/dev/']]);
+const total = all.length;
+const staleCount = all.reduce((n, g) => n + STORES.filter((s) => g.data.stores[s] && staleInfo(g.data.stores[s]!.updated).stale).length, 0);
+---
+<Base title="기능 매트릭스" store="dev" alternates={alternates}>
+  <div class="wrap" style="padding-block:28px 64px">
+    <div class="eyebrow">개발자 화면</div>
+    <h1 class="page">기능 매트릭스</h1>
+    <p class="lede">문서 {total}개. 셀은 스토어별 버전이고, 빨간 점은 수정일이 없거나 오래된 문서({staleCount}건)입니다. 기능명을 누르면 4개 스토어 비교 화면이 열립니다.</p>
+    <a class="dev-au" href="/dev/authoring/"><span><b>작성 가이드</b><span>문서 작성 방법, 쓸 수 있는 컴포넌트와 예시, 검사 오류 해결</span></span><span aria-hidden="true">→</span></a>
+    {AREAS.filter((a) => all.some((g) => g.data.area === a)).map((a) => (
+      <section id={a} class="matrix">
+        <h2>{AREA_INFO[a].title}</h2>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>기능</th>{STORES.map((s) => <th>{s}</th>)}</tr></thead>
+            <tbody>
+              {groupBy(all.filter((g) => g.data.area === a), (g) => g.data.group).map(([grp, items]) => (
+                <>
+                  {grp !== '기본' && <tr class="matrix__grp"><td colspan={STORES.length + 1}>{grp}</td></tr>}
+                  {items.map((g) => (
+                    <tr>
+                      <td><a href={href('dev', g)}>{g.data.title}</a></td>
+                      {STORES.map((s) => {
+                        const m = g.data.stores[s];
+                        if (!m) return <td class="matrix__na">—</td>;
+                        const st = staleInfo(m.updated);
+                        return <td><a href={href(s, g)} class={m.status === 'deprecated' ? 'dep' : ''}>{st.stale && <i class="dot" title={st.label}></i>}{m.label ?? (m.version ?? '●')}</a></td>;
+                      })}
+                    </tr>
+                  ))}
+                </>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))}
+  </div>
+  <style>
+    .dev-au { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 6px 0 28px; padding: 18px 22px; border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
+    .dev-au > span:first-child { display: grid; gap: 4px; }
+    .dev-au b { font-size: 16px; }
+    .dev-au span span { font-size: 13px; color: var(--muted); }
+    .dev-au > span:last-child { font-size: 20px; transition: transform .3s; }
+    .dev-au:hover > span:last-child { transform: translateX(4px); }
+  </style>
+</Base>

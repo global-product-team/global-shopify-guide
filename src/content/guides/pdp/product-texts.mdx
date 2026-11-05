@@ -1,0 +1,63 @@
+---
+title: 설명 · 세트 · 할인 문구 (메타필드)
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 60
+summary: 상품 메타필드 subtext·settext·saletext에 설명 문구, 세트 상품 문구, 할인 문구를 입력합니다.
+tools: [Shopify Admin]
+keywords: [subtext, settext, saletext, 설명 문구, 세트 상품 문구, 할인 문구, 메타필드]
+related: [situation-message]
+stores:
+  JP: { label: 설명 / 세트 상품 / 할인 문구 세팅, updated: "2026-03" }
+---
+
+<Store only="JP">
+세 문구 모두 상품 메타필드에 입력하며, `@` 기호로 줄이나 영역을 나눕니다.
+
+| 메타필드 | 용도 | `@`의 의미 |
+|---|---|---|
+| `subtext` | 설명 문구 | 줄바꿈 |
+| `settext` | 세트 상품 문구 | 제목과 본문 구분 |
+| `saletext` | 할인 문구 | - |
+
+## 설명 문구 (subtext)
+
+<Path>Shopify &gt; 제품 &gt; 상품 &gt; Metafields</Path>
+
+<Steps>
+1. 수정할 제품의 설정 페이지로 들어갑니다.
+   <Shot src="/jp/slides/019.jpg" />
+2. metafields의 `subtext`에 문구를 추가합니다.
+3. 줄바꿈이 필요하면 `@`를 넣습니다. `@`를 기준으로 줄이 바뀝니다.
+</Steps>
+
+## 세트 상품 문구 (settext)
+
+<Path>Shopify &gt; 제품 &gt; 상품 &gt; Metafields</Path>
+
+<Steps>
+1. 수정할 제품의 설정 페이지로 들어갑니다.
+   <Shot src="/jp/slides/021.jpg" />
+2. metafields의 `settext`에 문구를 추가합니다. `@`를 기준으로 제목과 본문이 나뉩니다.
+</Steps>
+
+```text
+타이틀 @ 본문
+```
+
+예: `3SET @ TEXT~~`
+
+## 할인 문구 (saletext)
+
+<Path>Shopify &gt; 제품 &gt; 상품 &gt; Metafields</Path>
+
+<Steps>
+1. 수정할 제품의 설정 페이지로 들어갑니다.
+   <Shot src="/jp/slides/023.jpg" />
+2. metafields의 `saletext`에 문구를 추가합니다.
+</Steps>
+
+<DevNote>
+JP 원본에서는 이 세 항목이 "2. 컬렉션 페이지" 목차 아래(4. 설명 문구, 5. 세트 상품 문구, 6. 할인 문구)에 있지만, 장표 라벨과 경로가 "제품 상세페이지"이고 상품 메타필드로 세팅하므로 상세페이지 영역으로 옮겼습니다. 문구가 실제로 노출되는 화면(컬렉션 카드인지 상세페이지인지)은 원본에 명시되어 있지 않아 확인이 필요합니다. US도 컬렉션 영역 "6. 컬렉션 서브 문구"에서 같은 `subtext` 메타필드를 씁니다.
+</DevNote>
+</Store>

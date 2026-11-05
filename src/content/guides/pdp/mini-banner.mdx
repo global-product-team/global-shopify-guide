@@ -1,0 +1,35 @@
+---
+title: 상세페이지 미니 배너
+area: pdp
+group: 배너
+order: 20
+summary: Purchasing 블록 위에 Custom liquid로 PC/MO 미니 배너 이미지를 넣습니다.
+tools: [Theme Customize]
+keywords: [미니 배너, product-mini, Custom liquid, Purchasing]
+related: [top-banner, rolling-banner]
+stores:
+  SG: { label: 상세페이지 미니 배너 삽입 }
+---
+
+<Store only="SG">
+## Custom liquid 추가
+
+<Path>Online store &gt; Themes &gt; Customize &gt; 미니 배너를 넣을 상품</Path>
+
+<Steps>
+1. 상품 상세페이지 좌측 Template 하단의 `Add block`을 클릭한 뒤 `</> Custom liquid`를 클릭합니다.
+   <Shot src="/sg/slides/115.jpg" />
+2. 생성된 Custom liquid 좌측에 마우스를 올리면 점선이 생깁니다. 점선을 클릭한 채로 위로 옮깁니다.
+3. `Purchasing` 바로 위로 옮깁니다. 이 위치가 노출 위치입니다.
+4. 옮긴 Custom liquid를 클릭하면 우측에 Liquid code 입력란이 나옵니다.
+   <Shot src="/sg/slides/116.jpg" />
+5. 아래 코드의 `src=""`에 배너 이미지 주소를 넣어 Liquid code 란에 붙여넣고 저장합니다. `class="pc"` 이미지에는 PC용 배너 주소를, `class="mo"` 이미지에는 MO용 배너 주소를 넣습니다.
+</Steps>
+
+```html
+<div class="product-mini">
+    <img class="pc" src="" alt="mini-banner">
+    <img class="mo" src="" alt="mini-banner">
+  </div>
+```
+</Store>

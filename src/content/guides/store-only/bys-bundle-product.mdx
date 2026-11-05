@@ -1,0 +1,34 @@
+---
+title: 번들 전용 신규 상품 생성 (Top / Bottom)
+area: store-only
+group: Build Your Set
+order: 10
+summary: Build Your Set 페이지에 들어갈 번들 전용 상품을 만들고, 원본 상세페이지 URL과 바닥컷 URL을 메타필드에 입력합니다.
+tools: [Shopify Admin]
+keywords: [Build Your Set, bundle base product page, bundle thumbnail, 번들 전용 상품, 바닥컷]
+related: [bys-bundle-collection, bys-bundle-discount, bys-subtitle]
+stores:
+  US: {}
+---
+
+## 세팅 순서
+
+<Path>Shopify &gt; Product &gt; 제품 추가</Path>
+
+<Steps>
+1. 기존 신규 상품 세팅 방법과 동일하게 상품명, 상품 설명, 이미지를 세팅합니다.
+   <Shot src="/us/slides/125.jpg" />
+2. 옵션도 기존에 세팅하던 것처럼 작성합니다.
+3. 하단 제품 메타필드 입력란에서 `bundle base product page` 필드에 해당 제품의 **원본 상세페이지 URL**을 입력합니다.
+4. `bundle thumbnail` 필드에 해당 제품의 **바닥컷 URL**을 입력합니다.
+</Steps>
+
+## 왜 이렇게 세팅하나요
+
+<Callout type="info" title="bundle base product page">
+번들 전용 상품은 컬러칩별로 세팅될 상품을 기준으로 작성되었기 때문에 상세페이지를 따로 운영하지 않는 것으로 확인받았습니다. 따라서 Build Your Set 페이지에서 상품 상세페이지로 이동하는 버튼을 클릭하면 원본 상세페이지로 연결되도록 이 필드를 사용합니다.
+</Callout>
+
+<Callout type="info" title="bundle thumbnail">
+번들 전용 상품은 바닥컷 이미지가 썸네일이자 페이지 UI를 구성하는 핵심 요소입니다. 미디어 영역에 바닥컷을 직접 등록하는 방안도 검토했으나, 추후 번들 전용 상품의 상세페이지를 별도로 운영해야 하는 상황이 생기면 상품 정보 수정과 추가 개발이 함께 필요할 것으로 판단했습니다. 운영 효율성과 확장성을 고려해 바닥컷 이미지는 미디어가 아닌 별도 메타필드로 관리합니다.
+</Callout>

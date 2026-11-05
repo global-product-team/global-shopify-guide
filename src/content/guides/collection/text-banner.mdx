@@ -1,0 +1,71 @@
+---
+title: 컬렉션 텍스트 배너
+area: collection
+group: 배너
+order: 20
+summary: 이미지 없이 텍스트만으로 된 컬렉션 상단 문구를 컬렉션 설명란 HTML로 넣습니다.
+tools: [Shopify Admin]
+keywords: [collection-banner, mo_hidden, pc_hidden, collection__text-box, collection__subtitle, collection__description]
+related: [top-banner, text-limits]
+stores:
+  US: { label: 텍스트 배너 }
+  AU: { label: 컬렉션 텍스트 세팅 (배너 X) }
+---
+
+컬렉션 설명란에 PC용, MO용 텍스트 블록을 각각 넣어 컬렉션 상단에 문구를 노출합니다. PC와 MO는 줄바꿈 위치가 다를 수 있어 따로 작성합니다. 텍스트 사이 `<br>` 태그는 줄바꿈입니다.
+
+<DevNote>
+US와 AU 모두 PC/MO 블록을 나눠 쓰는 같은 구조이지만 클래스 이름이 다릅니다 (US `collection-banner` + `mo_hidden`/`pc_hidden`, AU `collection__text-box pc`/`mo`).
+</DevNote>
+
+<Store only="US">
+<Path>Shopify &gt; Products &gt; Collections &gt; 컬렉션</Path>
+
+<Steps>
+1. 텍스트 배너를 노출할 컬렉션에 접속해 `</>` 버튼을 클릭합니다.
+   <Shot src="/us/slides/078.jpg" />
+2. 아래 코드를 전체 복사해 붙여넣습니다. 위쪽 `mo_hidden` 영역은 PC, 아래쪽 `pc_hidden` 영역은 MO에 노출됩니다.
+3. 각 `<p>` 안의 텍스트를 수정합니다.
+4. 반영된 모습을 확인합니다.
+   <Shot src="/us/slides/079.jpg" />
+</Steps>
+
+```html
+<!-- pc 텍스트 버전-->
+<div class="collection-banner">
+<div class="mo_hidden">
+  <p>All time favorite tops - Discover our technical athleisure and see <br>what other people loved.</p>
+</div>
+<!-- pc -->
+<!-- mo 텍스트 버전-->
+<div class="pc_hidden">
+   <p>All time favorite tops - Discover<br>our technical athleisure and<br>see what other people loved.</p>
+</div>
+</div>
+<!-- mo -->
+```
+</Store>
+
+<Store only="AU">
+<Path>Shopify &gt; Products &gt; Collections &gt; 컬렉션</Path>
+
+<Steps>
+1. 텍스트를 추가할 컬렉션을 선택한 뒤 코드 편집기에 진입합니다.
+   <Shot src="/au/slides/041.jpg" />
+2. 아래 템플릿을 넣고 PC와 MO 버전에 각각 텍스트를 기입합니다. `collection__subtitle`은 제목, `collection__description`은 설명입니다. MO는 레이아웃상 줄바꿈을 고려해서 세팅합니다.
+</Steps>
+
+```html
+<!-- PC 텍스트 박스 -->
+<div class="collection__text-box pc">
+<h2 class="collection__subtitle">From deep stretches to ocean swells,</h2>
+<p class="collection__description">these must-have pieces are made for every bend, balance, and breakthrough.</p>
+</div>
+
+<!-- MO 텍스트 박스 -->
+<div class="collection__text-box mo">
+<h2 class="collection__subtitle">From deep stretches<br>to ocean swells,</h2>
+<p class="collection__description">these must-have pieces are made for every bend,<br>balance, and breakthrough.</p>
+</div>
+```
+</Store>

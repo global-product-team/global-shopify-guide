@@ -1,0 +1,407 @@
+---
+title: GWP 조건 설정 (GWP · GWP Condition)
+area: promo
+group: GWP
+order: 30
+summary: 메타오브젝트 GWP(캠페인)에서 Condition Type과 기간을 정하고, GWP Condition(지급 조건)을 만들어 연결합니다. Condition Type별 필수 필드를 표로 정리합니다.
+tools: [Shopify Admin, Metaobjects]
+keywords: [GWP, GWP Condition, gwp_condition, Condition Type, amount, product, collection, Threshold Amount, collection only, JP GWP CHECKOUT, SG GWP CHECKOUT]
+related: [gwp-overview, gwp-rules, gwp-validation, gwp-wrap-up]
+stores:
+  US: { label: b) GWP 조건 설정 }
+  JP: { label: b) GWP 조건 설정, updated: "2026-03" }
+  SG: { label: 2. GWP 조건 설정 }
+---
+
+GWP와 GWP Condition은 1:N 관계입니다. GWP(캠페인) 1개 안에 GWP Condition(지급 조건)을 여러 개 연결합니다. 구조는 GWP 세팅 개요 문서를 참고합니다.
+
+<Callout type="warn" title="GWP는 Add entry 금지, 삭제 금지">
+GWP는 이벤트마다 새로 만드는 것이 아니라, 기존 항목을 수정해서 사용합니다. 새 entry를 추가하거나 기존 entry를 삭제하지 않습니다.
+</Callout>
+
+## 1. GWP 설정
+
+<Path>Content &gt; Metaobjects &gt; GWP 선택</Path>
+
+<Store only="US">
+<Steps>
+1. `GWP`를 클릭합니다.
+   <Shot src="/us/slides/139.jpg" />
+2. GWP entry를 선택합니다. 원본에는 `JP GWP CHECKOUT`으로 적혀 있습니다.
+3. title은 수정하지 않습니다.
+4. 이벤트의 조건을 설정합니다. 현재는 `amount`만 사용합니다(추후 조건이 더 늘어날 예정).
+5. 시작 일시와 종료 일시를 입력합니다. 원하는 시각에서 **13시간을 뺀** 시각으로 세팅합니다.
+   예: 한국 시간 오후 4시 33분 노출을 원하면 오전 3시 33분으로 설정합니다.
+6. 적용할 조건(GWP Condition)을 선택합니다. 최대 20개까지 넣을 수 있습니다. 조건 순서가 사은품 지급 우선순위에 영향을 줄 수 있습니다.
+7. 해당되는 GWP Condition이 없으면 새로 생성합니다(아래 2단계).
+</Steps>
+
+<Callout type="warn" title="title 수정 금지" />
+
+<DevNote>
+US 원본 슬라이드에 GWP entry 이름이 `JP GWP CHECKOUT`으로 적혀 있습니다. JP 가이드에서 복사된 것으로 보이며, US 스토어의 실제 entry 이름 확인이 필요합니다. 우선순위 예시도 JP와 같은 엔화 금액입니다(GWP 주의사항 문서).
+</DevNote>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. `GWP`를 클릭합니다.
+   <Shot src="/jp/slides/074.jpg" />
+2. `JP GWP CHECKOUT`을 선택합니다.
+3. title은 수정하지 않습니다.
+4. 이벤트의 조건을 아우르는 유형(Condition Type)을 아래 조합 중에서 고릅니다.
+   - `amount`
+   - `product`
+   - `collection`
+   - `amount + product`
+   - `amount + collection`
+
+   예: 조건이 "컬렉션 상품 3개 + 1만엔 이상"처럼 컬렉션과 금액 기준이 모두 있으면 `amount + collection`을 선택합니다.
+   예: 조건이 "1만엔에 A 지급, 2만엔에 B 지급"처럼 금액 기준뿐이면 `amount`만 선택합니다.
+5. 시작 일시와 종료 일시를 입력합니다.
+6. 적용할 조건(GWP Condition)을 선택합니다. 최대 20개까지 넣을 수 있습니다. 조건 순서가 사은품 지급 우선순위에 영향을 줄 수 있습니다.
+7. 해당되는 GWP Condition이 없으면 새로 생성합니다(아래 2단계).
+</Steps>
+
+<Callout type="warn" title="title 수정 금지" />
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 상단 붉은 박스 중 `GWP`를 클릭합니다.
+   <Shot src="/sg/slides/231.jpg" />
+2. `SG GWP CHECKOUT`을 선택합니다.
+3. title, handle은 수정하지 않습니다.
+   <Shot src="/sg/slides/232.jpg" />
+4. 이벤트의 조건을 아우르는 유형(Condition Type)을 아래 조합 중에서 고릅니다.
+   - `amount`
+   - `product`
+   - `collection`
+   - `amount + product`
+   - `amount + collection`
+
+   예: 조건이 "컬렉션 상품 3개 + 100$ 이상"처럼 컬렉션과 금액 기준이 모두 있으면 `amount + collection`을 선택합니다.
+   예: 조건이 "100$에 A 지급, 200$에 B 지급"처럼 금액 기준뿐이면 `amount`만 선택합니다.
+5. 시작 일시를 입력합니다. 원하는 시각에서 **1시간을 뺀** 시각으로 세팅합니다.
+6. 종료 일시를 입력합니다. 원하는 시각에서 **1시간을 뺀** 시각으로 세팅합니다.
+7. 적용할 조건(GWP Condition)을 선택합니다. 최대 20개까지 넣을 수 있습니다. 조건 순서에 따라 사은품 지급 우선순위가 결정됩니다.
+8. 해당되는 GWP Condition이 없으면 새로 생성합니다(아래 2단계).
+</Steps>
+
+<Callout type="warn" title="title, handle 수정 금지" />
+
+<Callout type="warn" title="Condition Type은 조건과 반드시 함께 바꾸기">
+GWP Condition에 금액·상품·컬렉션 조건이 추가되거나 삭제될 때마다 GWP의 Condition Type도 반드시 함께 바꿉니다.
+예: 컬렉션 조건이 추가됐는데 Condition Type에 `collection`이 없으면, GWP Condition에 넣은 조건들이 작동하지 않습니다.
+</Callout>
+</Store>
+
+## 2. GWP Condition 만들기
+
+<Store only="US,JP">
+<Path>Content &gt; Metaobjects &gt; GWP Condition 선택 &gt; Add entry</Path>
+</Store>
+<Store only="SG">
+<Path>Content &gt; Metaobjects &gt; GWP Condition 선택</Path>
+</Store>
+
+<Store only="US">
+<Steps>
+1. `GWP Condition`을 클릭합니다.
+   <Shot src="/us/slides/140.jpg" />
+2. `Add entry`를 클릭합니다. 또는 GWP 화면의 팝업에서 `Add new entry`를 클릭합니다.
+3. 조건에 맞게 필드를 입력합니다.
+   - 조건 이름 (자유롭게 작성)
+   - 최소 금액
+   - 기프트 상품 (N개 중 1개 선택 기능 지원)
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. `GWP Condition`을 클릭합니다.
+   <Shot src="/jp/slides/075.jpg" />
+2. `Add entry`를 클릭합니다. 또는 GWP 화면의 팝업에서 `Add new entry`를 클릭합니다.
+3. 조건에 맞게 필수 필드를 입력합니다. 필수 필드는 GWP의 Condition Type에 따라 달라집니다(아래 표).
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. GWP 화면에서 `Add new entry`를 클릭합니다.
+   <Shot src="/sg/slides/233.jpg" />
+2. 또는 페이지 뒤로 돌아가서 `GWP Condition`을 클릭한 뒤 `Add entry`를 클릭합니다.
+3. 조건에 맞게 필수 필드를 입력합니다. 필수 필드는 GWP의 Condition Type에 따라 달라집니다(아래 표).
+</Steps>
+</Store>
+
+<Callout type="info" title="GWP Condition은 자유롭게 추가/삭제할 수 있습니다" />
+
+## 3. GWP Condition 필드
+
+<Store only="US">
+US는 아래 3개 필드만 입력하고, 그 외 나머지 필드는 비워 둡니다.
+
+| 필드 | 내용 |
+|---|---|
+| 조건 이름 | 자유롭게 작성 |
+| 최소 금액 | 조건 금액 |
+| 기프트 상품 | 사은품. 1개를 넣으면 그 사은품이 지급되고, N개를 넣으면 고객이 그중 1개를 고르는 UI가 표시됩니다. |
+
+### 설정 예시: 150$ 이상 구매 시 양말 증정
+
+<Path>Content &gt; Metaobjects &gt; GWP Condition 선택</Path>
+
+<Steps>
+1. [GWP] 타입, 시작·종료 날짜 등을 입력합니다.
+   <Shot src="/us/slides/141.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 최소 금액을 입력합니다.
+4. [GWP Condition] 기프트 상품을 선택합니다. 기프트 개수에 따라 표시되는 UI가 달라집니다(1개: 사은품 1개 설정, N개: 택 1 기능).
+5. 그 외 나머지 필드는 비워 둡니다.
+</Steps>
+</Store>
+
+<Store only="JP">
+| 번호 | 필드 |
+|---|---|
+| 1 | 조건 이름 (자유롭게 작성) |
+| 2 | 최소 금액 |
+| 3 | 상품 선택 |
+| 4 | 상품 최소 수량 |
+| 5 | 컬렉션 선택 |
+| 6 | 지정 컬렉션으로만 금액 계산 여부 |
+| 7 | 컬렉션 최소 수량 |
+| 8 | 기프트 상품 선택 |
+
+전 상품(All 제품) 대상 이벤트라면 3~7번은 공백으로 둡니다.
+
+<Shot src="/jp/slides/077.jpg" />
+</Store>
+
+<Store only="SG">
+| 번호 | 필드 |
+|---|---|
+| 1 | 조건 이름 (로직과 관계 없음) |
+| 2 | 통화 |
+| 3 | 최소 금액 |
+| 4 | 상품 선택 |
+| 5 | 상품 최소 수량 |
+| 6 | 컬렉션 선택 |
+| 7 | 지정 컬렉션으로만 금액 계산 여부 |
+| 8 | 컬렉션 최소 수량 |
+| 9 | 기프트 상품 선택 |
+
+<Shot src="/sg/slides/234.jpg" />
+</Store>
+
+<Store only="JP,SG">
+## 4. Condition Type별 필수 필드
+
+GWP의 Condition Type에 따라 GWP Condition에서 입력해야 하는 필드가 달라집니다. 표에 없는 나머지 필드는 비워 둡니다.
+
+<Store only="JP">
+| Condition Type | GWP Condition 필수 필드 | 예시 | 참고 주의사항 |
+|---|---|---|---|
+| `amount` | 조건 이름, 최소 금액, 기프트 상품 | 1만엔 이상 사은품a 지급 / 2만엔 이상 사은품b 지급 | - |
+| `product` | 조건 이름, 상품 지정, 최소 수량(기본 1), 기프트 상품 | 상품A 1개 이상 포함 시 사은품a 지급 / 상품B 3개 이상 포함 시 사은품b 지급 | 5 |
+| `collection` | 조건 이름, 컬렉션 지정, 최소 수량(기본 1), 기프트 상품 | 컬렉션A 내 상품 2개 이상 포함 시 사은품a 지급 / 컬렉션B 내 상품 3개 이상 포함 시 사은품b 지급 | 3, 4, 5 |
+| `amount + product` | 조건 이름, 최소 금액, 상품 지정, 최소 수량(기본 1), 기프트 상품 | 3만엔 이상이면서 상품A 1개 이상 포함 시 사은품 지급 | 5 |
+| `amount + collection` | 조건 이름, 최소 금액, 컬렉션 지정, 지정 컬렉션으로만 금액 계산 여부(기본 false), 최소 수량(기본 1), 기프트 상품 | 컬렉션A 상품 2개 이상 포함 + 컬렉션A 금액으로만 2.5만엔 이상 시 사은품 지급 | 3, 4, 5, 6 |
+
+참고 주의사항 번호는 GWP 주의사항 문서의 JP 번호입니다.
+</Store>
+
+<Store only="SG">
+| Condition Type | GWP Condition 필수 필드 | 예시 |
+|---|---|---|
+| `amount` | 조건 이름, 통화, 최소 금액, 기프트 상품 | SGD 150, MYR 465 이상 사은품a 지급 / SGD 200, MYR 620 이상 사은품b 지급 |
+| `product` | 조건 이름, 상품 지정, 최소 수량(기본 1), 기프트 상품 | 상품A 1개 이상 포함 시 사은품a 지급 / 상품B 3개 이상 포함 시 사은품b 지급 |
+| `collection` | 조건 이름, 컬렉션 지정, 최소 수량(기본 1), 기프트 상품 | 컬렉션A 내 상품 1개 이상 포함 시 사은품a 지급 / 컬렉션B 내 상품 3개 이상 포함 시 사은품b 지급 |
+| `amount + product` | 조건 이름, 통화, 최소 금액, 상품 지정, 최소 수량(기본 1), 기프트 상품 | SGD 150, MYR 465 이상이면서 상품A 1개 이상 포함 시 사은품 지급 |
+| `amount + collection` | 조건 이름, 통화, 최소 금액, 컬렉션 지정, 지정 컬렉션으로만 금액 계산 여부(기본 false), 최소 수량(기본 1), 기프트 상품 | 컬렉션A 상품 2개 이상 포함 + 컬렉션A 금액으로만 SGD 300 이상 시 사은품 지급 |
+
+GWP에서는 Condition Type 지정과 함께 시작/종료 날짜를 설정합니다. GWP는 매 이벤트마다 수정하고, GWP Condition은 매 이벤트마다 새로 생성합니다.
+</Store>
+
+`지정 컬렉션으로만 금액 계산 여부`(collection only)를 true로 하는 경우의 제한사항은 GWP 주의사항 문서를 참고합니다.
+
+### Condition Type별 입력 순서
+
+<Path>Content &gt; Metaobjects &gt; GWP Condition 선택</Path>
+
+#### amount
+
+<Store only="JP">
+<Steps>
+1. [GWP] 금액과 관련된 조건뿐이므로 Condition Type을 `amount`로 설정합니다.
+   <Shot src="/jp/slides/078.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 최소 금액을 입력합니다.
+4. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+<Store only="SG">
+<Steps>
+1. [GWP] 금액과 관련된 조건뿐이므로 Condition Type을 `amount`만 지정합니다.
+   <Shot src="/sg/slides/235.jpg" />
+2. [GWP] 시작/종료 날짜를 설정합니다.
+3. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. [GWP Condition] 통화를 선택합니다.
+5. [GWP Condition] 최소 금액을 입력합니다.
+6. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+
+#### product
+
+<Store only="JP">
+<Steps>
+1. [GWP] 상품과 관련된 조건뿐이므로 Condition Type을 `product`로 설정합니다.
+   <Shot src="/jp/slides/079.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 상품을 지정합니다(주의사항 5 참고).
+4. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+5. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+<Store only="SG">
+<Steps>
+1. [GWP] 상품과 관련된 조건뿐이므로 Condition Type을 `product`만 지정합니다.
+   <Shot src="/sg/slides/236.jpg" />
+2. [GWP] 시작/종료 날짜를 설정합니다.
+3. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. [GWP Condition] 상품을 지정합니다.
+5. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+6. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+
+#### collection
+
+<Store only="JP">
+<Steps>
+1. [GWP] 컬렉션과 관련된 조건뿐이므로 Condition Type을 `collection`으로 설정합니다.
+   <Shot src="/jp/slides/080.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 컬렉션을 지정합니다(주의사항 3, 4, 5 참고).
+4. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+5. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+<Store only="SG">
+<Steps>
+1. [GWP] 컬렉션과 관련된 조건뿐이므로 Condition Type을 `collection`만 지정합니다.
+   <Shot src="/sg/slides/237.jpg" />
+2. [GWP] 시작/종료 날짜를 설정합니다.
+3. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. [GWP Condition] 컬렉션을 지정합니다.
+5. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+6. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+
+#### amount + product
+
+<Store only="JP">
+<Steps>
+1. [GWP] 상품과 금액이 같이 있는 조건이므로 Condition Type을 `amount + product`로 설정합니다.
+   <Shot src="/jp/slides/081.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 최소 금액을 입력합니다.
+4. [GWP Condition] 상품을 지정합니다(주의사항 5 참고).
+5. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+6. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+<Store only="SG">
+<Steps>
+1. [GWP] 상품과 금액이 같이 있는 조건이므로 Condition Type을 `amount + product`로 지정합니다.
+   <Shot src="/sg/slides/238.jpg" />
+2. [GWP] 시작/종료 날짜를 설정합니다.
+3. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. [GWP Condition] 통화를 설정합니다.
+5. [GWP Condition] 최소 금액을 입력합니다.
+6. [GWP Condition] 상품을 지정합니다.
+7. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+8. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+
+#### amount + collection
+
+<Store only="JP">
+<Steps>
+1. [GWP] 컬렉션과 금액이 같이 있는 조건이므로 Condition Type을 `amount + collection`으로 설정합니다.
+   <Shot src="/jp/slides/082.jpg" />
+2. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+3. [GWP Condition] 최소 금액을 입력합니다.
+4. [GWP Condition] 컬렉션을 지정합니다.
+5. [GWP Condition] 지정 컬렉션으로만 금액 계산 여부를 정합니다(기본 false, 주의사항 3, 4, 5, 6 참고).
+6. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+7. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+</Store>
+<Store only="SG">
+<Steps>
+1. [GWP] 컬렉션과 금액이 같이 있는 조건이므로 Condition Type을 `amount + collection`으로 지정합니다.
+   <Shot src="/sg/slides/239.jpg" />
+2. [GWP] 시작/종료 날짜를 설정합니다.
+3. [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. [GWP Condition] 통화를 설정합니다.
+5. [GWP Condition] 최소 금액을 입력합니다.
+6. [GWP Condition] 컬렉션을 지정합니다.
+7. [GWP Condition] 지정 컬렉션으로만 금액 계산 여부를 정합니다(기본 false, GWP 주의사항의 Collection only 항목 참고).
+8. [GWP Condition] 최소 수량을 입력합니다(기본 1).
+9. [GWP Condition] 기프트 상품을 선택합니다.
+</Steps>
+
+<DevNote>
+SG 원본의 amount + product, amount + collection 슬라이드에는 [GWP] 설명이 "상품과 관련된 조건 뿐이므로 product만 지정"으로 적혀 있습니다(product 슬라이드에서 복사된 것으로 보임). 표와 다른 슬라이드에 맞춰 각각 `amount + product`, `amount + collection`으로 고쳤습니다.
+</DevNote>
+</Store>
+</Store>
+
+<Store only="SG">
+## 5. 실전 예시
+
+### 예시 1. 11주년 이벤트: 금액별 사은품
+
+SGD 150, MYR 465 이상 언더웨어 지급 / SGD 200, MYR 620 이상 가방 지급. 아래는 그중 "SGD 200 이상 가방 지급" 조건입니다.
+
+<Path>Content &gt; Metaobjects &gt; GWP Condition 선택</Path>
+
+<Steps>
+1. (필수) [GWP] 금액과 관련된 조건뿐이므로 `amount`만 선택합니다.
+   <Shot src="/sg/slides/241.jpg" />
+2. (필수) [GWP] 날짜를 설정합니다.
+3. (필수) [GWP Condition] 조건 이름을 자유롭게 작성합니다.
+4. (필수) [GWP Condition] 최소 금액을 입력합니다.
+5. (필수) [GWP Condition] 통화를 선택합니다.
+6. (필수) [GWP Condition] 기프트 상품을 선택합니다.
+7. 그 외 나머지 필드는 비워 둡니다.
+8. 나머지 3개 조건(SGD 150, MYR 465, MYR 620)도 GWP Condition을 새로 생성한 뒤 GWP에 연결합니다.
+</Steps>
+
+### 예시 2. Women all 컬렉션 3개 이상 + 컬렉션 금액 100 SGD 이상 시 가방 지급
+
+<Path>Content &gt; Metaobjects &gt; gwp_condition 선택</Path>
+
+<Steps>
+1. [GWP] 컬렉션 조건과 금액 조건이 함께 있으므로 Condition Type은 `amount`와 `collection`을 둘 다 선택합니다.
+   <Shot src="/sg/slides/242.jpg" />
+2. [GWP] 날짜를 설정합니다.
+3. [gwp_condition] 조건 이름을 작성합니다(로직과 관계 없음).
+4. [gwp_condition] 통화를 선택합니다.
+5. [gwp_condition] 최소 금액을 입력합니다.
+6. [gwp_condition] 컬렉션을 선택합니다.
+7. [gwp_condition] 컬렉션 상품 금액만 합산할지 정합니다.
+8. [gwp_condition] 컬렉션에 포함된 상품이 담겨야 하는 최소 수량을 선택합니다.
+9. [gwp_condition] 기프트 상품을 선택합니다.
+10. 그 외 나머지 필드는 비워 둡니다.
+</Steps>
+
+<DevNote>
+원본은 "나머지 3개 조건도 GWP Condition 새로 생성"이라고만 되어 있습니다. 통화가 GWP Condition의 필드이므로 금액·통화 조합(SGD 150, MYR 465, MYR 620)별로 조건을 따로 만든다고 보고 괄호를 보충했습니다.
+</DevNote>
+</Store>

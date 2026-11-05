@@ -1,0 +1,70 @@
+---
+title: GWP UI 기능 활성화 (체크아웃 블록)
+area: promo
+group: GWP
+order: 60
+summary: 체크아웃 에디터에 gwp-checkout-ui 블록을 추가하고 checkout behavior를 켭니다. JP는 컬렉션 한정 금액 조건일 때 gwp-collection-amount-ui 배너도 추가합니다.
+tools: [Shopify Admin]
+keywords: [gwp-checkout-ui, gwp-collection-amount-ui, checkout behavior, Settings Checkout Customize, collection only]
+related: [gwp-overview, gwp-rules, gwp-wrap-up, checkout-banner]
+stores:
+  US: { label: d) GWP UI 기능 활성화 설정 }
+  JP: { label: d) GWP UI 기능 활성화 설정, updated: "2026-03" }
+  SG: { label: 4. GWP UI 기능 활성화 설정 }
+---
+
+## gwp-checkout-ui 블록 추가
+
+이미 추가되어 있으면 이 단계는 넘어갑니다.
+
+<Path>Settings &gt; Checkout</Path>
+
+<Store only="US">
+<Steps>
+1. `Customize`를 선택합니다.
+   <Shot src="/us/slides/149.jpg" />
+2. `gwp-checkout-ui` 블록을 추가합니다.
+3. 오른쪽 상단에서 checkout behavior를 활성화합니다.
+4. 블록이 숨김 처리되어 있으면 해제합니다.
+</Steps>
+</Store>
+
+<Store only="JP">
+<Steps>
+1. `Customize`를 선택합니다.
+   <Shot src="/jp/slides/094.jpg" />
+2. `gwp-checkout-ui` 블록을 추가합니다.
+3. 오른쪽 상단에서 checkout behavior를 활성화합니다.
+4. 블록이 숨김 처리되어 있으면 해제합니다.
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. `Customize`를 선택합니다.
+   <Shot src="/sg/slides/252.jpg" />
+2. `gwp-checkout-ui` 블록을 추가합니다.
+3. 오른쪽 상단에서 checkout behavior를 활성화합니다.
+</Steps>
+</Store>
+
+<DevNote>
+원본 표기는 "checkut behavior"(오타)입니다. 화면 이름은 checkout behavior로 보고 고쳤습니다.
+</DevNote>
+
+<Store only="JP">
+## 컬렉션 한정 금액 안내 배너 (gwp-collection-amount-ui)
+
+할인 후 실제 조건에 해당하는 컬렉션 금액을 보여 주는 배너입니다. GWP Condition에서 `지정 컬렉션으로만 금액 계산 여부`(collection only)를 **true**로 한 조건이 있을 때만 추가합니다. 배경은 GWP 주의사항 문서의 컬렉션 한정 금액 항목을 참고합니다.
+
+<Path>Settings &gt; Checkout</Path>
+
+<Steps>
+1. `gwp-collection-amount-ui` 블록을 추가합니다.
+   <Shot src="/jp/slides/095.jpg" />
+</Steps>
+
+<Callout type="warn" title="이벤트 종료 후 제거">
+이벤트가 끝나면 `gwp-collection-amount-ui` 블록을 다시 제거합니다(이벤트 종료 후 필수 작업 참고).
+</Callout>
+</Store>

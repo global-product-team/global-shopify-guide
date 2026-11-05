@@ -1,0 +1,9 @@
+---
+/** 개발자 화면(/dev)에서만 보이는 메모. 스토어 페이지 HTML에는 들어가지 않습니다. */
+const { mode } = Astro.locals as { mode?: string };
+interface Props { title?: string }
+const { title = '개발 메모' } = Astro.props;
+---
+{mode === 'dev' && (
+  <div class="callout callout--dev"><span class="callout__ic">#</span><div><b>{title}</b><slot /></div></div>
+)}

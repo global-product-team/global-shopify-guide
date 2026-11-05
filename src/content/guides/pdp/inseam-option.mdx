@@ -1,0 +1,68 @@
+---
+title: 인심 옵션 (Length)
+area: pdp
+group: 옵션 · 컬러칩
+order: 50
+summary: 길이(Inseam/Length)가 다른 상품끼리 상세페이지에서 버튼으로 이동할 수 있도록 Custom liquid로 옵션을 추가합니다.
+tools: [Theme Customize]
+keywords: [인심, Inseam, Length, option__length, data-url, data-label, data-name, Custom liquid]
+related: [color-chip]
+stores:
+  US: { label: 인심옵션 추가 (Length) }
+---
+
+<Store only="US">
+<Callout type="warn" title="작업 전 확인">
+- 인심 옵션을 추가할 상품은 상품 하나당 PageFly 페이지 하나만 연결합니다.
+- 인심 옵션은 PageFly 설정이 퍼블리시까지 완료된 뒤에 진행합니다.
+</Callout>
+
+## Custom liquid 추가
+
+<Path>테마 &gt; 사용자 지정 &gt; 인심 옵션을 추가할 상세페이지</Path>
+
+<Steps>
+1. 템플릿 Product page에서 앱 블록 추가 → `custom liquid`를 검색해 추가합니다.
+   <Shot src="/us/slides/036.jpg" />
+2. 추가 위치는 크게 상관없지만 관리를 위해 variant picker 아래에 두는 것을 권장합니다.
+3. 추가한 블록을 클릭하고 우측 영역에 아래 템플릿을 복사해 붙여넣습니다.
+   <Shot src="/us/slides/037.jpg" />
+4. 템플릿의 값을 상품에 맞게 수정합니다.
+</Steps>
+
+| 값 | 설명 |
+|---|---|
+| `연결링크` | 버튼 클릭 시 이동할 상품 주소 |
+| `버튼명` | 노출될 버튼 이름 |
+| `on` | 기본 선택(default)으로 둘 버튼. `option__length` 바로 뒤에 붙입니다 (`class='option__length on'`) |
+| `data-name='length'` | 선택 사항. 옵션명을 Inseam이 아닌 length로 바꿀 때만 추가합니다 |
+
+<Callout type="warn" title="on 앞에 띄어쓰기">`on`을 붙일 때는 앞에 반드시 띄어쓰기를 넣습니다(`option__length on`).</Callout>
+
+### 버튼 1개 템플릿
+
+```html
+<!-- 기본 -->
+<div class='option__length on'
+data-url='연결링크' data-label='버튼명'></div>
+
+<!-- 옵션명 변경 필요 시 -->
+<div class='option__length on'
+data-name='length'
+data-url='연결링크' data-label='버튼명'></div>
+```
+
+### 버튼 2개 템플릿
+
+```html
+<!-- 기본 -->
+<div class='option__length' data-url='연결링크' data-label='버튼명'></div>
+<div class='option__length on' data-url='연결링크' data-label='버튼명'></div>
+
+<!-- 옵션명 변경 필요 시 -->
+<div class='option__length'
+data-name='length' data-url='연결링크' data-label='버튼명'></div>
+<div class='option__length on'
+data-name='length' data-url='연결링크' data-label='버튼명'></div>
+```
+</Store>

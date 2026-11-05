@@ -1,0 +1,176 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { STORES } from '../config';
+import { ACCESS_GROUPS } from '../config';
+interface Props {
+  title: string;
+  /** 현재 보고 있는 스토어 (스토어 페이지) 또는 'dev' */
+  store?: string;
+  /** 같은 문서를 다른 스토어에서 볼 때 이동할 경로. { SG: '/sg/pdp/x/' } */
+  alternates?: Record<string, string>;
+}
+const { title, store, alternates = {} } = Astro.props;
+const searchScope = store ? (store === 'dev' ? 'dev' : store.toLowerCase()) : '';
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title} · andar Shopify 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <script is:inline>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="logo" href="/" aria-label="andar Shopify 가이드 홈"><Logo height={17} /><span class="logo__div"></span><span class="logo__txt">Shopify 가이드</span></a>
+      {searchScope && (
+        <div class="search" data-scope={searchScope}>
+          <Icon name="search" size={17} />
+          <input id="q" type="search" placeholder="기능, 태그, 메타필드 검색" autocomplete="off" aria-label="가이드 검색" />
+          <kbd>/</kbd>
+          <div class="results" id="results" hidden></div>
+        </div>
+      )}
+      <div class="spacer"></div>
+      {store && (
+        <nav class="stores" aria-label="스토어 선택" data-current={store}>
+          {STORES.map((s) => {
+            const to = alternates[s] ?? `/${s.toLowerCase()}/`;
+            return <a href={to} data-store={s} aria-current={s === store ? 'page' : undefined} class={alternates[s] || !Object.keys(alternates).length ? '' : 'is-missing'}>{s}</a>;
+          })}
+          <a href={alternates.dev ?? '/dev/'} data-store="dev" class="stores__dev" aria-current={store === 'dev' ? 'page' : undefined}>DEV</a>
+        </nav>
+      )}
+      <span class="who" id="who" hidden></span>
+      {searchScope && <button class="iconbtn search-toggle" id="search-toggle" type="button" aria-label="검색 열기" aria-expanded="false"><Icon name="search" size={20} /></button>}
+      <button class="iconbtn" id="theme" aria-label="테마 전환"><img class="theme-ic theme-ic--light" src="/brand/icon-dark-mode-black.png" alt="" width="22" height="22" /><img class="theme-ic theme-ic--dark" src="/brand/icon-dark-mode-white.png" alt="" width="22" height="22" /></button>
+    </div>
+  </header>
+  <main><slot /></main>
+  <footer class="foot"><div class="wrap">
+    <b>사이트 이용 시 유의사항</b>
+    <p>문서는 프로덕트팀에서 관리합니다. 사내 구글 계정으로 로그인하며, 권한을 받은 스토어 가이드만 열람할 수 있습니다. 관리자 URL과 할인 ID가 포함되어 있으니 외부에 공유하지 마세요.</p>
+  </div></footer>
+  <div class="toast" id="toast" hidden></div>
+
+  <script is:inline define:vars={{ ACCESS_GROUPS }}>
+    /* 1) 로그인 정보로 스토어 스위처 정리 (Cloudflare Access). 로컬 개발에서는 요청이 실패하므로 전부 보여줍니다. */
+    /* 권한 없는 스토어 버튼·탭(data-store)은 지우지 않고 비활성화해서 레이아웃을 유지합니다. 그 스토어 콘텐츠(data-store-card)는 지웁니다. */
+    (async () => {
+      try {
+        /* 로컬 확인용: localhost에서 ?as=SG,AU 처럼 붙이면 그 스토어 권한만 있는 사람으로 보여줍니다 (?as=dev 는 개발자) */
+        const as = new URLSearchParams(location.search).get('as');
+        const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+        let id;
+        if (local && as) {
+          id = { groups: as.toLowerCase() === 'dev' ? Object.keys(ACCESS_GROUPS).filter((g) => ACCESS_GROUPS[g] === 'dev') : Object.keys(ACCESS_GROUPS).filter((g) => Array.isArray(ACCESS_GROUPS[g]) && ACCESS_GROUPS[g].some((x) => as.toUpperCase().split(',').includes(x))) };
+        } else {
+          const r = await fetch('/cdn-cgi/access/get-identity', { credentials: 'include' });
+          if (!r.ok) return;
+          id = await r.json();
+        }
+        const groups = (id.groups || []).map((g) => (g.email || g.name || g).toString().toLowerCase());
+        let allowed = new Set(); let dev = false;
+        for (const g of groups) {
+          const v = ACCESS_GROUPS[g];
+          if (v === 'dev') dev = true; else if (Array.isArray(v)) v.forEach((s) => allowed.add(s));
+        }
+        if (dev) return;
+        document.querySelectorAll('[data-store]').forEach((a) => {
+          if (allowed.has(a.dataset.store)) return;
+          a.removeAttribute('href');
+          a.setAttribute('aria-disabled', 'true');
+          a.setAttribute('title', '접근 권한이 없는 스토어입니다');
+          if (a.tagName === 'BUTTON') a.disabled = true;
+        });
+        document.querySelectorAll('[data-store-card]').forEach((a) => { if (!allowed.has(a.dataset.storeCard)) a.remove(); });
+        document.dispatchEvent(new CustomEvent('access:ready'));
+        const who = document.getElementById('who');
+        if (who && id.email) { who.textContent = id.email; who.hidden = false; }
+      } catch (e) {}
+    })();
+
+    /* 2) 테마 */
+    document.getElementById('theme').addEventListener('click', () => {
+      const r = document.documentElement;
+      const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      r.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', r.dataset.theme); } catch (e) {}
+    });
+
+    /* 3) 코드 블록 복사 버튼 */
+    const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => (t.hidden = true), 1600); };
+    document.querySelectorAll('.prose pre').forEach((pre) => {
+      const b = document.createElement('button');
+      b.className = 'btn copy'; b.type = 'button'; b.textContent = '복사';
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pre.innerText); toast('복사했습니다'); }
+        catch (e) { toast('복사가 막혀 있어요. 직접 선택해 주세요'); }
+      });
+      const w = document.createElement('div'); w.className = 'codewrap';
+      pre.parentNode.insertBefore(w, pre); w.appendChild(pre); w.appendChild(b);
+    });
+
+    /* 4) 검색 (Pagefind, 스토어별 인덱스) */
+    const box = document.querySelector('.search');
+    if (box) {
+      const q = document.getElementById('q'), res = document.getElementById('results');
+      const scope = box.dataset.scope; let pf = null, seq = 0;
+      const load = async () => { if (!pf) { try { pf = await import(/* @vite-ignore */ `/${scope}/pagefind/pagefind.js`); await pf.init(); } catch (e) { pf = false; } } return pf; };
+      q.addEventListener('focus', load);
+      q.addEventListener('input', async () => {
+        const v = q.value.trim(); const my = ++seq;
+        if (!v) { res.hidden = true; return; }
+        const p = await load();
+        if (!p) { res.innerHTML = '<div class="results__empty">검색 인덱스가 없습니다. npm run build 후 사용할 수 있어요.</div>'; res.hidden = false; return; }
+        const s = await p.search(v); if (my !== seq) return;
+        const items = await Promise.all(s.results.slice(0, 8).map((r) => r.data()));
+        res.innerHTML = items.length
+          ? items.map((d, i) => `<a href="${d.url}" class="${i === 0 ? 'sel' : ''}"><b>${d.meta.title || ''}</b><span>${d.excerpt}</span></a>`).join('')
+          : `<div class="results__empty">"${v.replace(/</g, '&lt;')}"에 맞는 가이드가 없습니다.</div>`;
+        res.hidden = false;
+      });
+      q.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { const a = res.querySelector('a'); if (a) location.href = a.href; }
+        if (e.key === 'Escape') { res.hidden = true; q.blur(); }
+      });
+      document.addEventListener('click', (e) => { if (!e.target.closest('.search')) res.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+    }
+
+    /* 4-1) 모바일: 검색 아이콘을 누르면 헤더 아래로 검색창이 내려옵니다 */
+    const st = document.getElementById('search-toggle');
+    if (st) {
+      const head = document.querySelector('header.top');
+      const set = (open) => {
+        head.classList.toggle('is-search-open', open);
+        st.setAttribute('aria-expanded', String(open));
+        st.setAttribute('aria-label', open ? '검색 닫기' : '검색 열기');
+        if (open) document.getElementById('q').focus();
+      };
+      st.addEventListener('click', () => set(!head.classList.contains('is-search-open')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('click', (e) => { if (!e.target.closest('header.top')) set(false); });
+    }
+
+    /* 5) 개발자 비교 화면의 스토어 탭 */
+    const tabs = document.querySelector('[data-devtabs]');
+    if (tabs) {
+      const apply = (s) => {
+        tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === s)));
+        document.querySelectorAll('.store-block').forEach((el) => { el.hidden = s !== 'ALL' && !el.dataset.stores.split(',').includes(s); });
+      };
+      tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) apply(b.dataset.tab); });
+      apply('ALL');
+    }
+  </script>
+</body>
+</html>

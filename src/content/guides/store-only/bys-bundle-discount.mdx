@@ -1,0 +1,46 @@
+---
+title: 번들 전용 할인 세팅
+area: store-only
+group: Build Your Set
+order: 30
+summary: Bundle Set Discount 앱 할인으로 TOP·BOTTOM 컬렉션 조합에 자동 할인을 설정합니다.
+tools: [Shopify Admin]
+keywords: [Build Your Set, Bundle Set Discount, bundle-buttermelt-discount, Bundle Discount, 자동 할인]
+related: [bys-bundle-collection, bys-bundle-product]
+stores:
+  US: {}
+---
+
+## 할인 생성
+
+<Path>Shopify &gt; discount</Path>
+
+<Steps>
+1. **할인**을 클릭합니다.
+   <Shot src="/us/slides/130.jpg" />
+2. **할인 생성**을 클릭합니다.
+3. 하단의 **Bundle Set Discount &gt; bundle-buttermelt-discount**를 클릭합니다.
+</Steps>
+
+## 할인 내용 설정
+
+<Path>Shopify &gt; discount</Path>
+
+<Steps>
+1. **자동 할인**으로 설정합니다.
+   <Shot src="/us/slides/131.jpg" />
+2. 할인명은 아래 예시를 기준으로 작성합니다.
+   - `Bundle Discount - [ButterMelt]`
+   - `Bundle Discount - [ButterFlow]`
+3. 사용자가 번들을 장바구니에 담을 때 노출되는 할인 문구를 직접 설정합니다.
+4. A상품(TOP) + B상품(BOTTOM) 조합이면 각 상품별로 10% 할인이 들어갑니다. 이 할인율을 직접 설정할 수 있습니다.
+5. 신규 컬렉션으로 생성한 **TOP 컬렉션**을 연결합니다.
+6. 신규 컬렉션으로 생성한 **BOTTOM 컬렉션**을 연결합니다.
+7. 할인 조합은 모두 체크합니다.
+</Steps>
+
+<Callout type="warn" title="신규 컬렉션은 최소 이틀 전에 프로덕트팀에 공유">
+프로덕트팀에 사전 공유되지 않은 신규 컬렉션은 가이드대로 할인을 설정해도 실제로는 할인이 적용되지 않을 수 있습니다.
+
+자동 할인 로직은 컬렉션 ID를 기준으로 동작합니다. 상품이 장바구니에 담기면 백엔드에서 컬렉션 ID를 확인해 할인 여부를 분기하는데, 신규 컬렉션 ID는 컬렉션 생성 시 자동으로 등록되지 않고 별도로 수동 등록해야 합니다. 신규 컬렉션을 사용할 때는 프로덕트팀에 최소 이틀 전에 공유합니다.
+</Callout>

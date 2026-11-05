@@ -1,0 +1,129 @@
+---
+title: 프로모션 타일
+area: collection
+group: 프로모션
+order: 10
+summary: Fast Simon Merchandising에서 컬렉션 상품 목록 사이에 프로모션 타일(이미지·영상 배너)을 넣습니다.
+tools: [Fast Simon]
+keywords: [Promo Tiles, Add Promo Tile, Custom HTML, Promo Tile HTML, tile__promo, pc-only, mo-only, tile-modal__box, Merchandising]
+related: [promo-tile-types, text-limits]
+stores:
+  US: { label: 프로모션 타일 세팅 유의사항 (Fast Simon) }
+  SG: { label: 컬렉션 프로모션 타일 }
+---
+
+컬렉션 상품 목록 사이에 들어가는 타일형 배너입니다. Fast Simon 앱의 `Merchandising` 메뉴에서 세팅합니다.
+
+<DevNote>
+SG는 `Add Promo Tile` 폼(Title, Link, Image/Video, Size)으로 만들고, US는 미리 만들어 둔 타일 블록의 `Promo Tile HTML`을 고쳐 씁니다.
+US 원본 슬라이드는 라벨이 "상세페이지", 경로가 "제품 상세페이지"로 다른 슬라이드에서 복사된 채 남아 있어 Fast Simon &gt; Merchandising으로 고쳤습니다. SG 원본의 "Prdouct Filters & Search"는 오타입니다.
+</DevNote>
+
+<Store only="SG">
+## 세팅 전 참고
+
+이미지 사이즈는 Single Product 기준 **810 x 1080 px**(상품 썸네일과 동일)입니다.
+
+<Shot src="/sg/slides/038.jpg" />
+
+## 1. 이미지 세팅
+
+<Path>Shopify &gt; Apps &gt; Product Filters & Search (Fast Simon Search & Discovery) &gt; Merchandising &gt; Promo Tiles</Path>
+
+<Steps>
+1. `Add Promo Tile` 버튼을 선택하고 내용을 입력합니다.
+   <Shot src="/sg/slides/041.jpg" />
+2. `Title`에 프로모션 제목을 입력합니다.
+3. `Link`에 연결 링크를 입력합니다.
+4. `Image/Video`를 넣습니다.
+   - Content &gt; Files에서 이미지/영상 파일을 업로드합니다.
+   - 우측 link 버튼을 눌러 URL을 복사합니다.
+   - `Add promo tile`에 URL을 붙여넣습니다.
+5. `Size`에서 배너 사이즈를 선택합니다.
+6. 세팅을 마치면 `Add` 버튼을 선택합니다.
+   <Shot src="/sg/slides/042.jpg" />
+</Steps>
+
+## 2. 컬렉션 연결
+
+<Steps>
+1. `Add` 버튼을 선택합니다.
+   <Shot src="/sg/slides/043.jpg" />
+2. 프로모션 타일을 보여줄 컬렉션을 선택합니다.
+   <Shot src="/sg/slides/044.jpg" />
+3. 프로모션 타일 노출 기간을 설정합니다.
+   <Shot src="/sg/slides/045.jpg" />
+</Steps>
+
+## 3. 노출 순서 지정
+
+<Steps>
+1. 보여줄 이미지를 꾹 눌러 원하는 순서 위치에 드래그해 놓습니다.
+   <Shot src="/sg/slides/046.jpg" />
+2. `Save` 버튼을 눌러 저장합니다.
+</Steps>
+
+## 4. 라이브 확인
+
+<Steps>
+1. 자사몰에 정상 반영되었는지 PC, MO 컨디션을 확인합니다.
+   <Shot src="/sg/slides/047.jpg" />
+</Steps>
+</Store>
+
+<Store only="US">
+## 캠페인 배너와 프로모 타일 배너를 함께 쓸 때
+
+<Path>Fast Simon &gt; Merchandising</Path>
+
+<Steps>
+1. 세팅할 프로모 타일 배너의 `Custom HTML` 메뉴를 클릭합니다.
+   <Shot src="/us/slides/086.jpg" />
+2. 아래 코드를 복사하기 전에 첫 번째 `img`(`pc-only`)의 `src`에 PC 이미지 URL을, 두 번째 `img`(`mo-only`)의 `src`에 MO 이미지 URL을 넣습니다.
+   <Shot src="/us/slides/087.jpg" />
+3. 코드 전체를 복사해 `Promo Tile HTML` 세팅란에 붙여넣습니다.
+</Steps>
+
+```html
+<div class="tile__promo hide">
+  <img class="pc-only" src="https://cdn.shopify.com/s/files/1/0888/0835/8258/files/PC_2ac080d9-6166-4fb2-aa7b-64f225c3c3f8.jpg?v=1762770976" alt="test-promo" />
+  <img class="mo-only" src="https://cdn.shopify.com/s/files/1/0888/0835/8258/files/MO_d90b378d-c4a2-4b1a-b1c4-70217a32c6e0.jpg?v=1762770977" alt="test-promo" />
+  <div class="tile-modal__box hide">
+      <button class="tile-modal__button"><p class="view--cta">View products</p><p class="hide--cta">Hide products</p></button>
+      <div class="tile-modal__prd-list">
+          <a class="tile-modal__prd-item" href="/collections/butterease%E2%84%A2/products/butterease%E2%84%A2-performance-jacket">
+
+              <div class="prd-item__info">
+                  <p class="prd-item__title">ButterEase™ Performance Jacket</p>
+                  <p class="prd-item__price">$120.00</p>
+              </div>
+          </a>
+          <a class="tile-modal__prd-item" href="/collections/butterease%E2%84%A2/products/butterease%E2%84%A2-legging-25">
+
+              <div class="prd-item__info">
+                  <p class="prd-item__title">ButterEase™ Legging 25"</p>
+                  <p class="prd-item__price">$110.00</p>
+              </div>
+          </a>
+      </div>
+  </div>
+</div>
+
+<style>
+    .pc-only { display: block; }
+    .mo-only { display: none; }
+    .tile__promo { position: relative; width: 100%; height: calc(100% - 7px); overflow: hidden; }
+    .tile-modal__box.hide { display: none; }
+    .tile__promo img {  width: 100%; height: 100%; position: relative; }
+
+    @media (max-width: 767px) {
+      .pc-only { display: none; }
+      .mo-only { display: block; }
+    }
+</style>
+```
+
+<Callout type="warn" title="붙여넣기 전에 이미지 URL부터 교체">코드를 복사해서 붙여넣기 전에 PC, MO 이미지 URL을 먼저 바꿉니다.</Callout>
+
+텍스트 · 슬라이드 · 비디오 · 비주얼 타입별 타일은 '타입별 프로모션 타일' 문서를 참고합니다.
+</Store>

@@ -1,0 +1,84 @@
+---
+title: 타임세일 영역
+area: collection
+group: 배너
+order: 70
+summary: 컬렉션 페이지 LNB와 상품 목록 사이에 타이머가 붙은 타임세일 상품 영역을 넣습니다.
+tools: [PageFly, Theme Customize]
+keywords: [time sale timer template, Saved sections, Unsync section, product details, 타이머]
+stores:
+  SG: {}
+---
+
+<Store only="SG">
+## 주의사항
+
+<Path>PageFly Page Builder &gt; Sections</Path>
+
+타임세일 섹션 템플릿은 두 종류이고, 페이지네이션·자동 슬라이드 등이 다릅니다.
+
+- 제품 2개 이하일 때
+- 제품 3개 이상일 때
+
+<Shot src="/sg/slides/054.jpg" />
+
+<Callout type="warn" title="두 템플릿 모두 항상 published">두 섹션 템플릿은 항상 published 상태여야 합니다.</Callout>
+
+## 타임세일 섹션 넣기
+
+<Path>PageFly Page Builder &gt; Pages &gt; Collection</Path>
+
+### 기존에 만들어 둔 컬렉션이 있는 경우
+
+<Steps>
+1. 해당 컬렉션에 접속한 뒤 `Add section` &gt; `Saved sections`에서 제품 개수에 맞는 템플릿을 불러옵니다.
+   <Shot src="/sg/slides/054.jpg" />
+2. `Unsync section`을 클릭합니다.
+</Steps>
+
+### 기존에 만들어 둔 컬렉션이 없는 경우
+
+<Steps>
+1. `time sale timer template`을 선택하고 `Duplicate`해서 사용합니다.
+   <Shot src="/sg/slides/055.jpg" />
+2. 복제한 페이지 템플릿에 접속해 타임세일할 제품 개수에 따라 사용하지 않을 영역을 삭제합니다.
+3. 오른쪽의 `Unsync section` 버튼을 클릭합니다.
+</Steps>
+
+## 제품과 시간 설정
+
+<Steps>
+1. `product details`는 제품 하나를 뜻합니다. 제품을 바꾸려면 `product details`에서 오른쪽의 `select product`를 선택하고, 팝업에서 원하는 제품을 고릅니다.
+   <Shot src="/sg/slides/056.jpg" />
+2. 시간이 적힌 영역에 마우스를 올리면 `[수정] 시간 설정` 메시지가 뜹니다. 클릭합니다.
+   <Shot src="/sg/slides/057.jpg" />
+3. 오른쪽 영역에서 시간을 바꿉니다. 연도, 월, 일, 시간 순서로 입력합니다. 예: `25.08.02 14:00:00`, `25.08.02 23:59:59`
+4. 남은 상품도 똑같이 세팅한 뒤 연결할 컬렉션과 연동합니다.
+5. `save` &gt; `published` 합니다.
+</Steps>
+
+## 컬렉션 화면에 배치
+
+<Path>Online Store &gt; Themes &gt; Customize</Path>
+
+<Steps>
+1. 사용자 지정에서 해당 컬렉션으로 이동합니다.
+   <Shot src="/sg/slides/058.jpg" />
+2. 타임세일 영역을 LNB와 제품 사이에 배치합니다.
+3. 저장합니다.
+</Steps>
+
+## 타임세일 영역 삭제
+
+<Path>PageFly Page Builder &gt; Pages &gt; Collection</Path>
+
+<Steps>
+1. `time sale timer template`을 복제해서 만든 경우: Sections가 아니라 이 경로에서 `unpublished` 하거나, 추가한 위치에서 삭제합니다.
+   <Shot src="/sg/slides/059.jpg" />
+2. 기존 컬렉션에 추가한 경우: 추가한 영역을 삭제합니다.
+</Steps>
+
+<DevNote>
+원본의 "prduct details"는 "product details" 오타입니다.
+</DevNote>
+</Store>

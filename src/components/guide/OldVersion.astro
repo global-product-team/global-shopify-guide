@@ -1,0 +1,9 @@
+---
+/** 지원 종료된 이전 버전. 접힌 상태로 표시됩니다. */
+interface Props { version: string; title: string }
+const { version, title } = Astro.props;
+---
+<details class="old">
+  <summary><span class="badge badge--ver">{version}</span>{title}<small>지원 종료</small></summary>
+  <div class="old__in"><slot /></div>
+</details>

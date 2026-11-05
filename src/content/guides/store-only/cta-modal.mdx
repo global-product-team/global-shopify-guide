@@ -1,0 +1,75 @@
+---
+title: CTA 모달 설정
+area: store-only
+group: CTA 모달
+order: 10
+summary: PageFly Modal Component 섹션의 코드에서 링크·문구·리셋 시간·이미지를 바꾸고, 원하는 페이지에 저장된 섹션으로 추가합니다.
+tools: [PageFly]
+keywords: [CTA 모달, Modal Component, cta-modal, cta-modal-wrapper, expireDay, saved sections]
+stores:
+  SG: {}
+---
+
+## 모달 세팅
+
+<Path>PageFly &gt; Sections &gt; Modal Component</Path>
+
+<Steps>
+1. PageFly &gt; sections &gt; **Modal Component**를 클릭합니다.
+   <Shot src="/sg/slides/201.jpg" />
+2. **HTML/Liquid** &gt; **Open code editor**를 클릭합니다.
+3. 아래 코드에서 링크(`href`), 소제목(`cta-modal__text-first`), 제목(`cta-modal__text-second`)을 순서대로 설정합니다.
+   ```html
+   <!-- cta 모달 -->
+   <div class="cta-modal-wrapper">
+     <a class="cta-modal pc" href="https://andar-sg.com/pages/national-day#nationalBigGifts
+   ">
+       <div class="cta-modal__btn"><img src="https://cdn.shopify.com/s/files/1/0758/5454/5210/files/cta_close_btn.svg?v=1722392686" alt="close"/>
+       </div>
+       <div class="cta-modal__text">
+         <p class="cta-modal__text-first">Onward Singapore</p>
+         <p class="cta-modal__text-second">Get Red Gifts</p>
+       </div>
+     </a>
+   </div>
+   ```
+4. 리셋 시간을 설정합니다. 값은 순서대로 시, 분, 초, 밀리초입니다.
+   ```js
+   expireDay.setHours(10, 0, 0, 0);
+   ```
+5. PC, MO 모달 이미지 링크를 순서대로 넣습니다.
+   ```css
+     .cta-modal.pc {
+       display: block;
+       background-image: url('https://cdn.shopify.com/s/files/1/0758/5454/5210/files/cta_pc.jpg?v=1722405233');
+     }
+
+     .cta-modal.mo {
+       display: none;
+       background-image: url('https://cdn.shopify.com/s/files/1/0758/5454/5210/files/cta_mo.jpg?v=1722405233');
+     }
+   ```
+6. HTML/Liquid code editor 하단 **Done** 버튼을 클릭한 뒤 **Save** / **Publish** 버튼을 클릭합니다.
+</Steps>
+
+## 원하는 페이지에 모달 섹션 추가
+
+<Path>PageFly &gt; Pages</Path>
+
+<Steps>
+1. PageFly &gt; pages에서 모달을 표시할 페이지에 접속합니다.
+   <Shot src="/sg/slides/202.jpg" />
+2. Page content &gt; **Add section** &gt; **saved sections**를 클릭합니다.
+3. Modal Component 영역 위에 마우스를 올리고 **select** 버튼을 클릭합니다.
+4. Modal Component 섹션이 추가된 것을 확인한 뒤 **Save**, **Publish** 버튼을 클릭합니다.
+</Steps>
+
+<Callout type="info" title="Publish 후 디자인이 깨져 보이면">
+추가한 섹션을 제거한 뒤 위 과정을 다시 반복합니다.
+</Callout>
+
+<DevNote>
+- 원본은 "노란색 형광펜 부분"을 수정하라고 안내합니다. 형광펜 표시가 없어 해당 속성 이름으로 옮겼습니다.
+- 원본 번호 오류를 고쳤습니다: 모달 세팅의 "5."가 두 번(이미지 링크, Done 버튼), 섹션 추가의 "2."가 두 번 나옵니다.
+- 예시 코드의 `href` 값 끝에 줄바꿈이 들어가 있습니다. 원본 그대로 두었지만 실제 코드에서는 줄바꿈 없이 넣는 편이 안전합니다.
+</DevNote>

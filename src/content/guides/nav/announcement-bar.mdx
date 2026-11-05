@@ -1,0 +1,64 @@
+---
+title: 어나운스먼트바
+area: nav
+group: 어나운스먼트바
+order: 10
+summary: 헤더 상단 어나운스먼트바의 추가·수정·삭제, 글자색·배경색, 링크를 세팅합니다.
+tools: [Theme Customize]
+keywords: [Announcement bar, anounceContainer, 아나운스바, Message]
+stores:
+  US: { label: 어나운스먼트바 추가/수정/삭제, updated: "2025-08-27" }
+  SG: {}
+---
+
+<Store only="US">
+## 추가 · 수정 · 삭제
+
+<Path>앱 &gt; Online Store &gt; Themes &gt; Customize</Path>
+
+<Steps>
+  1. 왼쪽에서 수정이 필요한 어나운스먼트바를 선택합니다.
+  <Shot src="/us/slides/109.jpg" />
+  2. 추가할 때는 `+` 버튼을 클릭합니다. 3. 내용을 변경합니다. 4. 링크를
+  변경합니다.
+</Steps>
+
+<Callout type="info" title="팝업 모달 어나운스먼트바는 프로덕트팀 문의">팝업 모달이 뜨는 어나운스먼트바의 수정, 삭제는 프로덕트팀으로 문의합니다.</Callout>
+</Store>
+
+<Store only="SG">
+## 글자색 · 배경색
+
+<Path>Customize &gt; Announcement bar</Path>
+
+<Steps>
+  1. `Customize`(사용자지정)를 클릭합니다.
+  <Shot src="/sg/slides/215.jpg" />
+  2. `Announcement bar`를 클릭합니다. 3. 아래 양식에서 색상값만 수정한 뒤 전체를
+  복사해 붙여넣습니다.
+</Steps>
+
+`background`(배경색)와 `color`(글자색)의 HEX 값만 바꿉니다. 나머지는 그대로 둡니다.
+
+```css
+.anounceContainer {
+  background: #000000;
+  color: #ffffff;
+}
+```
+
+<DevNote>
+원본 슬라이드의 경로가 `Customize > Theme settings > Product Information > Variant swatches rules`로 되어 있는데, 다른 슬라이드에서 복사된 것으로 보입니다. 단계 설명(Customize &gt; Announcement bar)에 맞춰 경로를 고쳤습니다. 클래스명 `anounceContainer`는 원본 철자 그대로입니다.
+</DevNote>
+
+## 링크
+
+<Path>Customize &gt; Announcement bar &gt; Message</Path>
+
+<Steps>
+1. Customize &gt; `Announcement bar`를 클릭합니다.
+   <Shot src="/sg/slides/217.jpg" />
+2. 어나운스먼트바에 노출될 텍스트를 작성합니다.
+3. link에는 도메인을 뺀 경로만 입력합니다. 예를 들어 `https://andar-sg.com/account/register`라면 `/account/register`만 입력합니다.
+</Steps>
+</Store>

@@ -1,0 +1,85 @@
+---
+title: 컬렉션 띠배너
+area: collection
+group: 배너
+order: 30
+summary: 모든 컬렉션에 공통으로 나오는 띠배너와 컬렉션별 개별 띠배너를 세팅합니다.
+tools: [Theme Customize, Shopify Admin]
+keywords: [Default collection, Custom liquid, pcBannerSrc, moBannerSrc, collectionBannerContainer, default]
+related: [rolling-banner]
+stores:
+  AU: {}
+---
+
+띠배너는 `Default collection` 템플릿의 Custom liquid에서 공통으로 세팅하고, 특정 컬렉션만 다르게 보여줄 때는 해당 컬렉션 설명란 코드를 수정합니다.
+
+<Store only="AU">
+## 공통 띠배너 수정
+
+<Path>Online Store &gt; Customize &gt; Collections &gt; Default collection</Path>
+
+<Steps>
+1. `Default collection`으로 접속합니다.
+   <Shot src="/au/slides/030.jpg" />
+2. 생성되어 있는 `Custom liquid`를 클릭합니다.
+3. `Liquid code`를 확인합니다.
+4. 아래 코드를 복사해 `src` 값(PC 이미지 주소, MO 이미지 주소)을 수정합니다.
+   <Shot src="/au/slides/031.jpg" />
+5. 복사한 코드를 반드시 `script` 태그 사이에 붙여넣습니다.
+</Steps>
+
+```js
+const pcBannerSrc = "https://cdn.shopify.com/s/files/1/0758/5454/5210/files/PC_85e5eba3-9b4d-45de-8a1c-138737055570.jpg?v=1717558050";
+
+const moBannerSrc = "https://cdn.shopify.com/s/files/1/0758/5454/5210/files/MO_CTA_b706f663-626b-4c82-b305-367e04fd0951.jpg?v=1717558049";
+```
+
+<Callout type="warn" title="script 태그 사이에, 오타 없이">코드는 반드시 `script` 태그 안에 붙여넣고, 오타가 없는지 정확히 확인합니다.</Callout>
+
+## 개별 띠배너 적용
+
+특정 컬렉션에만 다른 띠배너를 보여줄 때 사용합니다.
+
+<Path>Shopify &gt; Products &gt; Collections &gt; 개별 수정이 필요한 컬렉션</Path>
+
+<Steps>
+1. `Show editor`를 클릭합니다.
+   <Shot src="/au/slides/033.jpg" />
+2. `collectionBannerContainer` 뒤에 띄어쓰기 후 `default` 텍스트를 추가합니다.
+3. 아래 '하드코딩 띠배너 수정'을 참고해 띠배너 부분을 수정합니다.
+</Steps>
+
+개별 적용 시에는 오타 없이 아래 형태가 되도록 합니다.
+
+```html
+<div class="collectionBannerContainer default">
+```
+
+개별 적용을 해제하려면 `default` 텍스트를 삭제해 아래 형태로 되돌립니다.
+
+```html
+<div class="collectionBannerContainer">
+```
+
+## 하드코딩 띠배너 수정 (new)
+
+기존에 `img`로 넣던 개별 띠배너를 텍스트 하드코딩 형식으로 바꿨습니다.
+
+<Path>Shopify &gt; Products &gt; Collections &gt; 개별 수정이 필요한 컬렉션</Path>
+
+<Steps>
+1. 띠배너 수정이 필요한 컬렉션에 접속한 뒤 코드 표시(`</>`)를 클릭합니다.
+   <Shot src="/au/slides/035.jpg" />
+2. 띠배너 영역의 `<p></p>` 안 텍스트(예: `SIGN UP FOR FREE SHIPPING`)를 수정합니다.
+3. `<p></p>`를 감싸는 `div` 태그의 `background-color:` 뒤 값(예: `#C86835;`)을 원하는 컬러값으로 바꾸면 띠배너 배경색이 바뀝니다.
+</Steps>
+
+<Callout type="warn" title="컬러값 뒤 세미콜론 필수">`background-color: #C86835;` 처럼 컬러값 뒤에 `;`를 반드시 붙입니다.</Callout>
+
+<DevNote>
+- 원본 '개별수정' 3단계는 "띠배너 설정 장표 참조"라고만 되어 있어 어느 장표인지 불명확합니다. 개별 띠배너가 하드코딩 방식으로 바뀌었으므로 '하드코딩 띠배너 수정'으로 연결했습니다.
+- 하드코딩 띠배너의 코드 전문은 원본 텍스트에 없고 스크린샷에만 있습니다. 기존 `img` 개별 띠배너 방식도 설명이 없어 OldVersion으로 남기지 않았습니다.
+- 공통 띠배너는 여전히 이미지(`pcBannerSrc`/`moBannerSrc`) 방식이라, 공통과 개별이 서로 다른 방식입니다.
+- 원본 목차 번호가 "2) 개별수정 → 3) 하드코딩 new → 2) 컬렉션 배너 개별수정"으로 중복됩니다.
+</DevNote>
+</Store>

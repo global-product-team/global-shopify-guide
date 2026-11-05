@@ -1,0 +1,78 @@
+---
+title: 번들 할인 안내 · 별점 리뷰
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 80
+summary: 상세페이지에 번들 할인 안내 문구(bundle:)와 Star Ratings 별점 리뷰 블록을 추가합니다.
+tools: [Theme Customize]
+keywords: ["bundle:", 번들 할인 안내, Star Ratings, 별점 리뷰, Description 블록]
+related: [bundle-banner, cart-popup-message]
+stores:
+  US: { label: 번들 할인 안내 및 별점 리뷰 추가, updated: "2026-10-15" }
+---
+
+<Store only="US">
+<Path>테마 &gt; 사용자 지정 &gt; 제품</Path>
+
+## 번들 할인 안내 추가
+
+<Callout type="warn" title="현재 기능 OFF">번들 할인 문구 기능은 현재 꺼져 있습니다. 사용하거나 문구 노출이 필요한 상품이 있으면 프로덕트팀에 문의합니다.</Callout>
+
+<Steps>
+1. 템플릿 Product page에서 앱 블록 추가 → 블록 `Description`을 검색해 추가합니다.
+   <Shot src="/us/slides/031.jpg" />
+2. 번들 할인 안내 문구 문장 앞에 `bundle:`을 붙입니다. 아래 형식 중 하나를 골라 `내용입력`, `연결링크입력`을 수정합니다.
+   <Shot src="/us/slides/032.jpg" />
+</Steps>
+
+한 줄일 경우:
+
+```html
+<p>bundle:<span>내용입력</span></p>
+```
+
+두 줄일 경우:
+
+```html
+<p>bundle:<span>내용입력</span><br/><span>내용입력</span>
+</p>
+```
+
+한 줄 + 연결 링크를 추가할 경우:
+
+```html
+<p>bundle:<span>내용입력</span>
+  <a href="연결링크입력">내용입력</a></p>
+```
+
+두 줄 + 연결 링크를 추가할 경우:
+
+```html
+<p>bundle:<span>내용입력</span>
+<br/><span>내용입력</span>
+  <a href="연결링크입력">내용입력</a></p>
+```
+
+2026.10.15 기준 문구 노출 적용 상품:
+
+- buttermelt™ maternity legging 25
+- essential relaxed fit graphic short sleeve
+- essential relaxed fit cropped short sleeve
+- essential cropped long sleeve
+- swiftrecover™ tank
+- swiftrecover™ oversized fit short sleeve
+- airy feel adjustable bra
+- be free longline bra
+
+## 별점 리뷰 추가
+
+<Steps>
+1. 템플릿 Product page에서 앱 블록 추가 → 앱 `Star Ratings`를 검색해 추가합니다.
+   <Shot src="/us/slides/033.jpg" />
+2. Star Ratings 블록은 꼭 **6번째 위치**에 둡니다.
+</Steps>
+
+<DevNote>
+US 원본 번들 할인 안내 장표 안에 "현재 기능 OFF - 사용할 때 프로덕트팀에 문의"와 "문구 노출 필요한 상품 프로덕트팀에 문의 + 2026.10.15 기준 적용 상품 목록"이 함께 있어 상태가 모호합니다(OFF인데 적용 상품 목록이 있음). 확인이 필요합니다.
+</DevNote>
+</Store>

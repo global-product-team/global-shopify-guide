@@ -1,0 +1,19 @@
+---
+/**
+ * 스토어별 내용 블록.
+ *   <Store only="SG">...</Store>        SG 페이지에만 나옴
+ *   <Store only="SG,AU">...</Store>     SG, AU 페이지에 같은 내용
+ * 블록 밖 내용은 모든 스토어 공통입니다.
+ * 스토어 페이지는 빌드할 때 해당 스토어 블록만 HTML에 넣기 때문에, 다른 스토어 내용은 결과물에 아예 없습니다.
+ */
+interface Props { only: string }
+const list = Astro.props.only.split(',').map((s) => s.trim().toUpperCase());
+const { store, mode } = Astro.locals as { store?: string; mode?: string };
+const show = mode === 'dev' || (store && list.includes(store));
+---
+{show && (mode === 'dev'
+  ? <section class="store-block" data-stores={list.join(',')}>
+      <div class="store-block__tag">{list.join(' · ')}</div>
+      <slot />
+    </section>
+  : <slot />)}

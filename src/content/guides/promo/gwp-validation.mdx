@@ -1,0 +1,106 @@
+---
+title: GWP 누락 방지 (결제 차단) ON/OFF
+area: promo
+group: GWP
+order: 70
+summary: 사은품이 빠진 주문의 결제를 막는 Checkout rules(validation)를 이벤트 일정에 맞춰 수동으로 켜고 끕니다. Condition Type별로 켜야 하는 rule이 다릅니다.
+tools: [Shopify Admin]
+keywords: [Checkout rules, Validation Amount, Validation Product, Validation Collection, checkout-gwp-jp-app, validation amount, validation product, validation collection, Activate rule, Deactivate, 결제 차단, 누락 방지, Flow]
+related: [gwp-conditions, gwp-wrap-up, gwp-rules]
+stores:
+  US: { label: e) GWP 누락 시 결제 차단 기능 수동 세팅 }
+  JP: { label: e) GWP 누락 방지 기능 수동 ON/OFF 세팅, updated: "2026-10-29" }
+  SG: { label: 5. GWP 누락 방지 기능 수동 세팅 (=결제차단) }
+---
+
+## 이벤트 전: 프로덕트팀에 전달할 내용
+
+<Store only="SG">
+사은품 누락 시 결제 차단 기능은 매 이벤트마다 적용 가능 여부 확인이 필요합니다.
+</Store>
+
+매 이벤트마다 아래 내용을 모아 프로덕트팀에 전달합니다.
+
+<Store only="US">
+- 사은품 지급 조건 (금액)
+- GWP 지급 상품 id
+- 에러 메시지 문구 (1개로 고정)
+- 이벤트 시작/종료 시간을 포함한 일정
+</Store>
+
+<Store only="JP">
+- 사은품 지급 조건 (금액, 상품 id, 컬렉션 명, 컬렉션 id 등)
+- GWP 지급 상품 id
+- 에러 메시지 문구 (1개로 고정)
+- 이벤트 시작/종료 일정
+</Store>
+
+<Store only="SG">
+- 사은품 지급 조건 (금액, 상품 id, 컬렉션 id 등)
+- GWP 지급 상품 id
+- 에러 메시지 문구 (1개로 고정)
+- 이벤트 시작/종료 일정
+</Store>
+
+이와 별도로 Flow 앱 세팅도 진행합니다(생략 가능).
+
+## Checkout rules 수동 ON/OFF
+
+<Path>Settings &gt; Checkout &gt; 맨 하단 Checkout rules</Path>
+
+<Callout type="info" title="Checkout rules가 보이지 않으면 권한 문제입니다" />
+
+<Store only="US">
+<Steps>
+1. [수동 ON] `Activate rule`을 클릭합니다.
+   <Shot src="/us/slides/152.jpg" />
+2. [수동 OFF] 이벤트 종료 시점에 맞춰 `Deactivate` 처리합니다.
+</Steps>
+</Store>
+
+<Store only="JP,SG">
+GWP 메타오브젝트의 Condition Type에 따라 켜야 하는 rule이 다릅니다.
+
+| Checkout rule | 연결되는 Condition Type |
+|---|---|
+| `validation amount` | `amount` |
+| `validation product` | `product`, `amount + product` |
+| `validation collection` | `collection`, `amount + collection` |
+
+<Store only="JP">
+JP의 rule은 `checkout-gwp-jp-app`이 만든 3개입니다. 이벤트가 없을 때는 3개 모두 `Inactive`가 정상입니다.
+
+| 화면에 보이는 이름 | 앱 |
+|---|---|
+| Validation Amount | checkout-gwp-jp-app |
+| Validation Product | checkout-gwp-jp-app |
+| Validation Collection | checkout-gwp-jp-app |
+
+<Steps>
+1. [수동 ON] GWP 메타오브젝트에서 설정한 Condition Type과 연결된 rule을 선택합니다.
+   <Shot src="/jp/slides/098.jpg" />
+2. [수동 ON] `…` 버튼을 클릭한 뒤 `Activate rule`을 클릭합니다.
+3. [수동 OFF] 이벤트 시작/종료 시점에 맞춰 `Deactivate` 처리합니다.
+</Steps>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. [수동 ON] GWP 메타오브젝트에서 설정한 Condition Type과 연결된 rule을 선택합니다.
+   <Shot src="/sg/slides/255.jpg" />
+2. [수동 ON] `…` 버튼을 클릭한 뒤 `Activate rule`을 클릭합니다.
+3. [수동 OFF] 이벤트 시작/종료 시점에 맞춰 `Deactivate` 처리합니다.
+</Steps>
+</Store>
+</Store>
+
+<Callout type="warn" title="타이머를 썼더라도 수동 Deactivate 한 번 더">
+이벤트 조건에 따라 타이머 세팅이 불가능한 경우가 있습니다. 서버 코드 영역이라 이벤트 조건의 복잡성에 따라 설정할 수 있는 조건이 한정적이며, 불가능한 경우 수동으로 ON/OFF 해야 합니다.
+타이머로 자동 ON/OFF 했더라도 한 번 더 수동으로 Deactivate 처리합니다.
+</Callout>
+
+<Store only="US">
+<DevNote>
+US 원본에는 Condition Type별 rule 매핑(validation amount/product/collection)이 없습니다. US는 amount 조건만 쓰므로 rule이 하나뿐인지 확인이 필요합니다.
+</DevNote>
+</Store>

@@ -1,0 +1,82 @@
+---
+title: GNB Featured 메뉴 설정
+area: nav
+group: GNB · 메가메뉴
+order: 30
+summary: 모든 메뉴에 함께 노출되는 Featured 영역의 하위 메뉴와 NEW 표시를 세팅합니다.
+tools: [Shopify Admin]
+keywords: [Featured, ^ new, ^ NEW, Label 템플릿]
+related: [gnb-general, gnb-promotion]
+stores:
+  SG: { label: featured 설정 }
+  AU: { label: featured 설정 }
+---
+
+Featured 영역은 모든 메뉴에 노출됩니다. PC/MO 공통으로 적용됩니다.
+
+<Store only="SG">
+MO에서는 이미지도 함께 노출됩니다.
+</Store>
+
+## 세팅 순서
+
+<Store only="SG">
+<Path>Content &gt; Menus &gt; 2026 Renewal_Main_Menu &gt; Featured</Path>
+</Store>
+<Store only="AU">
+<Path>Content &gt; Menus &gt; header navigation &gt; Featured</Path>
+</Store>
+
+<Store only="SG,AU">
+<Steps>
+1. 1depth에서 `Featured`를 찾습니다.
+   <Store only="SG"><Shot src="/sg/slides/161.jpg" /></Store>
+   <Store only="AU"><Shot src="/au/slides/098.jpg" /></Store>
+2. 아래 Label 템플릿을 복사해 사용합니다.
+   <Store only="SG">형광색 표시 영역 앞에는 모바일용 이미지 링크, 뒤에는 표시할 텍스트를 입력합니다.</Store>
+   <Store only="AU">형광색 표시 영역에 표시할 텍스트를 입력합니다.</Store>
+3. 연결 링크를 설정합니다.
+</Steps>
+</Store>
+
+<Callout type="warn" title="붉은색 표시는 절대 수정 금지">템플릿에서 붉은색으로 표시된 부분은 절대 수정하지 않습니다.</Callout>
+
+<Store only="AU">
+<Callout type="warn" title="Featured 1-depth 메뉴명 수정 시 프덕팀 공유">Featured 1-depth 메뉴명을 수정하면 꼭 프덕팀에 공유합니다.</Callout>
+</Store>
+
+<Store only="SG">
+| 필요 이미지 | 사이즈 |
+|---|---|
+| MO용 이미지 | 84px × 84px |
+</Store>
+
+## Label 템플릿
+
+<Store only="SG">
+기본:
+
+```text
+Office Look
+```
+
+NEW 태그 추가:
+
+```text
+Ice Pants ^ NEW
+```
+</Store>
+
+<Store only="AU">
+NEW 태그 추가:
+
+```text
+Ice Pants ^ new
+```
+</Store>
+
+`Office Look`, `Ice Pants` 자리에 표시할 메뉴명을 넣습니다.
+
+<DevNote>
+SG 원본은 "앞은 모바일용 이미지 링크, 뒤에는 표시할 텍스트"라고 설명하지만 슬라이드 텍스트에 보이는 템플릿은 `Office Look`뿐입니다. 이미지 URL이 포함된 형식(`이미지 URL | 메뉴명`)인지 확인이 필요합니다. NEW 표시가 SG는 `^ NEW`, AU·프로모션은 `^ new`로 대소문자가 다릅니다.
+</DevNote>

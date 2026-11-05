@@ -1,0 +1,65 @@
+---
+title: 상황별 · 유형별 문구
+area: pdp
+group: 가격 · 혜택 · 알림
+order: 50
+summary: 상품 설명 HTML에 타이틀과 본문으로 된 상황별·유형별 추천 문구 박스를 넣습니다.
+tools: [Shopify Admin]
+keywords: [상황별 문구, 유형별 문구, recommendation-message__box, discount-text]
+related: [bundle-banner, fit-info]
+stores:
+  SG: { label: 상황별 유형별 문구 생성 }
+  AU: { label: 상황별 유형별 문구 생성 }
+---
+
+## 문구 넣기
+
+<Store only="SG,AU">
+<Path>Shopify &gt; Products(제품) &gt; 문구를 넣을 상품</Path>
+</Store>
+
+<Store only="SG">
+<Steps>
+1. 상황별/유형별 문구를 넣을 제품을 선택합니다.
+   <Shot src="/sg/slides/130.jpg" />
+2. 설명란의 HTML 표시 버튼을 클릭합니다.
+3. 아래 템플릿을 복사해 붙여넣습니다.
+4. 타이틀(원본 빨간 네모 = 부제목)과 본문(원본 빨간 밑줄 = 상황별·유형별 문구)을 수정합니다.
+</Steps>
+</Store>
+
+<Store only="AU">
+<Steps>
+1. 상황별/유형별 문구를 넣을 제품을 선택합니다.
+   <Shot src="/au/slides/086.jpg" />
+2. 설명란의 HTML 표시 버튼을 클릭합니다.
+3. 아래 템플릿을 복사해 붙여넣습니다.
+4. 타이틀(원본 빨간 네모 = 부제목)과 본문(원본 빨간 밑줄 = 상황별·유형별 문구)을 수정합니다.
+</Steps>
+</Store>
+
+<Store only="SG,AU">
+강조 텍스트는 `<span class=”discount-text”>변경가능영역</span>`을 씁니다.
+
+템플릿:
+
+```html
+<div class="recommendation-message__box">
+  <p class="title">변경가능영역 - 타이틀</p>
+  <p class="description">변경가능영역 - 본문<span class=”discount-text”>변경가능영역- 강조</span></p>
+</div>
+```
+
+예시:
+
+```html
+<div class="recommendation-message__box">
+  <p class="title">Bright energy. Sculpting comfort.</p>
+  <p class="description">Perfect for pilates, post-class strolls, and feeling fresh — just like the ocean.<span class=”discount-text”>강조텍스트</span></p>
+</div>
+```
+
+<DevNote>
+원본 템플릿의 `class=”discount-text”`가 곧은 따옴표가 아닌 둥근 따옴표(”)로 되어 있어, 그대로 붙여넣으면 클래스가 적용되지 않을 수 있습니다. 원본 그대로 옮겨 두었으니 확인 후 `class="discount-text"`로 고치는 것을 권장합니다.
+</DevNote>
+</Store>

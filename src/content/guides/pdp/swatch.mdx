@@ -1,0 +1,48 @@
+---
+title: 신규 컬러칩 세팅
+area: pdp
+group: 옵션 · 컬러칩
+order: 20
+summary: 새 컬러 옵션의 컬러칩(hex 코드 또는 이미지)을 상세페이지와 컬렉션 페이지에 각각 등록합니다.
+tools: [Theme Customize, Product Filters & Search]
+keywords: [컬러칩, swatch, Variant swatches rules, swatch-editor, Product Information]
+related: [color-chip, new-color-text]
+stores:
+  SG: {}
+---
+
+<Store only="SG">
+신규 컬러칩은 상세페이지와 컬렉션 페이지에서 각각 따로 세팅합니다.
+
+## 1. 상세페이지 컬러칩
+
+<Path>Customize &gt; Theme settings &gt; Product Information &gt; Variant swatches rules</Path>
+
+<Steps>
+1. 위 경로로 들어갑니다(슬라이드 1~3번).
+   <Shot src="/sg/slides/210.jpg" />
+2. 상세페이지에 설정한 옵션명 그대로 아래 형식으로 작성해 목록 맨 아래에 추가합니다.
+</Steps>
+
+```text
+White: hex코드 입력
+White&Black:img url
+```
+
+- 옵션명이 `White`이면 `White: hex코드` 형식으로 씁니다.
+- 옵션명이 `White&Black`처럼 두 색이면 대소문자와 특수문자를 그대로 가져와 `White&Black:img url` 형식으로 이미지 URL을 넣습니다.
+
+<Callout type="warn" title="옵션명과 정확히 일치">컬러칩 규칙의 이름은 상세페이지 옵션명과 대소문자, 특수문자까지 같아야 합니다.</Callout>
+
+## 2. 컬렉션 페이지 컬러칩
+
+<Path>Product Filters & Search 앱 &gt; Merchandising &gt; Display &gt; swatch-editor</Path>
+
+<Steps>
+1. 신규 색상을 추가할 때 `ADD` 버튼을 클릭합니다.
+   <Shot src="/sg/slides/212.jpg" />
+2. 앞서 상세페이지에서 설정한 신규 컬러를 선택합니다.
+3. 컬러칩을 설정합니다. 이미지로도 세팅할 수 있습니다.
+4. 저장한 뒤 라이브에서 정상 반영됐는지 확인합니다.
+</Steps>
+</Store>

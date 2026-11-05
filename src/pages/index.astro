@@ -1,0 +1,317 @@
+---
+/**
+ * 시작 페이지
+ * 왼쪽: 스토어 화보 슬라이드 + 스토어 탭 (탭 = 가이드 바로가기)
+ * 오른쪽: 최근 업데이트 가이드 / 태그·메타필드 사전 / Gmail 문의
+ *
+ * 화보 이미지: public/brand/hero/{us|jp|sg|au}.jpg (없으면 회색 자리표시)
+ * 권한 없는 스토어의 슬라이드·탭·카드는 Base 스크립트가 지운 뒤 'access:ready' 이벤트를 보냅니다.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { STORES, STORE_INFO, AREA_INFO } from '../config';
+import { allGuides, gmailHref, href } from '../lib/guides';
+
+const all = await allGuides();
+type S = (typeof STORES)[number];
+
+const heroOf = (s: S) => {
+  for (const ext of ['jpg', 'png', 'webp']) {
+    const f = `/brand/hero/${s.toLowerCase()}.${ext}`;
+    if (fs.existsSync(path.join(process.cwd(), 'public', f))) return f;
+  }
+  return null;
+};
+// 이미지에서 인물이 가운데에 있지 않으면 잘리는 위치 조정 (가로 % 세로 %)
+const HERO_POS: Partial<Record<S, string>> = { SG: '72% 50%' };
+const count = (s: S) => all.filter((g) => g.data.stores[s]).length;
+
+// 스토어별 최근 수정 문서 N개 (updated 최신순). 수정일이 기록된 문서가 모자라면 나머지 문서로 채웁니다(날짜 없이 표시).
+const RECENT_N = 6;
+const sortKey = (u: string) => (u.length === 7 ? `${u}-00` : u);
+const recentOf = (s: S) => {
+  const mine = all.filter((g) => g.data.stores[s]);
+  const dated = mine
+    .filter((g) => g.data.stores[s]?.updated)
+    .sort((a, b) => sortKey(b.data.stores[s]!.updated!).localeCompare(sortKey(a.data.stores[s]!.updated!)));
+  const rest = mine.filter((g) => !g.data.stores[s]?.updated);
+  const re = new RegExp(`<Shot[^>]*src="(/${s.toLowerCase()}/[^"]+)"`);
+  return [...dated, ...rest].slice(0, RECENT_N).map((g) => ({
+    g,
+    img: (g.body ?? '').match(re)?.[1] ?? null,
+    updated: g.data.stores[s]?.updated ?? null,
+  }));
+};
+---
+<Base title="Shopify 가이드">
+  <section class="lp wrap" aria-label="시작">
+    <!-- 왼쪽: 화보 슬라이드 -->
+    <div class="lp-main">
+      <div class="lp-slider" id="slider">
+        {STORES.map((s, i) => {
+          const img = heroOf(s);
+          return (
+            <a class={`lp-slide${i === 0 ? ' is-on' : ''}`} href={`/${s.toLowerCase()}/`} data-store-card={s} data-slide={s} aria-label={`${STORE_INFO[s].name} 가이드로 이동`}>
+              {img ? <img src={img} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={HERO_POS[s] ? `object-position:${HERO_POS[s]}` : undefined} /> : (
+                <span class="lp-slide__ph">
+                  <span class="lp-slide__ph-code">{s}</span>
+                  <span class="lp-slide__ph-name">{STORE_INFO[s].name}</span>
+                  <span class="lp-slide__ph-hint">public/brand/hero/{s.toLowerCase()}.jpg</span>
+                </span>
+              )}
+            </a>
+          );
+        })}
+        <span class="lp-progress" aria-hidden="true"><span id="lp-bar"></span></span>
+      </div>
+      <div class="lp-below">
+        <div class="lp-caps">
+          {STORES.map((s, i) => (
+            <a class={`lp-cap${i === 0 ? ' is-on' : ''}`} href={`/${s.toLowerCase()}/`} data-store-card={s} data-cap={s}>
+              <span class="lp-cap__title">{STORE_INFO[s].name}</span>
+              <span class="lp-cap__meta">{STORE_INFO[s].domain} · 가이드 {count(s)}개 <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+        <div class="lp-tabs" role="tablist" aria-label="스토어">
+          {STORES.map((s, i) => (
+            <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-store={s} data-tab={s}>{s}</button>
+          ))}
+          <a class="lp-tabs__dev" href="/dev/" data-store="dev">DEV</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽 -->
+    <aside class="lp-side">
+      <div class="lp-recent">
+        {STORES.map((s) => (
+          <div class={`lp-acc${s === STORES[0] ? ' is-on' : ''}`} data-store-card={s} data-side={s}>
+            <div class="lp-acc__head"><span>{s} 최근 업데이트</span><a href={`/${s.toLowerCase()}/`}>전체 보기 →</a></div>
+            {recentOf(s).map((it, k) => (
+              <div class={`lp-acc__item${k === 0 ? ' is-open' : ''}`}>
+                <a class="lp-acc__link" href={href(s, it.g)}>
+                  <span class="lp-acc__meta">{it.updated ? `${it.updated} · ` : ''}{AREA_INFO[it.g.data.area].title}</span>
+                  <span class="lp-acc__title">{it.g.data.stores[s]?.label ?? it.g.data.title}</span>
+                </a>
+                <div class="lp-acc__img"><div class="lp-acc__img-in">
+                  <a href={href(s, it.g)} tabindex="-1" aria-hidden="true">{it.img ? <img src={it.img} alt="" loading="lazy" /> : <span class="lp-acc__ph">{s}</span>}</a>
+                  <a class="lp-acc__more" href={href(s, it.g)}>가이드 바로가기</a>
+                </div></div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div class="lp-refs">
+        {STORES.map((s) => (
+          <a class={`lp-card${s === STORES[0] ? ' is-on' : ''}`} href={`/${s.toLowerCase()}/reference/`} data-store-card={s} data-side={s}>
+            <span><span class="lp-card__kicker">Reference</span><span class="lp-card__title">태그 · 메타필드 사전</span></span>
+            <span class="lp-card__arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <a class="lp-card lp-card--ink" href={gmailHref('가이드 문의', '-', '/')} target="_blank" rel="noopener">
+        <span><span class="lp-card__kicker">문의 · 수정 요청</span><span class="lp-card__title">Gmail로 문의하기</span></span>
+        <span class="lp-card__arrow" aria-hidden="true">→</span>
+      </a>
+    </aside>
+  </section>
+
+  <style>
+    .lp { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); gap: 28px; padding-block: 44px 56px; }
+
+    /* 슬라이드 */
+    .lp-slider { position: relative; aspect-ratio: 1176 / 808; border-radius: 12px; overflow: hidden; background: var(--surface); }
+    .lp-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+    .lp-slide.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+    .lp-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 6s ease-out; }
+    .lp-slide.is-on img { transform: scale(1); }
+    .lp-slide__ph { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: clamp(24px, 4vw, 48px); background: var(--surface); color: var(--fg); }
+    .lp-slide__ph-code { font-size: 14px; color: var(--muted); font-family: var(--f-mono); }
+    .lp-slide__ph-name { font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+    .lp-slide__ph-hint { margin-top: 10px; font-size: 12px; color: var(--faint); font-family: var(--f-mono); }
+
+    /* 오른쪽 목록이 더 길 때 왼쪽 화보는 헤더 아래에 고정 */
+    .lp-main { position: sticky; top: 88px; align-self: start; }
+    .lp-below { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-top: 22px; }
+    .lp-caps { display: grid; min-width: 0; }
+    .lp-cap { grid-area: 1 / 1; display: grid; gap: 6px; text-decoration: none; color: var(--fg); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .4s, transform .4s, visibility 0s .4s; }
+    .lp-cap.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .4s .15s, transform .4s .15s; }
+    .lp-cap__title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.3; }
+    .lp-cap__meta { font-size: 14px; color: var(--muted); }
+    .lp-cap:hover .lp-cap__title { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+    .lp-tabs { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); }
+    .lp-tabs button, .lp-tabs__dev { position: relative; overflow: hidden; border: 0; background: none; padding: 8px 14px; border-radius: 999px; font: 500 13px/1 var(--f-body); color: var(--muted); cursor: pointer; text-decoration: none; }
+    .lp-tabs button[aria-selected="true"] { background: var(--ink); color: var(--ink-fg); }
+    /* 진행 막대: 슬라이드 이미지 하단 */
+    .lp-progress { position: absolute; left: clamp(16px, 2.4vw, 32px); right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 28px); z-index: 2; height: 2px; border-radius: 2px; overflow: hidden; background: rgb(255 255 255 / .3); box-shadow: 0 0 6px rgb(0 0 0 / .25); pointer-events: none; }
+    .lp-progress span { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+    .lp-progress span.is-run { animation: lp-prog 5s linear forwards; }
+    .lp.is-paused .lp-progress span { animation-play-state: paused; }
+    .lp-tabs button[aria-selected="false"]:hover, .lp-tabs__dev:hover { color: var(--fg); }
+    .lp-tabs__dev { border-left: 1px solid var(--line); border-radius: 0 999px 999px 0; }
+    .lp-tabs [aria-disabled="true"] { opacity: .3; cursor: not-allowed; background: none !important; color: var(--muted) !important; }
+    @keyframes lp-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* 오른쪽 */
+    .lp-side { display: flex; flex-direction: column; gap: 16px; }
+    .lp-recent, .lp-refs { display: contents; }
+    .lp-recent > :not(.is-on), .lp-refs > a:not(.is-on) { display: none; }
+    .lp-recent > .is-on { animation: lp-fade .5s ease both; }
+    @keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 최근 업데이트 아코디언: 마우스를 올린 항목만 이미지가 펼쳐지고 나머지는 제목만 */
+    .lp.is-measuring .lp-side, .lp.is-measuring .lp-side * { transition: none !important; animation: none !important; }
+    .lp-acc { display: flex; flex-direction: column; margin-bottom: auto; }
+    .lp-acc__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--fg); font-size: 15px; font-weight: 500; }
+    .lp-acc__head a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; }
+    .lp-acc__head a:hover { color: var(--fg); }
+    .lp-acc__item { display: grid; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .lp-acc__link { display: grid; color: var(--fg); text-decoration: none; }
+    .lp-acc__more { display: none; }
+    .lp-acc__img { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s var(--ease, cubic-bezier(.2,.7,.2,1)), opacity .4s, margin .5s; }
+    .lp-acc__img-in { min-height: 0; overflow: hidden; }
+    .lp-acc__img-in img, .lp-acc__ph { display: block; width: 100%; aspect-ratio: 573 / 300; box-sizing: border-box; padding: 14px; border-radius: 10px; background: var(--surface); object-fit: contain; }
+    .lp-acc__ph { display: grid; place-items: center; color: var(--faint); font-family: var(--f-mono); }
+    .lp-acc__item.is-open .lp-acc__img { grid-template-rows: 1fr; opacity: 1; margin-top: 12px; }
+    /* 이미지를 제목 아래에 둬야 펼쳐질 때 마우스 아래 항목이 바뀌지 않습니다 (위에 두면 항목이 밀려 계속 다른 항목이 열림) */
+    .lp-acc__img { order: 3; }
+    .lp-acc__meta { font-size: 12px; color: var(--muted); }
+    .lp-acc__title { margin-top: 3px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: font-size .4s; }
+    .lp-acc__item.is-open .lp-acc__title { font-size: 19px; font-weight: 500; white-space: normal; word-break: keep-all; }
+
+    .lp-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 28px; border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }
+    .lp-card > span:first-child { display: grid; gap: 8px; }
+    .lp-card__kicker { font-size: 14px; color: var(--muted); }
+    .lp-card__title { font-size: 19px; font-weight: 500; letter-spacing: -.02em; }
+    .lp-card__arrow { font-size: 22px; transition: transform .3s ease; }
+    .lp-card:hover .lp-card__arrow { transform: translateX(4px); }
+    .lp-card--ink { background: var(--ink); color: var(--ink-fg); }
+    .lp-card--ink .lp-card__kicker { color: inherit; opacity: .65; }
+
+    @media (max-width: 900px) {
+      .lp { grid-template-columns: 1fr; padding-top: 24px; }
+      .lp-main { position: static; }
+      .lp-below { flex-direction: column; gap: 16px; }
+      .lp-tabs { align-self: stretch; overflow-x: auto; }
+      .lp-tabs > * { flex: 1; text-align: center; }
+      .lp-acc { margin-bottom: 8px; }
+    }
+    /* 모바일: 화보를 화면 너비 꽉 차는 상단 배경처럼 깔고, 아래쪽은 배경색으로 점점 흐려지게 */
+    @media (max-width: 760px) {
+      .lp { padding-top: 0; gap: 36px; }
+      .lp-slider { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); border-radius: 0; }
+      .lp-slider::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 92%); }
+      .lp-progress { top: 14px; bottom: auto; }
+      .lp-below { position: relative; z-index: 2; margin-top: -64px; }
+
+      /* 모바일 탭: 밑줄형. 선택된 탭의 밑줄이 5초 동안 차오르며 슬라이드 진행을 보여줍니다 (이미지 위 진행 막대는 숨김) */
+      .lp-progress { display: none; }
+      .lp-tabs { gap: 0; padding: 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); overflow: visible; }
+      .lp-tabs button, .lp-tabs__dev { flex: 1; padding: 13px 0 12px; border-radius: 0 !important; font-size: 14px; letter-spacing: .02em; text-align: center; }
+      .lp-tabs__dev { border-left: 0; }
+      .lp-tabs button[aria-selected="true"] { background: none; color: var(--fg); font-weight: 600; }
+      .lp-tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--fg); transform-origin: left; animation: lp-prog 5s linear forwards; }
+      .lp.is-paused .lp-tabs button::after { animation-play-state: paused; }
+    }
+    /* 터치 기기(마우스 호버가 없는 폰·태블릿)에서만 '내용 보기' 버튼 표시 */
+    @media (hover: none) {
+        .lp-acc__more { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; padding: 12px; border-radius: 0px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); font-size: 14px; font-weight: 400; text-decoration: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lp-slide, .lp-slide img, .lp-cap, .lp-acc__img, .lp-acc__title { transition: none !important; transform: none !important; }
+      .lp-progress { display: none; }
+      .lp-tabs button::after { animation: none !important; }
+    }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const DUR = 5000;
+      const root = document.querySelector('.lp');
+      const slider = document.getElementById('slider');
+      if (!root || !slider) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let i = 0, t = null;
+      const tabs = () => [...root.querySelectorAll('[data-tab]:not([disabled])')];
+      const show = (s, manual) => {
+        root.querySelectorAll('[data-slide]').forEach((el) => el.classList.toggle('is-on', el.dataset.slide === s));
+        root.querySelectorAll('[data-cap]').forEach((el) => el.classList.toggle('is-on', el.dataset.cap === s));
+        root.querySelectorAll('[data-side]').forEach((el) => el.classList.toggle('is-on', el.dataset.side === s));
+        root.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', 'false'));
+        void root.offsetWidth; /* 모바일 탭 밑줄 진행 막대 다시 시작 */
+        tabs().forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === s)));
+        const bar = document.getElementById('lp-bar');
+        if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; if (tabs().length > 1) bar.classList.add('is-run'); } /* 진행 막대 다시 시작 */
+      };
+      const go = (n, manual) => { const ts = tabs(); if (!ts.length) return; i = (n + ts.length) % ts.length; show(ts[i].dataset.tab, manual); };
+      const play = () => { clearInterval(t); if (!reduce && tabs().length > 1) t = setInterval(() => go(i + 1), DUR); };
+      root.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-tab]'); if (!b || b.disabled) return;
+        go(tabs().indexOf(b), true); play();
+      });
+      /* 슬라이드나 오른쪽 아코디언 위에 마우스가 있으면 자동 넘김을 멈춥니다 */
+      [slider, root.querySelector('.lp-recent')].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('mouseenter', () => { clearInterval(t); root.classList.add('is-paused'); });
+        el.addEventListener('mouseleave', () => { root.classList.remove('is-paused'); go(i); play(); });
+      });
+      /* 아코디언: 올린 항목 열기 (키보드 포커스 포함) */
+      const openItem = (it) => it.parentElement.querySelectorAll('.lp-acc__item').forEach((x) => x.classList.toggle('is-open', x === it));
+      /* 마우스: 올리면 열림 / 키보드: 포커스 이동 시 열림 */
+      root.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const it = e.target.closest('.lp-acc__item'); if (it && !it.classList.contains('is-open')) openItem(it);
+      });
+      root.addEventListener('focusin', (e) => {
+        const it = e.target.closest('.lp-acc__item'); if (it && e.target.matches(':focus-visible') && !it.classList.contains('is-open')) openItem(it);
+      });
+      /* 터치(모바일): 닫힌 항목 제목을 누르면 이동하지 않고 펼치기만. 이동은 '내용 보기' 버튼으로 */
+      const touchMode = matchMedia('(hover: none)');
+      root.addEventListener('click', (e) => {
+        const link = e.target.closest('.lp-acc__link'); if (!link || !touchMode.matches) return;
+        const it = link.closest('.lp-acc__item');
+        if (!it.classList.contains('is-open')) { e.preventDefault(); openItem(it); }
+      });
+
+      /* 오른쪽 높이 고정: 모든 스토어 × 모든 항목을 한 번씩 펼쳐 보고 가장 높은 값을 최소 높이로 지정.
+         아코디언이 열리고 닫히는 동안 페이지 높이가 바뀌어 스크롤바가 생겼다 사라지는 것을 막습니다. */
+      const side = root.querySelector('.lp-side');
+      const lockHeight = () => {
+        if (!side) return;
+        const accs = [...root.querySelectorAll('.lp-acc')];
+        const prevOn = accs.find((a) => a.classList.contains('is-on'));
+        const prevOpen = new Map(accs.map((a) => [a, a.querySelector('.lp-acc__item.is-open')]));
+        root.classList.add('is-measuring');
+        side.style.minHeight = '';
+        let max = side.offsetHeight;
+        accs.forEach((a) => {
+          accs.forEach((x) => x.classList.toggle('is-on', x === a));
+          const items = [...a.querySelectorAll('.lp-acc__item')];
+          items.forEach((it) => {
+            items.forEach((x) => x.classList.toggle('is-open', x === it));
+            max = Math.max(max, side.offsetHeight);
+          });
+        });
+        accs.forEach((a) => {
+          a.classList.toggle('is-on', a === prevOn);
+          a.querySelectorAll('.lp-acc__item').forEach((x) => x.classList.toggle('is-open', x === prevOpen.get(a)));
+        });
+        side.style.minHeight = max + 'px';
+        void side.offsetHeight;
+        root.classList.remove('is-measuring');
+      };
+      let rt = null;
+      addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(lockHeight, 150); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
+
+      document.addEventListener('access:ready', () => { go(0, true); play(); lockHeight(); });
+      go(0, true); play(); lockHeight();
+    })();
+  </script>
+</Base>

@@ -1,0 +1,14 @@
+[
+  { "name": "bundle base product page", "kind": "메타필드", "stores": ["US"], "where": "번들 전용 상품 메타필드", "desc": "원본 상세페이지 URL. Build Your Set에서 상세페이지 이동 버튼이 이 URL로 연결", "guide": "bys-bundle-product" },
+  { "name": "bundle thumbnail", "kind": "메타필드", "stores": ["US"], "where": "번들 전용 상품 메타필드", "desc": "바닥컷 이미지 URL. 썸네일이자 페이지 UI 핵심 요소", "guide": "bys-bundle-product" },
+  { "name": "bundle-buttermelt-discount", "kind": "기타", "stores": ["US"], "where": "Shopify > 할인 > 할인 생성 > Bundle Set Discount", "desc": "번들 전용 자동 할인 유형", "guide": "bys-bundle-discount" },
+  { "name": "Bundle Discount - [번들명]", "kind": "기타", "stores": ["US"], "where": "번들 자동 할인 할인명", "desc": "할인명 작성 규칙. 예: Bundle Discount - [ButterMelt]", "guide": "bys-bundle-discount" },
+  { "name": "advocates-data", "kind": "기타", "stores": ["US"], "where": "PageFly collective 페이지 HTML/Liquid", "desc": "advocate 모델 정보 JSON(script id)", "guide": "advocate-content" },
+  { "name": "galleryImages", "kind": "기타", "stores": ["US"], "where": "advocates-data JSON", "desc": "모델별 슬라이드 이미지·영상 링크 목록. 위에서 아래 순서로 노출, 마지막 줄만 쉼표 없음", "guide": "advocate-media" },
+  { "name": "cta-modal", "kind": "HTML 클래스", "stores": ["SG"], "where": "PageFly Modal Component 섹션", "desc": "CTA 모달 링크 요소. pc / mo 클래스로 기기별 배경 이미지 지정", "guide": "cta-modal" },
+  { "name": "cta-modal__text-first", "kind": "HTML 클래스", "stores": ["SG"], "where": "PageFly Modal Component 섹션", "desc": "CTA 모달 소제목", "guide": "cta-modal" },
+  { "name": "cta-modal__text-second", "kind": "HTML 클래스", "stores": ["SG"], "where": "PageFly Modal Component 섹션", "desc": "CTA 모달 제목", "guide": "cta-modal" },
+  { "name": "expireDay.setHours", "kind": "기타", "stores": ["SG"], "where": "PageFly Modal Component 섹션 코드", "desc": "CTA 모달 리셋 시간 (시, 분, 초, 밀리초)", "guide": "cta-modal" },
+  { "name": "More_PC / More_MO", "kind": "기타", "stores": ["SG"], "where": "PageFly Regular > Store Renewal", "desc": "스토어 페이지 More 버튼 (PC / 모바일)", "guide": "store-more-button" },
+  { "name": "is-visible", "kind": "HTML 클래스", "stores": ["SG"], "where": "PageFly NEW MEMBERSHIP > Tab Contents 블록 HTML class", "desc": "FAQ 탭을 편집 화면에 펼쳐 보이게 함. 수정 후 반드시 삭제", "guide": "membership-faq" }
+]
