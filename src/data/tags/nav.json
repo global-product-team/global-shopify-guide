@@ -9,5 +9,6 @@
   { "name": "^ new", "kind": "메뉴 라벨", "stores": ["SG", "AU"], "where": "메뉴 Label 끝 (SG Featured는 ^ NEW)", "desc": "NEW 태그 표시 (AU 프로모션은 MO에서 표시)", "guide": "gnb-featured" },
   { "name": "이미지 URL | 배너 텍스트", "kind": "메뉴 라벨", "stores": ["SG", "AU"], "where": "2depth 메뉴 Label", "desc": "PC 메가메뉴 배너 이미지와 텍스트", "guide": "gnb-banner" },
   { "name": "대분류-중분류-소분류", "kind": "기타", "stores": ["SG", "AU"], "where": "컬렉션 검색엔진목록 URL", "desc": "접속 URL 기준으로 LNB 노출 (예: women-bottom-all)", "guide": "lnb" },
-  { "name": "anounceContainer", "kind": "HTML 클래스", "stores": ["SG"], "where": "Customize > Announcement bar CSS", "desc": "어나운스먼트바 배경색(background), 글자색(color)", "guide": "announcement-bar" }
+  { "name": "anounceContainer", "kind": "HTML 클래스", "stores": ["SG"], "where": "Customize > Announcement bar CSS", "desc": "어나운스먼트바 배경색(background), 글자색(color)", "guide": "announcement-bar" },
+  { "name": "Menu highlight", "kind": "기타", "stores": ["US"], "where": "Theme Customize > 테마 설정 > Menu highlight", "desc": "강조할 GNB 메뉴 이름. 쉼표로 구분", "guide": "menu-highlight" }
 ]

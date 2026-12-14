@@ -26,7 +26,7 @@ for (const f of files) {
       const d = yaml.load(m[1]);
       for (const k of ['title', 'area', 'summary', 'stores']) if (!d[k]) errs.push(`${k} 없음`);
       if (d.area && !AREAS.includes(d.area)) errs.push(`area 값 오류: ${d.area}`);
-      if (d.area && !f.includes(`/${d.area}/`)) errs.push(`폴더와 area 불일치 (${d.area})`);
+      if (d.area && !f.replaceAll("\\", "/").includes(`/${d.area}/`)) errs.push(`폴더와 area 불일치 (${d.area})`);
       for (const s of Object.keys(d.stores || {})) if (!STORES.includes(s)) errs.push(`stores 키 오류: ${s}`);
       for (const [s, v] of Object.entries(d.stores || {})) {
         if (v && v.updated && !/^\d{4}-\d{2}(-\d{2})?$/.test(String(v.updated))) errs.push(`${s}.updated 형식 오류: ${v.updated}`);

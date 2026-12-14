@@ -19,5 +19,6 @@
   { "name": "collection__text-box", "kind": "HTML 클래스", "stores": ["AU"], "where": "컬렉션 설명 HTML", "desc": "컬렉션 텍스트 박스 (pc / mo), collection__subtitle · collection__description 포함", "guide": "text-banner" },
   { "name": "tile__promo", "kind": "HTML 클래스", "stores": ["US"], "where": "Fast Simon Promo Tile HTML", "desc": "캠페인 배너와 함께 쓰는 프로모 타일 래퍼. pc-only / mo-only 이미지", "guide": "promo-tile" },
   { "name": "pc-only / mo-only", "kind": "HTML 클래스", "stores": ["US"], "where": "Fast Simon Promo Tile HTML", "desc": "타일 안 PC 전용 / MO 전용 콘텐츠", "guide": "promo-tile-types" },
-  { "name": "nukki", "kind": "기타", "stores": ["SG"], "where": "가이드 배너 이미지 파일명", "desc": "누끼컷(배경 없는 png) 파일명에 넣어 카드 배경을 구분", "guide": "guide-banner" }
+  { "name": "nukki", "kind": "기타", "stores": ["SG"], "where": "가이드 배너 이미지 파일명", "desc": "누끼컷(배경 없는 png) 파일명에 넣어 카드 배경을 구분", "guide": "guide-banner" },
+  { "name": "collection_event_text", "kind": "메타필드", "stores": ["US"], "where": "상품 메타필드", "desc": "컬렉션 상품 카드 가격 아래 이벤트(번들 할인) 문구", "guide": "sub-copy" }
 ]

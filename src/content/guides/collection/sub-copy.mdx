@@ -3,9 +3,9 @@ title: 컬렉션 서브 문구
 area: collection
 group: 텍스트 · 뱃지
 order: 30
-summary: 상품 메타필드 subtext에 문구를 넣어 컬렉션 상품 카드에 서브 문구와 번들 할인 안내를 띄웁니다.
+summary: 상품 메타필드 subtext와 collection_event_text에 문구를 넣어 컬렉션 상품 카드에 서브 문구와 이벤트(번들 할인) 안내를 띄웁니다.
 tools: [Shopify Admin]
-keywords: [subtext, 메타필드, 서브 문구, 번들 할인]
+keywords: [subtext, collection_event_text, 메타필드, 서브 문구, 번들 할인, 이벤트 문구]
 related: [text-box]
 stores:
   US: { label: 컬렉션 서브 문구 및 상품 번들 할인 안내 }
@@ -14,13 +14,24 @@ stores:
 <Store only="US">
 <Path>Shopify &gt; Products &gt; 상품 &gt; Metafields</Path>
 
+## 서브 문구
+
 <Steps>
 1. 메타필드 `subtext`에 문구를 추가합니다.
    <Shot src="/us/slides/084.jpg" />
 </Steps>
 
+## 이벤트 문구 (번들 할인 안내)
+
+상품 카드 가격 아래에 이벤트 문구가 나옵니다(예: `Buy one, get one free.`).
+
+<Steps>
+1. 제품 메타필드 `collection_event_text`에 문구를 추가합니다.
+   <Shot src="/us/img/collection-event-text.jpg" />
+</Steps>
+
 <DevNote>
-- 원본 제목은 "컬렉션 서브 문구 및 상품 번들 할인 안내"지만 슬라이드에는 `subtext` 메타필드 입력 한 단계만 있습니다. 번들 할인 안내를 어떻게 넣는지는 원본에 없습니다.
+- 2026-12 US 원본 업데이트로 `collection_event_text` 장표가 추가되어, 제목의 "상품 번들 할인 안내" 부분이 채워졌습니다. 캡처상 문구는 상품 카드 가격 아래 붉은 글씨로 나옵니다.
 - 원본 슬라이드 라벨은 "상세페이지"입니다.
 - JP에도 같은 `subtext` 메타필드(설명 문구)가 있으며, 다른 문서에서 다룹니다.
 </DevNote>

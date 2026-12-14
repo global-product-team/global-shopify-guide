@@ -40,5 +40,15 @@
     "where": "테마 showError에 하드코딩",
     "desc": "coupon-list에 등록하지 않아도 중복 사용 불가 문구가 나오는 쿠폰",
     "guide": "coupon-error"
+  },
+  {
+    "name": "Recommended for Your Cart",
+    "kind": "기타",
+    "stores": [
+      "US"
+    ],
+    "where": "Shopify > 제품 > 컬렉션",
+    "desc": "카트 하단 추천 상품 영역과 연동되는 컬렉션",
+    "guide": "cart-recommended"
   }
 ]
