@@ -17,7 +17,7 @@ const files = targets.flatMap((t) => fs.statSync(t).isDirectory()
   : [t]);
 let bad = 0;
 for (const f of files) {
-  const src = fs.readFileSync(f, 'utf8');
+  const src = fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
   const errs = [];
   const m = src.match(/^---\n([\s\S]*?)\n---\n/);
   if (!m) errs.push('frontmatter 없음');

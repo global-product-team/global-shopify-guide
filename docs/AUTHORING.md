@@ -66,7 +66,7 @@ stores:
 
 <Steps>
 1. 스페셜 컬러 SKU 중 **맨 위 variant**로 이동합니다.
-   <Shot src="/us/slides/008.jpg" />
+   <Shot src="/us/img/color-chip/1.jpg" />
 2. 메타필드 `Core Check`를 `true`로 바꾸고 저장합니다.
 </Steps>
 
@@ -110,7 +110,7 @@ npm run build && npm run preview     # 검색까지 확인
 
 ## 이미지 교체
 
-PPT에서 옮긴 이미지는 `public/{스토어}/slides/NNN.jpg` 에 있습니다. 개발자 화면(`/dev/...`)에서는 이미지 아래에 파일 경로가 표시됩니다.
+US는 장표 속 캡처를 고화질로 잘라 `public/us/img/{문서 slug}/N.jpg` 에 둡니다(번호는 문서에 나오는 순서). JP·SG·AU는 아직 장표 통이미지 `public/{스토어}/slides/NNN.jpg` 를 씁니다. 개발자 화면(`/dev/...`)에서는 이미지 아래에 파일 경로가 표시됩니다.
 
 - 같은 자리에 새 캡처를 넣을 때: 같은 파일 이름으로 덮어쓰기 → 문서 수정 필요 없음
 - 알아보기 쉬운 이름으로 관리할 때: `public/{스토어}/img/accordion-1.png` 처럼 넣고 `src`만 변경
