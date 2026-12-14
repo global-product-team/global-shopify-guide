@@ -23,7 +23,8 @@ npm run preview    # 빌드 결과 확인 (검색 포함)
 ```
 src/content/guides/{영역}/{기능}.mdx   ← 가이드 문서 (90개)
 src/data/tags/*.json                    ← 태그 · 메타필드 사전
-public/{us|jp|sg|au}/slides/*.jpg       ← 원본 PPT에서 옮긴 이미지 (점차 실제 캡처로 교체)
+public/us/img/{문서}/N.jpg               ← US: 장표 속 캡처를 고화질로 잘라 단계별로 배치
+public/{jp|sg|au}/slides/*.jpg          ← JP·SG·AU: 원본 PPT 장표 통이미지 (점차 교체)
 src/config.ts                           ← 스토어, 영역, 권한 그룹, 요청 메일 수신자
 docs/AUTHORING.md                       ← 문서 작성 규칙
 docs/ACCESS.md                          ← 배포 · 권한 설정

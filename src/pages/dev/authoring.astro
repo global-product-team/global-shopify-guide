@@ -51,7 +51,7 @@ SG, AU 페이지에 똑같이 보이는 내용
 </Callout>
 
 <Callout type="info" title="원복할 때는 false로 변경" />`,
-  shot: `<Shot src="/us/slides/008.jpg" />
+  shot: `<Shot src="/us/img/accordion/1.jpg" />
 <Shot src="/us/img/core-check.png" caption="저장 버튼 위치" />`,
   old: `<OldVersion version="v250522" title="초기 세팅 방식">
 예전 방식 설명. 기본으로 접혀 있습니다.
@@ -192,7 +192,7 @@ const ERRORS = [
             <li><b>반영</b> — PR을 올리고 merge하면 자동 배포됩니다</li>
           </ol>
         </G.Steps>
-        <G.Callout type="info" title="수정일은 자동으로 들어갑니다">merge된 커밋 날짜로 스토어별 수정일이 계산됩니다. JP 블록만 고치면 JP만, 공통 문단을 고치면 모든 스토어 날짜가 바뀝니다. 이미지 파일만 교체해도 반영됩니다. 날짜를 직접 지정하고 싶을 때만 <code>updated</code>를 적으세요(더 최근 값이 쓰입니다).</G.Callout>
+        <G.Callout type="info" title="수정일은 자동으로 들어갑니다">merge된 커밋 날짜로 스토어별 수정일이 계산됩니다. JP 블록만 고치면 JP만, 공통 문단을 고치면 모든 스토어 날짜가 바뀝니다. 이미지(<code>&lt;Shot&gt;</code> 줄, 이미지 파일)만 바꾼 것은 수정일에 들어가지 않습니다. 날짜를 직접 지정하고 싶을 때만 <code>updated</code>를 적으세요(더 최근 값이 쓰입니다).</G.Callout>
 
         <!-- 2 -->
         <h2 id="file">파일 위치</h2>
@@ -271,7 +271,7 @@ const ERRORS = [
           <p>파일은 <code>public/스토어/</code> 아래에 둡니다. 스토어 폴더 아래여야 그 스토어 권한이 이미지에도 적용됩니다. <code>caption</code>은 선택입니다.</p>
           <div class="au-pair">
             <pre><code set:text={code.shot} /></pre>
-            <div class="au-prev"><span class="au-prev__tag">미리보기 · 개발자 화면은 파일 경로 표시</span><G.Shot src="/us/slides/008.jpg" /></div>
+            <div class="au-prev"><span class="au-prev__tag">미리보기 · 개발자 화면은 파일 경로 표시</span><G.Shot src="/us/img/accordion/1.jpg" /></div>
           </div>
         </section>
 

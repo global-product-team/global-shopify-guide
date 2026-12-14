@@ -7,7 +7,8 @@
  *   - <Store only="JP"> 안          → JP만
  *   - <DevNote> 안                  → 어느 스토어에도 안 보이므로 제외
  *   - 머리말 stores 의 "  JP: …" 줄 → JP만 / 그 외 머리말(title, summary …) → 모든 스토어
- *   - 문서에 연결된 이미지(<Shot src>) 파일을 교체한 날짜도 포함
+ *
+ * 이미지는 수정일에 넣지 않습니다. <Shot> 줄을 바꾸거나 이미지 파일만 교체한 것은 "수정"으로 보지 않습니다.
  *
  * 제외되는 것
  *   - 첫 커밋(PPT에서 옮겨 온 초기 업로드)은 "수정"이 아니므로 날짜에 반영하지 않습니다.
@@ -61,21 +62,6 @@ function blameTimes(file: string): number[] {
   return times;
 }
 
-const fileTimeCache = new Map<string, number>();
-/** 이미지 등 파일의 마지막 커밋 시각 (첫 커밋은 0) */
-function fileTime(rel: string): number {
-  if (fileTimeCache.has(rel)) return fileTimeCache.get(rel)!;
-  let t = 0;
-  try {
-    const out = execFileSync('git', ['log', '--format=%ct %P', '--', rel], { cwd: ROOT, stdio: 'pipe' }).toString().trim().split('\n');
-    // 부모가 있는(=첫 커밋이 아닌) 가장 최근 커밋
-    const hit = out.find((l) => l.split(' ').length > 1 && l.split(' ')[1]);
-    t = hit ? Number(hit.split(' ')[0]) : 0;
-  } catch {}
-  fileTimeCache.set(rel, t);
-  return t;
-}
-
 const fmt = (sec: number) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(sec * 1000));
 
 /** 문서 파일 하나의 스토어별 Git 수정일 ("YYYY-MM-DD") */
@@ -122,9 +108,8 @@ function compute(filePath: string): Partial<Record<StoreCode, string>> {
     if (/<DevNote\b/.test(text)) inDev = true;
     const visible = !inDev && trimmed !== '';
     const who = only ?? STORES;
-    if (visible && t) bump(who, t);
-    // 이 스토어들에 보이는 이미지
-    if (!inDev) for (const m of text.matchAll(/<Shot[^>]*src="([^"]+)"/g)) { const ft = fileTime(path.join('public', m[1])); if (ft) bump(who, ft); }
+    const isShot = /^<Shot\b[^>]*\/>$/.test(trimmed); // 이미지만 있는 줄은 수정일에서 제외
+    if (visible && t && !isShot) bump(who, t);
     if (/<\/DevNote>|<DevNote[^>]*\/>/.test(text)) inDev = false;
     if (/<\/Store>/.test(text)) only = null;
   });
