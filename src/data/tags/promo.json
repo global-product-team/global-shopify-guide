@@ -14,5 +14,6 @@
   { "name": "gwp-collection-amount-ui", "kind": "기타", "stores": ["JP"], "where": "Settings > Checkout > Customize 블록", "desc": "할인 후 컬렉션 금액 안내 배너. collection only가 true일 때만 추가, 이벤트 종료 후 제거", "guide": "gwp-checkout-ui" },
   { "name": "validation amount", "kind": "기타", "stores": ["JP", "SG"], "where": "Settings > Checkout > Checkout rules", "desc": "사은품 누락 시 결제 차단 rule. Condition Type amount용", "guide": "gwp-validation" },
   { "name": "validation product", "kind": "기타", "stores": ["JP", "SG"], "where": "Settings > Checkout > Checkout rules", "desc": "사은품 누락 시 결제 차단 rule. Condition Type product, amount + product용", "guide": "gwp-validation" },
-  { "name": "validation collection", "kind": "기타", "stores": ["JP", "SG"], "where": "Settings > Checkout > Checkout rules", "desc": "사은품 누락 시 결제 차단 rule. Condition Type collection, amount + collection용", "guide": "gwp-validation" }
+  { "name": "validation collection", "kind": "기타", "stores": ["JP", "SG"], "where": "Settings > Checkout > Checkout rules", "desc": "사은품 누락 시 결제 차단 rule. Condition Type collection, amount + collection용", "guide": "gwp-validation" },
+  { "name": "GWP (Free gift)", "kind": "기타", "stores": ["US"], "where": "Edit theme > Theme settings > GWP (Free gift)", "desc": "카트·카트 모달 FREE GIFT 문구의 사은품 축약명. 한 줄에 하나씩 상품 핸들 = 축약명", "guide": "gwp-cart-gift-text" }
 ]

@@ -44,3 +44,16 @@ stores:
 
 자동 할인 로직은 컬렉션 ID를 기준으로 동작합니다. 상품이 장바구니에 담기면 백엔드에서 컬렉션 ID를 확인해 할인 여부를 분기하는데, 신규 컬렉션 ID는 컬렉션 생성 시 자동으로 등록되지 않고 별도로 수동 등록해야 합니다. 신규 컬렉션을 사용할 때는 프로덕트팀에 최소 이틀 전에 공유합니다.
 </Callout>
+
+## Build Your Set 페이지에 할인율 입력
+
+<Path>Shopify &gt; Customize &gt; build-your-set 페이지</Path>
+
+<Steps>
+1. 위에서 설정한 할인율을 `Build your set.` 섹션의 **번들 할인율 (%)** 칸에 입력하고 저장합니다. `0`이면 할인이 표시되지 않고, 예를 들어 `10`을 입력하면 Total에 10% 할인이 표시됩니다.
+   <Shot src="/us/img/bys-discount-rate.jpg" />
+</Steps>
+
+<Callout type="info" title="페이지 표시용 할인율입니다">
+Build Your Set 페이지에서도 쿠폰이 적용된 것처럼 보이도록 할인율을 따로 입력하는 것입니다. 실제 할인은 위의 자동 할인이 적용하므로, 두 값을 같게 맞춥니다.
+</Callout>

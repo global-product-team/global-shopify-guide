@@ -1,0 +1,80 @@
+---
+title: 카트 · 카트 모달 gift 문구와 상품명 축약
+area: promo
+group: GWP
+order: 75
+summary: 카트와 카트 모달의 FREE GIFT 문구는 GWP Condition과 연결되어 자동으로 만들어집니다. 사은품 이름이 길면 테마 설정에서 축약명을 등록합니다.
+tools: [Theme Customize, Metaobjects]
+keywords: [FREE GIFT, GWP (Free gift), 사은품 축약명, 상품 핸들, gift_products, 카트 문구, 카트 모달 문구, 공통단어]
+related: [gwp-conditions, gwp-gift-product, gwp-validation]
+stores:
+  US: { label: 2) 카트, 카트 모달에 gift 상품명 축약 세팅 }
+---
+
+<Store only="US">
+카트와 카트 모달의 gift 문구는 `GWP Condition` 메타오브젝트와 연결되어 있습니다. 문구 형식은 고정이고, 사은품 상품명이 길어서 줄여야 할 때만 아래처럼 축약명을 등록합니다.
+
+## 상품명 축약 세팅
+
+<Path>Shopify &gt; Online Store &gt; Edit theme</Path>
+
+<Steps>
+1. 톱니바퀴(Theme settings)를 선택합니다.
+   <Shot src="/us/img/gwp-gift-short-name.jpg" />
+2. `GWP (Free gift)`를 선택하고 사은품 축약명란에 `상품 핸들 = 축약명` 형식으로 입력합니다. 상품이 여러 개면 엔터로 줄을 나눕니다.
+
+   ```text
+   gift-lambswool-crew-socks = Lambswool
+   gift-sys-training-crew-socks = Training
+   gift-sys-grip-crew-socks = Grip Socks
+   ```
+
+   상품 핸들은 상품 상세 하단 **검색 엔진 목록**의 URL 끝부분에서 확인합니다.
+3. 저장합니다.
+</Steps>
+
+## 문구 규칙
+
+<Callout type="info" title="문구 형식은 고정입니다">
+상품명 자리만 바뀝니다. 축약명을 등록한 상품은 축약명으로 나옵니다.
+</Callout>
+
+**상품명**
+
+- 축약명을 등록한 상품: 축약명으로 나옵니다.
+- 등록하지 않은 상품: 상품 제목에서 `[GIFT]`를 뺀 이름으로 나옵니다.
+- 사은품이 여러 개면 `gift_products`에 등록한 순서대로 나옵니다.
+
+**공통단어**
+
+사은품을 여러 개 운영하면 `Choose your ○○ at checkout.` 문구가 나옵니다.
+
+- 상품 제목의 마지막 단어가 모두 같으면 그 단어가 들어갑니다(예: `socks`).
+- 다르면 `gift`가 들어갑니다.
+
+### 카트 문구
+
+<Shot src="/us/img/gwp-cart-text.jpg" />
+
+| 구간 | 단품 | 사은품 여러 개 |
+|---|---|---|
+| 1차 구간 미충족 | FREE GIFT Add $00 more for \{상품명\}. | FREE GIFT Add $00 more to choose from \{상품명 A\}, \{상품명 B\}, or \{상품명 C\}. |
+| 1차 구간 충족 / 2차 구간 미충족 | FREE GIFT \{상품명\} included. Add $00 more for \{다음 상품명\}. | FREE GIFT Choose your \{공통단어\} at checkout. Add $00 more for a \{다음 상품명\}. |
+| 전체(2차) 구간 충족 | FREE GIFT Add your \{상품명\} at checkout. | FREE GIFT is included. Choose your option at checkout. |
+
+### 카트 모달 문구
+
+<Shot src="/us/img/gwp-cart-modal-text.jpg" />
+
+카트 문구와 같고, **단품 전체 구간 충족** 문구만 다릅니다.
+
+| 구간 | 단품 | 사은품 여러 개 |
+|---|---|---|
+| 1차 구간 미충족 | FREE GIFT Add $00 more for \{상품명\}. | FREE GIFT Add $00 more to choose from \{A\}, \{B\}, or \{C\}. |
+| 1차 구간 충족 / 2차 구간 미충족 | FREE GIFT \{상품명\} included. Add $00 more for \{다음 사은품\}. | FREE GIFT Choose your \{공통단어\} at checkout. Add $00 more for a \{다음 사은품\}. |
+| 전체(2차) 구간 충족 | FREE GIFT **\{상품명\} included.** | FREE GIFT is included. Choose your option at checkout. |
+
+<DevNote>
+테마 설정 GWP (Free gift) 안내문(캡처)에 따르면 축약명은 GWP 메타오브젝트의 Condition Type이 `amount`일 때 적용됩니다. 원본 설명란에는 이 조건이 적혀 있지 않습니다.
+</DevNote>
+</Store>

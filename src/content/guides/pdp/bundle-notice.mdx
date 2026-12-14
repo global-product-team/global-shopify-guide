@@ -5,7 +5,7 @@ group: 가격 · 혜택 · 알림
 order: 80
 summary: 상세페이지에 번들 할인 안내 문구(bundle:)와 Star Ratings 별점 리뷰 블록을 추가합니다.
 tools: [Theme Customize]
-keywords: ["bundle:", 번들 할인 안내, Star Ratings, 별점 리뷰, Description 블록]
+keywords: ["bundle:", color-point, 포인트 컬러, 번들 할인 안내, Star Ratings, 별점 리뷰, Description 블록]
 related: [bundle-banner, cart-popup-message]
 stores:
   US: { label: 번들 할인 안내 및 별점 리뷰 추가, updated: "2026-10-15" }
@@ -22,7 +22,7 @@ stores:
 1. 템플릿 Product page에서 앱 블록 추가 → 블록 `Description`을 검색해 추가합니다.
    <Shot src="/us/slides/031.jpg" />
 2. 번들 할인 안내 문구 문장 앞에 `bundle:`을 붙입니다. 아래 형식 중 하나를 골라 `내용입력`, `연결링크입력`을 수정합니다.
-   <Shot src="/us/slides/032.jpg" />
+   <Shot src="/us/img/bundle-notice.jpg" />
 </Steps>
 
 한 줄일 경우:
@@ -53,16 +53,19 @@ stores:
   <a href="연결링크입력">내용입력</a></p>
 ```
 
-2026.10.15 기준 문구 노출 적용 상품:
+### 포인트 컬러 적용
 
-- buttermelt™ maternity legging 25
-- essential relaxed fit graphic short sleeve
-- essential relaxed fit cropped short sleeve
-- essential cropped long sleeve
-- swiftrecover™ tank
-- swiftrecover™ oversized fit short sleeve
-- airy feel adjustable bra
-- be free longline bra
+강조할 문구를 `color-point` 클래스가 붙은 `span`으로 감쌉니다.
+
+```html
+<span class="color-point">내용입력</span>
+```
+
+예:
+
+```html
+<p>bundle:<span class="color-point">내용입력</span></p>
+```
 
 ## 별점 리뷰 추가
 
@@ -73,6 +76,6 @@ stores:
 </Steps>
 
 <DevNote>
-US 원본 번들 할인 안내 장표 안에 "현재 기능 OFF - 사용할 때 프로덕트팀에 문의"와 "문구 노출 필요한 상품 프로덕트팀에 문의 + 2026.10.15 기준 적용 상품 목록"이 함께 있어 상태가 모호합니다(OFF인데 적용 상품 목록이 있음). 확인이 필요합니다.
+2026-12 US 원본 업데이트: 2026.10.15 기준 적용 상품 목록과 "문구 노출 필요한 상품 프로덕트팀에 문의" 문구가 빠지고, 포인트 컬러(`color-point`) 적용 방법이 추가되었습니다. "현재 기능 OFF - 사용할 때 프로덕트팀에 문의"는 그대로 남아 있습니다.
 </DevNote>
 </Store>
